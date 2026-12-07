@@ -1,52 +1,31 @@
 ---
-title: "NPHD9040 - Syllabus"
+title: "Course Syllabus"
+subtitle: "NPHD 9040 — Applied Multivariable Analysis (Spring 2027)"
 format:
   html:
     toc: true
-    toc-title: "Table of Contents"
-    code-fold: true
-    code-tools: true
-    css: ../styles.css
-editor: 
-  markdown: 
-    wrap: 72
 ---
 
-# Course Syllabus
+The official Spring 2027 course syllabus is maintained in **Simple Syllabus** (also accessible directly from the **Simple Syllabus** tab in Canvas).
 
-[**Download Full Syllabus (PDF)**](CoN_PhD_Syllabus_9040_2026.pdf)
+[**Open Official Spring 2027 Simple Syllabus**](https://uc.simplesyllabus.com/doc/eqxwqppg1/2027-Spr-NPHD-9040-%2829%29-001-%2846501%29-Applied-Multivariable-Analysis?mode=view){.btn .btn-primary target="_blank" rel="noopener"}
 
-## Class Schedule
+## Embedded Syllabus
 
-**Class Meeting Time**: Tuesdays 9:30 AM - 12:20 PM  
+<iframe src="https://uc.simplesyllabus.com/doc/eqxwqppg1/2027-Spr-NPHD-9040-%2829%29-001-%2846501%29-Applied-Multivariable-Analysis?mode=view" class="syllabus-embed" title="NPHD 9040 Spring 2027 Simple Syllabus"></iframe>
 
-| # | Date | Topic | Reading | Assignment Assigned | Assignment Due (Canvas) | Note |
-|---|------|-------|---------|---------------------|-------------------------|------|
-| 1 | Jan 13 | [Welcome and Introduction to R](../Lectures/getting-started-with-r.qmd) | | [HW1](../Assignments/hw1.qmd) | | Class Starts |
-| 2 | Jan 20 | [ANOVA](../Lectures/introduction-to-anova.qmd) | | | | |
-| 3 | Jan 27 | [ANOVA](../Lectures/introduction-to-anova.qmd) | | [HW2](../Assignments/hw2.qmd) | [HW1](../Assignments/hw1.qmd) | |
-| 4 | Feb 3 | [ANCOVA](../Lectures/introduction-to-ancova.qmd) | | | | |
-| 5 | Feb 10 | [2-Way ANOVA](../Lectures/introduction-to-two-way-anova.qmd) | | [HW3](../Assignments/hw3.qmd); [Midterm Proposal](../Assignments/midterm.qmd) | [HW2](../Assignments/hw2.qmd) | |
-| 6 | Feb 17 | [2-Way ANOVA](../Lectures/introduction-to-two-way-anova.qmd)| | | | |
-| 7 | Feb 24 | [Repeated Measures ANOVA](../Lectures/introduction-to-repeated-measures-anova.qmd) | | [Midterm Presentation](../Assignments/midterm.qmd) | [HW3](../Assignments/hw3.qmd); [Midterm Proposal](../Assignments/midterm.qmd) | |
-| 8 | Mar 3 | Work Day | | [HW4](../Assignments/hw4.qmd); [Midterm Paper](../Assignments/midterm.qmd) | | |
-| 9 | Mar 10 | [Project 1 Presentation](../Assignments/midterm.qmd) | | | [Midterm Presentation](../Assignments/midterm.qmd) | |
-| -- | Mar 17 | **NO CLASS** | | | [HW4](../Assignments/hw4.qmd); [Midterm Paper](../Assignments/midterm.qmd) | Spring Break |
-| 10 | Mar 24 | [Linear Regression](../Lectures/introduction-to-simple-linear-regression.qmd)  | | [Final Proposal](../Assignments/final.qmd) | | |
-| 11 | Mar 31 | [Multiple Linear Regression](../Lectures/introduction-to-multiple-linear-regression.qmd) | | [HW5](../Assignments/hw5.qmd) | | |
-| 12 | Apr 7 |[Logistic Regression](../Lectures/introduction-to-logistic-regression.qmd) | | [Final Presentation](../Assignments/final.qmd) | [Final Proposal](../Assignments/final.qmd) | |
-| 13 | Apr 14 | Work Day | | [Final Paper](../Assignments/final.qmd) | [HW5](../Assignments/hw5.qmd) | |
-| 14 | Apr 21 | [Final Project](../Assignments/final.qmd)| | | [Final Presentation](../Assignments/final.qmd) | Last Class |
-| 15 | Apr 28 | **Finals Week** | | | [Final Paper](../Assignments/final.qmd) | |
+## Spring 2027 Key Dates at a Glance
 
----
+- **In-Person Intensive Days (Tuesdays, Procter Hall):**
+  - **Jan 12, 2027** (8:00 a.m.–12:00 p.m. & 2:00–5:00 p.m. ET) — R/R Markdown & ANOVA Foundations; HW 1–3 & Midterm Project assigned
+  - **Feb 23, 2027** (8:00 a.m.–12:00 p.m. & 2:00–5:00 p.m. ET) — Midterm Presentations (In Person); RM ANOVA, Linear Regression & Logistic Regression; HW 4–5 & Final Project assigned
+  - **Apr 13, 2027** (1:00–5:00 p.m. ET) — Final Project Presentations (In Person) & Course Wrap-Up
+- **Synchronous Online Check-Ins (Microsoft Teams, 1:00–2:00 p.m. ET):** Feb 9 & Mar 23, 2027
+- **Spring Break:** Mar 15–21, 2027 (no class or assignments due)
 
+## Contact Information
 
-### Faculty Information
-
--   **Faculty Name:**
-    -   Joshua W Lambert, PhD, MS, MS
--   **Email:**
-    -   [Joshua.lambert\@uc.edu](mailto:Joshua.lambert@uc.edu)
--   **Student First Office Hours:**
-    -   By appointment (please email) in person or online via Teams
+- **Instructor:** Joshua Lambert, PhD, MS, MS
+- **Email:** [joshua.lambert\@uc.edu](mailto:joshua.lambert@uc.edu)
+- **Microsoft Teams:** Message **"Josh Lambert"** in the UC directory
+- **Virtual Office Hours:** 1:00–3:00 p.m. ET via Microsoft Teams (and by appointment)

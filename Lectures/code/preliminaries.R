@@ -1,121 +1,104 @@
-# R Code for preliminaries.qmd
+## ----eval=FALSE---------------------------------------------------------------
+# # Convert to factor
+# pain_level <- factor(c("low", "medium", "high", "low", "high"))
+# 
+# # Ordered factor (for ordinal data)
+# pain_level <- factor(c("low", "medium", "high", "low", "high"),
+#                      levels = c("low", "medium", "high"),
+#                      ordered = TRUE)
 
-#------------------------------
-# ```{r, eval=FALSE}
-#------------------------------
 
-# Convert to factor
-pain_level <- factor(c("low", "medium", "high", "low", "high"))
+## ----eval=FALSE---------------------------------------------------------------
+# # Install the package (only once)
+# install.packages("pwr")
+# 
+# # Load the package
+# library(pwr)
+# 
+# # Example: Power analysis for t-test
+# # What sample size do we need to detect a medium effect (d=0.5)
+# # with 80% power at alpha=0.05?
+# pwr.t.test(d = 0.5,           # Effect size (Cohen's d)
+#            sig.level = 0.05,   # Alpha
+#            power = 0.80,       # Desired power
+#            type = "two.sample")
+# 
+# # Example: What power do we have with n=30 per group?
+# pwr.t.test(n = 30,
+#            d = 0.5,
+#            sig.level = 0.05,
+#            type = "two.sample")
 
-# Ordered factor (for ordinal data)
-pain_level <- factor(c("low", "medium", "high", "low", "high"),
-                     levels = c("low", "medium", "high"),
-                     ordered = TRUE)
 
-#------------------------------
-# ```{r, eval=FALSE}
-#------------------------------
+## ----eval=FALSE---------------------------------------------------------------
+# # Check your current working directory
+# getwd()
+# 
+# # Set working directory to where your data is stored
+# setwd("C:/Users/YourName/Documents/NPHD9040")
+# 
+# # Or use RStudio: Session → Set Working Directory → Choose Directory
 
-# Install the package (only once)
-install.packages("pwr")
 
-# Load the package
-library(pwr)
+## ----eval=FALSE---------------------------------------------------------------
+# # Read CSV file
+# my_data <- read.csv("patient_data.csv")
+# 
+# # Select file interactively
+# # my_data <- read.csv(file.choose())
+# 
+# # Read CSV with specific options
+# my_data <- read.csv("patient_data.csv",
+#                     header = TRUE,        # First row contains column names
+#                     stringsAsFactors = FALSE)  # Don't auto-convert to factors
+# 
+# # For Excel files, use readxl package
+# library(readxl)
+# my_data <- read_excel("patient_data.xlsx")
+# 
+# # View the data
+# View(my_data)  # Opens in spreadsheet viewer
+# head(my_data)  # First 6 rows
+# tail(my_data)  # Last 6 rows
 
-# Example: Power analysis for t-test
-# What sample size do we need to detect a medium effect (d=0.5)
-# with 80% power at alpha=0.05?
-pwr.t.test(d = 0.5,           # Effect size (Cohen's d)
-           sig.level = 0.05,   # Alpha
-           power = 0.80,       # Desired power
-           type = "two.sample")
 
-# Example: What power do we have with n=30 per group?
-pwr.t.test(n = 30,
-           d = 0.5,
-           sig.level = 0.05,
-           type = "two.sample")
+## ----eval=FALSE---------------------------------------------------------------
+# # Summary statistics for all variables
+# summary(my_data)
+# 
+# # Mean, median, standard deviation for a specific variable
+# mean(my_data$age)
+# median(my_data$age)
+# sd(my_data$age)
+# 
+# # Remove missing values with na.rm = TRUE
+# mean(my_data$age, na.rm = TRUE)
+# 
+# # Frequency table for categorical variables
+# table(my_data$treatment_group)
+# 
+# # Cross-tabulation
+# table(my_data$treatment_group, my_data$outcome_category)
+# 
+# # Proportions
+# prop.table(table(my_data$treatment_group))
 
-#------------------------------
-# ```{r, eval=FALSE}
-#------------------------------
 
-# Check your current working directory
-getwd()
+## ----eval=FALSE---------------------------------------------------------------
+# # Check for missing values
+# sum(is.na(my_data))  # Total missing values
+# 
+# # Missing values per variable
+# colSums(is.na(my_data))
+# 
+# # Identify rows with any missing values
+# my_data[!complete.cases(my_data), ]
+# 
+# # Remove rows with missing values (use with caution!)
+# my_data_complete <- na.omit(my_data)
 
-# Set working directory to where your data is stored
-setwd("C:/Users/YourName/Documents/NPHD9040")
 
-# Or use RStudio: Session → Set Working Directory → Choose Directory
-
-#------------------------------
-# ```{r, eval=FALSE}
-#------------------------------
-
-# Read CSV file
-my_data <- read.csv("patient_data.csv")
-
-# Select file interactively
-# my_data <- read.csv(file.choose())
-
-# Read CSV with specific options
-my_data <- read.csv("patient_data.csv",
-                    header = TRUE,        # First row contains column names
-                    stringsAsFactors = FALSE)  # Don't auto-convert to factors
-
-# For Excel files, use readxl package
-library(readxl)
-my_data <- read_excel("patient_data.xlsx")
-
-# View the data
-View(my_data)  # Opens in spreadsheet viewer
-head(my_data)  # First 6 rows
-tail(my_data)  # Last 6 rows
-
-#------------------------------
-# ```{r, eval=FALSE}
-#------------------------------
-
-# Summary statistics for all variables
-summary(my_data)
-
-# Mean, median, standard deviation for a specific variable
-mean(my_data$age)
-median(my_data$age)
-sd(my_data$age)
-
-# Remove missing values with na.rm = TRUE
-mean(my_data$age, na.rm = TRUE)
-
-# Frequency table for categorical variables
-table(my_data$treatment_group)
-
-# Cross-tabulation
-table(my_data$treatment_group, my_data$outcome_category)
-
-# Proportions
-prop.table(table(my_data$treatment_group))
-
-#------------------------------
-# ```{r, eval=FALSE}
-#------------------------------
-
-# Check for missing values
-sum(is.na(my_data))  # Total missing values
-
-# Missing values per variable
-colSums(is.na(my_data))
-
-# Identify rows with any missing values
-my_data[!complete.cases(my_data), ]
-
-# Remove rows with missing values (use with caution!)
-my_data_complete <- na.omit(my_data)
-
-#------------------------------
-# ```{r}
-#------------------------------
-
+## -----------------------------------------------------------------------------
 # ============================================
 # Exploratory Data Analysis Example
 # Research Question: Do pain scores differ by treatment group?
@@ -216,17 +199,17 @@ legend("topright",
 # Reset plot layout
 par(mfrow = c(1, 1))
 
-# Step 10: Check assumptions visually
-# Normality of pain reduction
-cat("\n\nShapiro-Wilk Test for Normality (Pain Reduction):\n")
-shapiro.test(pain_study$pain_reduction)
+# Step 10: Check normality of model residuals (not the pooled outcome across groups!)
+pain_model <- aov(pain_reduction ~ treatment, data = pain_study)
+cat("\n\nShapiro-Wilk Test for Normality of Model Residuals:\n")
+shapiro.test(residuals(pain_model))
 
-# Q-Q plot for normality
-qqnorm(pain_study$pain_reduction)
-qqline(pain_study$pain_reduction, col = "red")
+# Q-Q plot for model residuals
+qqnorm(residuals(pain_model), main = "Normal Q-Q Plot of Model Residuals")
+qqline(residuals(pain_model), col = "red")
 
 # Step 11: Save cleaned data (optional)
 # write.csv(pain_study, "pain_study_cleaned.csv", row.names = FALSE)
 
 cat("\n\n=== Exploratory Analysis Complete ===\n")
-cat("Next steps: Proceed with formal statistical testing in the [Introduction to ANOVA](introduction-to-anova.qmd) lecture.\n")
+

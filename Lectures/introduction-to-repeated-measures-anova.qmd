@@ -7,232 +7,153 @@ format:
     toc-title: "Table of Contents"
     code-fold: false
     code-tools: true
-    css: ../styles.css
-editor: 
-  markdown: 
-    wrap: 72
 ---
 
 [**Download R Code for this Lecture**](code/introduction-to-repeated-measures-anova.R){ .btn .btn-primary }
-
-
 
 # Introduction to Repeated Measures ANOVA
 
 ## Objectives
 
--   Understand the fundamentals of Repeated Measures ANOVA
--   Learn the definition and purpose of Repeated Measures ANOVA
--   Identify the key differences between Repeated Measures ANOVA and
-    One-Way ANOVA
--   Understand the structure of a Repeated Measures design
--   Recognize within-subjects factors and levels
--   Comprehend the sphericity assumption
--   Understand the Greenhouse-Geisser correction
--   Calculate Sum of Squares (SS) and Mean Squares (MS)
--   Conduct hypothesis testing for main effects and interaction
--   Measure effect sizes and significance
--   Interpret main effects and interaction
--   Apply the Bonferroni correction
--   Check the assumptions of Repeated Measures ANOVA
--   Explore examples of Repeated Measures ANOVA in nursing research
+- Understand when to use Repeated-Measures ANOVA instead of independent-groups One-Way ANOVA
+- Structure long-format repeated-measures data properly in R (converting `Subject` to a factor!)
+- Understand **sphericity**, Mauchly's test, and the Greenhouse-Geisser correction
+- Partition sums of squares accurately ($SST = SS_{\text{subjects}} + SS_{\text{time}} + SS_{\text{error}}$)
+- Visualize repeated-measures data (boxplots & spaghetti plots), fit models using `aov(... + Error(Subject/Time))` and `ez::ezANOVA()`, and conduct Bonferroni-adjusted paired post-hoc tests
 
-## Definition and Purpose of Repeated Measures ANOVA
+## Definition and Purpose
 
-Repeated Measures ANOVA is a statistical test used to examine the
-changes in a continuous dependent variable across multiple measurements
-over time or under different conditions. It is an extension of [One-Way
-ANOVA](introduction-to-anova.qmd) but accounts for the correlation between repeated measures on the
-same subjects.
+Repeated-Measures ANOVA examines changes in a **continuous dependent variable** measured repeatedly on the **same subjects** across multiple time points or conditions. Unlike [One-Way ANOVA](introduction-to-anova.qmd), it separates out subject-to-subject baseline variability, accounting for the correlation among measurements from the same individual and increasing statistical power.
 
-### Key Differences Between Repeated Measures ANOVA and One-Way ANOVA
+### Structure of a Repeated-Measures Design
 
--   **One-Way ANOVA:** Evaluates the effect of a single independent
-    variable on a continuous outcome.
--   **Repeated Measures ANOVA:** Evaluates the effect of a single or
-    multiple within-subject factors over time, accounting for the
-    correlation between repeated measurements.
+- **Within-Subjects Factor:** The variable representing repeated time points or conditions (e.g., `Time`: `Baseline`, `Week1`, `Week3`).
+- **Subject Identifier (`Subject`):** A categorical ID (`as.factor(Subject)`) telling R which rows belong to the same person. **Never leave `Subject` as numeric** — if numeric, R treats ID numbers as a continuous predictor rather than a grouping factor!
 
-## Understanding the Structure of a Repeated Measures Design
+## Assumptions and Sphericity {#assumptions-and-sphericity}
 
-In a Repeated Measures design, each participant is measured multiple
-times under different conditions or over time. The design includes: -
-**Within-Subjects Factors:** Variables measured repeatedly on the same
-subjects. - **Levels:** The different conditions or time points for each
-within-subjects factor.
+1. **Normality of residuals** at each time point / within-subject differences (checked via Q-Q plots or Shapiro-Wilk tests).
+2. **No extreme outliers** in within-subject differences.
+3. **Sphericity:** The variances of the pairwise differences between all combinations of time points/conditions are equal (e.g., $\text{Var}(Y_{\text{Week1}} - Y_{\text{Baseline}}) = \text{Var}(Y_{\text{Week3}} - Y_{\text{Baseline}}) = \text{Var}(Y_{\text{Week3}} - Y_{\text{Week1}})$). Note: sphericity is automatically satisfied when there are only 2 time points (which reduces to a paired t-test).
 
-### Example Structure
+### Mauchly's Test & Greenhouse-Geisser Correction
 
--   **Within-Subjects Factor:** Time
--   **Levels:** Baseline, Week 1, Week 2, Week 3
+- **Mauchly's Test of Sphericity** (reported automatically by `ez::ezANOVA()`) tests whether sphericity holds.
+- If Mauchly's test is **significant ($p < 0.05$)**, sphericity is violated, which inflates Type I error. Apply the **Greenhouse-Geisser** (or Huynh-Feldt) correction, which scales down the degrees of freedom using $\epsilon$ to produce a more conservative, accurate $p$-value.
 
-## Sphericity Assumption
+## Partitioning Sums of Squares & $F$-Ratio
 
-Sphericity refers to the assumption that the variances of the
-differences between all combinations of related groups are equal. If
-violated, it can lead to biased F-statistics and increased Type I
-errors.
+For $n$ subjects measured across $t$ time points/conditions ($N = n \times t$ total observations):
 
-### Greenhouse-Geisser Correction
+$$SST = SS_{\text{subjects}} + SS_{\text{within}}, \qquad SS_{\text{within}} = SS_{\text{time}} + SS_{\text{error}}$$
 
-The Greenhouse-Geisser correction adjusts the degrees of freedom to
-correct for violations of sphericity, providing a more conservative
-estimate.
+- **Total Sum of Squares ($SST$):**
+  $$SST = \sum_{i=1}^{n} \sum_{j=1}^{t} (Y_{ij} - \bar{Y})^2$$
+- **Within-Subjects Total ($SS_{\text{within}}$):**
+  $$SS_{\text{within}} = \sum_{i=1}^{n} \sum_{j=1}^{t} (Y_{ij} - \bar{Y}_{i\cdot})^2$$
+  where $\bar{Y}_{i\cdot}$ is the mean across all measurements for subject $i$.
+- **Time / Condition Effect ($SS_{\text{time}}$):**
+  $$SS_{\text{time}} = \sum_{j=1}^{t} n (\bar{Y}_{\cdot j} - \bar{Y})^2$$
+  where $\bar{Y}_{\cdot j}$ is the mean at time point $j$.
+- **Residual Error ($SS_{\text{error}}$):**
+  $$SS_{\text{error}} = SS_{\text{within}} - SS_{\text{time}} = \sum_{i=1}^{n} \sum_{j=1}^{t} (Y_{ij} - \bar{Y}_{i\cdot} - \bar{Y}_{\cdot j} + \bar{Y})^2$$
 
-## Calculation of SS (Sum of Squares) and MS (Mean Squares)
+### Mean Squares and $F$-Ratio
 
-### Sum of Squares
+$$MS_{\text{time}} = \frac{SS_{\text{time}}}{t - 1}, \qquad MS_{\text{error}} = \frac{SS_{\text{error}}}{(n - 1)(t - 1)}, \qquad F = \frac{MS_{\text{time}}}{MS_{\text{error}}}$$
 
--   **Total Sum of Squares (SST):** $$
-    SST = \sum_{i=1}^{n} \sum_{j=1}^{t} (Y_{ij} - \bar{Y})^2
-    $$ where ( Y\_{ij} ) is each individual observation, and ( \bar{Y} )
-    is the overall mean.
+### Hypotheses & Effect Size
 
--   **Sum of Squares Within (SSW):** $$
-    SSW = \sum_{i=1}^{n} \sum_{j=1}^{t} (Y_{ij} - \bar{Y}_{i\cdot})^2
-    $$ where ( \bar{Y}\_{i\cdot} ) is the mean of all measurements for
-    subject ( i ).
+- $H_0$: Mean outcomes are equal across all time points ($\mu_1 = \mu_2 = \dots = \mu_t$).
+- $H_1$: At least one time point mean differs from the others.
+- **Partial Eta-Squared ($\eta_p^2$):** $\eta_p^2 = \dfrac{SS_{\text{time}}}{SS_{\text{time}} + SS_{\text{error}}}$ (note: `ez::ezANOVA()` reports **generalized eta-squared**, `ges`, which includes subject variability in the denominator for comparability across designs).
 
--   **Sum of Squares Between (SSB):** $$
-    SSB = \sum_{j=1}^{t} n_j (\bar{Y}_{\cdot j} - \bar{Y})^2
-    $$ where ( \bar{Y}\_{\cdot j} ) is the mean for level ( j ), and (
-    n_j ) is the number of observations at level ( j ).
+## Post-Hoc Analysis {#post-hoc-analysis}
 
-### Mean Squares
+When the omnibus Repeated-Measures $F$-test is significant, run **paired pairwise t-tests** with a **Bonferroni adjustment** to control the family-wise Type I error rate (see [The Problem of Multiple Comparisons](introduction-to-anova.qmd#the-problem-of-multiple-comparisons)):
 
--   **Mean Square Within (MSW):** $$
-    MSW = \frac{SSW}{(n - 1)(t - 1)}
-    $$
+$$\alpha_{\text{corrected}} = \frac{\alpha}{m}$$
 
--   **Mean Square Between (MSB):** $$
-    MSB = \frac{SSB}{t - 1}
-    $$
-
-## Hypothesis Testing for Main Effects and Interaction
-
-### Hypotheses
-
--   **Main Effect of Within-Subjects Factor:**
-    -   Null Hypothesis (( H_0 )): No difference in the means across
-        levels.
-    -   Alternative Hypothesis (( H_1 )): At least one level has a
-        different mean.
--   **Interaction Effect:**
-    -   Null Hypothesis (( H_0 )): No interaction between
-        within-subjects factors.
-    -   Alternative Hypothesis (( H_1 )): An interaction exists between
-        factors.
-
-### F-Ratio Calculations
-
--   **Main Effect of Within-Subjects Factor:** $$
-    F = \frac{MSB}{MSW}
-    $$
-
-### Interpretation
-
--   Compare the F-ratio to the critical value from the F-distribution.
--   If the calculated F-ratio is greater than the critical value, reject
-    the null hypothesis.
-
-## Effect Sizes and Significance
-
-### Eta Squared (( \eta\^2 ))
-
-Represents the proportion of the total variance explained by the
-within-subjects factor.
-
--   **Within-Subjects Factor:** $$
-    \eta^2 = \frac{SSB}{SST}
-    $$
-
-## Bonferroni Correction
-
-A post-hoc correction used to reduce Type I errors when multiple
-comparisons are made. When conducting multiple tests, the risk of a false positive (Type I error) increases significantly. For a detailed explanation of why this happens, see the section on [The Problem of Multiple Comparisons](introduction-to-anova.qmd#the-problem-of-multiple-comparisons) in the ANOVA lecture.
-
-### Formula
-
-$$
-\alpha_{\text{corrected}} = \frac{\alpha}{m}
-$$ where ( m ) is the number of comparisons.
-
-## Checking Assumptions of Repeated Measures ANOVA
-
-### Sphericity
-
--   Use Mauchly's test to check the assumption of sphericity.
-
-### Normality
-
--   Use Q-Q plots to check the normality of residuals.
-
-### Homogeneity of Variances
-
--   Ensure variances are approximately equal across conditions.
-
-## Examples of Repeated Measures ANOVA in Nursing Research
-
-### Example 1: Evaluating Blood Pressure Changes Over Time
-
--   **Research Question:** How does blood pressure change over a 3-week
-    intervention period?
--   **Within-Subjects Factor:** Time
--   **Levels:** Baseline, Week 1, Week 3
--   **Response Variable:** Blood Pressure
-
-<a href="rm_ex.csv" download>download example data (CSV)</a>
+where $m$ is the number of pairwise comparisons (e.g., for 3 time points, $m = 3$). In R:
 
 ```{r, eval=FALSE}
-# Example in R
-# Simulated data
-set.seed(123)
-data <- data.frame(
-  Subject = rep(1:20, each = 3),
-  Time = factor(rep(c("Baseline", "Week1", "Week3"), times = 20)),
-  BP = rnorm(60, mean = rep(c(120, 115, 110), each = 20), sd = 10)
-)
+pairwise.t.test(rm_data$BP, rm_data$Time, paired = TRUE, p.adjust.method = "bonferroni")
+```
 
-# Repeated Measures ANOVA
-install.packages("ez")
+> **💡 R Tip:** Always include `paired = TRUE` for repeated-measures post-hoc tests (and ensure rows are ordered consistently by `Subject` within each `Time` level).
+
+## Worked Example in R {#worked-example-in-r}
+
+### Example 1: Blood Pressure Changes Over a 3-Week Intervention (`rm_ex.csv`)
+
+20 hypertensive patients have systolic blood pressure (`BP`) measured at `Baseline`, `Week1`, and `Week3`.
+
+<a href="../course_data/rm_ex.csv" download="rm_ex.csv" class="btn btn-success">Download Example 1 Data (rm_ex.csv)</a>
+
+```{r, message=FALSE, warning=FALSE}
+# 1. Load data and set factors properly
+rm_data <- read.csv("../course_data/rm_ex.csv")
+rm_data$Subject <- as.factor(rm_data$Subject)
+rm_data$Time <- factor(rm_data$Time, levels = c("Baseline", "Week1", "Week3"))
+
+str(rm_data)
+aggregate(BP ~ Time, data = rm_data, FUN = function(x) c(Mean = round(mean(x), 1), SD = round(sd(x), 1)))
+
+# 2. Visualize: Boxplot + Spaghetti Plot (individual patient trajectories)
+par(mfrow = c(1, 2))
+boxplot(BP ~ Time, data = rm_data,
+        main = "Systolic BP Across Time",
+        xlab = "Time Point", ylab = "Systolic BP (mmHg)",
+        col = c("lightcoral", "khaki", "lightgreen"))
+
+interaction.plot(
+  x.factor = rm_data$Time,
+  trace.factor = rm_data$Subject,
+  response = rm_data$BP,
+  legend = FALSE,
+  col = rgb(0.2, 0.4, 0.7, 0.45),
+  lty = 1,
+  xlab = "Time Point", ylab = "Systolic BP (mmHg)",
+  main = "Spaghetti Plot (Individual Patients)"
+)
+par(mfrow = c(1, 1))
+
+# 3. Fit Repeated-Measures ANOVA in base R using Error(Subject/Time)
+rm_model <- aov(BP ~ Time + Error(Subject/Time), data = rm_data)
+summary(rm_model)
+
+# 4. Post-hoc paired comparisons with Bonferroni correction
+pairwise.t.test(rm_data$BP, rm_data$Time, paired = TRUE, p.adjust.method = "bonferroni")
+```
+
+### Checking Sphericity with `ez::ezANOVA()`
+
+If you have the `ez` package installed (run `install.packages("ez")` once in your Console), `ezANOVA()` returns the ANOVA table, **Mauchly's Test for Sphericity**, and **Greenhouse-Geisser / Huynh-Feldt corrected $p$-values** in one call:
+
+```{r, eval=FALSE}
 library(ez)
-anova_results <- ezANOVA(
-  data = data,
+ez_results <- ezANOVA(
+  data = rm_data,
   dv = BP,
   wid = Subject,
   within = Time
 )
-print(anova_results)
+print(ez_results)
 ```
 
-### Example 2: Evaluating Cognitive Function Changes Over Multiple Sessions
+### Example 2: Cognitive Scores Across Four Training Sessions (`rm_ex2.csv`)
 
--   **Research Question:** How does cognitive function change across
-    four training sessions?
--   **Within-Subjects Factor:** Session
--   **Levels:** Session 1, Session 2, Session 3, Session 4
--   **Response Variable:** Cognitive Function Score
+15 participants complete a cognitive assessment across `Session1`, `Session2`, `Session3`, and `Session4`.
 
-<a href="rm_ex2.csv" download>download example 2 data (CSV)</a>
+<a href="../course_data/rm_ex2.csv" download="rm_ex2.csv" class="btn btn-success">Download Example 2 Data (rm_ex2.csv)</a>
 
 ```{r, eval=FALSE}
-# Example in R
-# Simulated data
-set.seed(456)
-data2 <- data.frame(
-  Subject = rep(1:15, each = 4),
-  Session = factor(rep(c("Session1", "Session2", "Session3", "Session4"), times = 15)),
-  Score = rnorm(60, mean = rep(c(80, 85, 90, 95), each = 15), sd = 5)
-)
+rm_data2 <- read.csv("../course_data/rm_ex2.csv")
+rm_data2$Subject <- as.factor(rm_data2$Subject)
+rm_data2$Session <- factor(rm_data2$Session,
+                           levels = c("Session1", "Session2", "Session3", "Session4"))
 
-# Repeated Measures ANOVA
-library(ez)
-anova_results2 <- ezANOVA(
-  data = data2,
-  dv = Score,
-  wid = Subject,
-  within = Session
-)
-print(anova_results2)
+rm_model2 <- aov(Score ~ Session + Error(Subject/Session), data = rm_data2)
+summary(rm_model2)
+pairwise.t.test(rm_data2$Score, rm_data2$Session, paired = TRUE, p.adjust.method = "bonferroni")
 ```
-

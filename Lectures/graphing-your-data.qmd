@@ -1,13 +1,12 @@
 ---
 title: "Graphing Your Data"
 author: "Dr. Joshua Lambert"
-output: html
 format:
   html:
     toc: true
     toc-title: "Table of Contents"
     code-fold: false
-    code-tools: true 
+    code-tools: true
 ---
 
 [**Download R Code for this Lecture**](code/graphing-your-data.R){ .btn .btn-primary }
@@ -44,7 +43,7 @@ Graphs are crucial in data analysis and presentation because they help:
 
 2.  **Continuous Data:**
 
-    -   **Interval:** Has equal intervals between values but no true zero (e.g., temperature, dates).\
+    -   **Interval:** Has equal intervals between values but no true zero (e.g., Celsius/Fahrenheit temperature, calendar dates).\
     -   **Ratio:** Has a meaningful zero point and equal intervals (e.g., weight, strength, pressure).
 
     **Pros:** Wide range of statistical techniques available.\
@@ -116,11 +115,7 @@ Graphs are crucial in data analysis and presentation because they help:
     -   **Incorrect Scaling:** Scaling errors can misrepresent data trends.
     -   **Poor Data-to-Ink Ratio:** Avoid excessive chart junk that doesn't add value.
 
-[The 27 Worst Charts Of All Time](https://www.businessinsider.com/the-27-worst-charts-of-all-time-2013-6#unordered-perplexingly-circular-and-difficult-to-ascertain-any-information-from-this-globe-and-mail-chart-they-went-out-of-their-way-to-make-this-flashy-but-difficult-to-actually-read-we-get-what-they-were-going-for-but-this-chart-is-precisely-why-humanity-invented-tables-6)
-
-<iframe width="560" height="315" src="https://www.youtube.com/embed/FcllfpC7kAY" frameborder="0" allowfullscreen>
-
-</iframe>
+{{< video https://www.youtube.com/watch?v=FcllfpC7kAY >}}
 
 ## Graph Types and How to Use Them
 
@@ -239,10 +234,9 @@ mosaicplot(~ Sex +Survived, data = Titanic, color = TRUE)
     -   Less intuitive than simpler visualizations.
 
 ```{r, eval=FALSE}
-# Create a mosaic plot in R
-        library(vcd)
-        data(Titanic)
-        mosaic(Titanic, shade = TRUE, legend = TRUE)
+# Create a mosaic plot in base R (matches plot above)
+data(Titanic)
+mosaicplot(~ Sex + Survived, data = Titanic, color = TRUE)
 ```
 
 ### Bar/Column Chart
@@ -491,15 +485,19 @@ Treemaps are excellent for visualizing hierarchical data efficiently and intuiti
     -   Interpretation challenges due to language ambiguities.
 
 ```{r, eval=FALSE}
-# Summarize unstructured text in R
-        library(tm)
-        library(wordcloud)
+# Summarize unstructured text in R (requires tm, wordcloud, and RColorBrewer)
+library(tm)
+library(wordcloud)
+library(RColorBrewer)
 
-        text <- c("word1", "word2", "word3", "word1", "word2")
-        corpus <- Corpus(VectorSource(text))
-        tdm <- TermDocumentMatrix(corpus)
-        word_freq <- sort(rowSums(as.matrix(tdm)), decreasing = TRUE)
-        wordcloud(names(word_freq), word_freq, scale = c(3, 0.5), colors = brewer.pal(8, "Dark2"))
+terms <- c("sepsis", "infection", "fever", "hospital", "antibiotics",
+           "bacteria", "blood", "severe", "septic shock", "intensive care")
+text_repeated <- unlist(lapply(terms, function(word) rep(word, sample(5:15, 1))))
+corpus <- Corpus(VectorSource(text_repeated))
+tdm <- TermDocumentMatrix(corpus)
+word_freq <- sort(rowSums(as.matrix(tdm)), decreasing = TRUE)
+wordcloud(names(word_freq), word_freq, scale = c(3, 0.5),
+          colors = brewer.pal(8, "Dark2"))
 ```
 
 ### References

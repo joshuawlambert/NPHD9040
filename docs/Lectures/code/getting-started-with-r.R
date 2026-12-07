@@ -1,9 +1,4 @@
-# R Code for getting-started-with-r.qmd
-
-#------------------------------
-# ```{r}
-#------------------------------
-
+## -----------------------------------------------------------------------------
 # Assign the value 5 to an object called 'x'
 x <- 5
 
@@ -14,10 +9,8 @@ x
 y <- 10
 y
 
-#------------------------------
-# ```{r}
-#------------------------------
 
+## -----------------------------------------------------------------------------
 # Numeric (numbers)
 age <- 45
 weight <- 68.5
@@ -35,10 +28,8 @@ class(age)
 class(name)
 class(is_smoker)
 
-#------------------------------
-# ```{r}
-#------------------------------
 
+## -----------------------------------------------------------------------------
 # Numeric vector
 ages <- c(25, 34, 45, 56, 67)
 ages
@@ -54,10 +45,8 @@ ages[3]  # Third element
 # Access multiple elements
 ages[c(1, 3, 5)]  # First, third, and fifth elements
 
-#------------------------------
-# ```{r}
-#------------------------------
 
+## -----------------------------------------------------------------------------
 # Create a simple data frame
 patient_data <- data.frame(
   patient_id = c(1, 2, 3, 4, 5),
@@ -84,10 +73,8 @@ patient_data[, "treatment"]
 # Access a specific cell [row, column]
 patient_data[2, 3]  # Row 2, Column 3
 
-#------------------------------
-# ```{r}
-#------------------------------
 
+## -----------------------------------------------------------------------------
 # Calculate mean (average)
 mean(ages)
 
@@ -106,65 +93,53 @@ length(ages)
 # Create a table of frequencies
 table(treatments)
 
-#------------------------------
-# ```{r, eval=FALSE}
-#------------------------------
 
-# Check current working directory
-getwd()
+## ----eval=FALSE---------------------------------------------------------------
+# # Check current working directory
+# getwd()
+# 
+# # Set working directory (use your own path)
+# setwd("C:/Users/YourName/Documents/R_Projects")
+# 
+# # Or use Session → Set Working Directory → Choose Directory in RStudio
 
-# Set working directory (use your own path)
-setwd("C:/Users/YourName/Documents/R_Projects")
 
-# Or use Session → Set Working Directory → Choose Directory in RStudio
+## ----eval=FALSE---------------------------------------------------------------
+# # Read a CSV file by providing the path
+# my_data <- read.csv("data/patient_data.csv")
 
-#------------------------------
-# ```{r, eval=FALSE}
-#------------------------------
 
-# Read a CSV file by providing the path
-my_data <- read.csv("data/patient_data.csv")
+## ----eval=FALSE---------------------------------------------------------------
+# # This will open a window for you to select the file manually
+# my_data <- read.csv(file.choose())
 
-#------------------------------
-# ```{r, eval=FALSE}
-#------------------------------
 
-# This will open a window for you to select the file manually
-my_data <- read.csv(file.choose())
+## ----eval=FALSE---------------------------------------------------------------
+# # View the first few rows
+# head(my_data)
+# 
+# # View the structure (variable names and types)
+# str(my_data)
+# 
+# # View the entire dataset in a spreadsheet-like viewer
+# View(my_data)
 
-#------------------------------
-# ```{r, eval=FALSE}
-#------------------------------
 
-# View the first few rows
-head(my_data)
+## ----eval=FALSE---------------------------------------------------------------
+# # Install the package (only needed once)
+# install.packages("readxl")
+# 
+# # Load the package (needed each session)
+# library(readxl)
+# 
+# # Read an Excel file
+# my_data <- read_excel("data_file.xlsx")
+# 
+# # Read a specific sheet
+# my_data <- read_excel("data_file.xlsx", sheet = "Sheet1")
 
-# View the structure (variable names and types)
-str(my_data)
 
-# View the entire dataset in a spreadsheet-like viewer
-View(my_data)
-
-#------------------------------
-# ```{r, eval=FALSE}
-#------------------------------
-
-# Install the package (only needed once)
-install.packages("readxl")
-
-# Load the package (needed each session)
-library(readxl)
-
-# Read an Excel file
-my_data <- read_excel("data_file.xlsx")
-
-# Read a specific sheet
-my_data <- read_excel("data_file.xlsx", sheet = "Sheet1")
-
-#------------------------------
-# ```{r}
-#------------------------------
-
+## -----------------------------------------------------------------------------
 # Create example data
 patient_data <- data.frame(
   patient_id = 1:10,
@@ -185,10 +160,8 @@ subset(patient_data, age > 40)
 # Select specific columns for subset
 subset(patient_data, age > 40, select = c(patient_id, age, outcome))
 
-#------------------------------
-# ```{r}
-#------------------------------
 
+## -----------------------------------------------------------------------------
 # Add a new column
 patient_data$age_group <- ifelse(patient_data$age >= 50, "Older", "Younger")
 
@@ -200,133 +173,113 @@ patient_data$outcome_doubled <- patient_data$outcome * 2
 
 patient_data
 
-#------------------------------
-# ```{r}
-#------------------------------
 
+## -----------------------------------------------------------------------------
 # Log transformation
 patient_data$log_outcome <- log(patient_data$outcome)
 
-# Standardization (z-scores)
-patient_data$outcome_z <- scale(patient_data$outcome)
+# Standardization (z-scores) — wrap in as.numeric() so it stays a plain vector
+patient_data$outcome_z <- as.numeric(scale(patient_data$outcome))
 
 # View results
 head(patient_data)
 
-#------------------------------
-# ```{r, eval=FALSE}
-#------------------------------
 
-# Install a package (only needed once)
-install.packages("ggplot2")
+## ----eval=FALSE---------------------------------------------------------------
+# # Install a package (only needed once)
+# install.packages("ggplot2")
+# 
+# # Install multiple packages at once
+# install.packages(c("ggplot2", "dplyr", "car"))
 
-# Install multiple packages at once
-install.packages(c("ggplot2", "dplyr", "car"))
 
-#------------------------------
-# ```{r, eval=FALSE}
-#------------------------------
+## ----eval=FALSE---------------------------------------------------------------
+# # Load a package (needed each time you start R)
+# library(ggplot2)
+# 
+# # Alternative way to load
+# require(ggplot2)
 
-# Load a package (needed each time you start R)
-library(ggplot2)
 
-# Alternative way to load
-require(ggplot2)
+## ----eval=FALSE---------------------------------------------------------------
+# # Get help on a function
+# ?mean
+# help(mean)
+# 
+# # Search for help on a topic
+# ??regression
+# 
+# # Get examples of how to use a function
+# example(mean)
 
-#------------------------------
-# ```{r, eval=FALSE}
-#------------------------------
 
-# Get help on a function
-?mean
-help(mean)
+## ----eval=FALSE---------------------------------------------------------------
+# # Error: object not found
+# print(my_variable)
+# # Fix: Make sure you've created the object and spelled it correctly
+# 
+# # Error: could not find function
+# myfunction()
+# # Fix: Check spelling, or load the package that contains the function
+# 
+# # Error: unexpected symbol
+# x < - 5  # Space in assignment operator
+# # Fix: Remove the space: x <- 5
 
-# Search for help on a topic
-??regression
 
-# Get examples of how to use a function
-example(mean)
-
-#------------------------------
-# ```{r, eval=FALSE}
-#------------------------------
-
-# Error: object not found
-print(my_variable)
-# Fix: Make sure you've created the object and spelled it correctly
-
-# Error: could not find function
-myfunction()
-# Fix: Check spelling, or load the package that contains the function
-
-# Error: unexpected symbol
-x < - 5  # Space in assignment operator
-# Fix: Remove the space: x <- 5
-
-#------------------------------
-# ```{r}
-#------------------------------
-
+## -----------------------------------------------------------------------------
 # Calculate the mean age of patients
 mean_age <- mean(patient_data$age)
 
 # This is a comment - R ignores everything after #
 
-#------------------------------
-# ```{r, eval=FALSE}
-#------------------------------
 
-# Good
-patient_age <- 45
-treatment_group <- "Drug A"
+## ----eval=FALSE---------------------------------------------------------------
+# # Good
+# patient_age <- 45
+# treatment_group <- "Drug A"
+# 
+# # Not as good
+# x <- 45
+# tg <- "Drug A"
 
-# Not as good
-x <- 45
-tg <- "Drug A"
 
-#------------------------------
-# ```{r, eval=FALSE}
-#------------------------------
+## ----eval=FALSE---------------------------------------------------------------
+# # ============================================
+# # Project: Blood Pressure Study
+# # Author: Your Name
+# # Date: 2026-01-05
+# # ============================================
+# 
+# # Load packages
+# library(ggplot2)
+# library(car)
+# 
+# # Read data
+# bp_data <- read.csv("blood_pressure.csv")
+# 
+# # Data cleaning
+# # ... your code ...
+# 
+# # Analysis
+# # ... your code ...
+# 
+# # Visualization
+# # ... your code ...
 
-# ============================================
-# Project: Blood Pressure Study
-# Author: Your Name
-# Date: 2026-01-05
-# ============================================
 
-# Load packages
-library(ggplot2)
-library(car)
+## ----eval=FALSE---------------------------------------------------------------
+# # Save data frame as CSV
+# write.csv(patient_data, "cleaned_data.csv", row.names = FALSE)
+# 
+# # Save R objects
+# save(patient_data, file = "my_data.RData")
+# 
+# # Load saved R objects
+# load("my_data.RData")
 
-# Read data
-bp_data <- read.csv("blood_pressure.csv")
 
-# Data cleaning
-# ... your code ...
-
-# Analysis
-# ... your code ...
-
-# Visualization
-# ... your code ...
-
-#------------------------------
-# ```{r, eval=FALSE}
-#------------------------------
-
-# Save data frame as CSV
-write.csv(patient_data, "cleaned_data.csv", row.names = FALSE)
-
-# Save R objects
-save(patient_data, file = "my_data.RData")
-
-# Load saved R objects
-load("my_data.RData")
-
-#------------------------------
-# ```{r}
-#------------------------------
-
+## -----------------------------------------------------------------------------
 # ============================================
 # Example: Analyzing Patient Recovery Times
 # ============================================
@@ -344,24 +297,25 @@ recovery_data <- data.frame(
 )
 
 # Step 2: Examine the data
-print("First few rows:")
+cat("First few rows:\n")
 head(recovery_data)
 
-print("\nData structure:")
+cat("\nData structure:\n")
 str(recovery_data)
 
-print("\nSummary statistics:")
+cat("\nSummary statistics:\n")
 summary(recovery_data)
 
 # Step 3: Basic descriptive statistics by group
-print("\nMean recovery days by treatment:")
+cat("\nMean recovery days by treatment:\n")
 tapply(recovery_data$recovery_days, recovery_data$treatment, mean)
 
-print("\nStandard deviation by treatment:")
+cat("\nStandard deviation by treatment:\n")
 tapply(recovery_data$recovery_days, recovery_data$treatment, sd)
 
-# Step 4: Create a new variable (age group)
-recovery_data$age_group <- ifelse(recovery_data$age >= 50, "50+", "Under 50")
+# Step 4: Create a new variable (age group) and convert categorical columns to factors
+recovery_data$treatment <- as.factor(recovery_data$treatment)
+recovery_data$age_group <- as.factor(ifelse(recovery_data$age >= 50, "50+", "Under 50"))
 
 # Step 5: Create a simple visualization
 boxplot(recovery_days ~ treatment, 
@@ -371,14 +325,11 @@ boxplot(recovery_days ~ treatment,
         ylab = "Recovery Days",
         col = c("lightblue", "lightgreen", "lightcoral"))
 
-# For more advanced visualizations, see the [Graphing Your Data](graphing-your-data.qmd) lecture.
-
-# Step 6: Basic statistical test (we'll learn more about this later)
-# ANOVA to test if recovery days differ by treatment
-# Learn more in the [Introduction to ANOVA](introduction-to-anova.qmd) lecture.
+# Step 6: Basic statistical test (ANOVA to test if recovery days differ by treatment)
 anova_result <- aov(recovery_days ~ treatment, data = recovery_data)
-print("\nANOVA Results:")
+cat("\nANOVA Results:\n")
 summary(anova_result)
 
 # Step 7: Save the cleaned data (if this were a real analysis)
 # write.csv(recovery_data, "recovery_data_cleaned.csv", row.names = FALSE)
+

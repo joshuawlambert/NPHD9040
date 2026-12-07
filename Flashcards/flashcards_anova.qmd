@@ -1,305 +1,129 @@
-# Flashcards: ANOVA
+---
+title: "Flashcards: One-Way ANOVA"
+format:
+  html:
+    toc: false
+---
 
-## Understanding Hypothesis Testing
+Click any card to reveal or hide the answer.
 
-What is a null hypothesis?
+```{=html}
+<p>
+  <button type="button" class="btn btn-outline-primary btn-sm" onclick="toggleAllCards(true)">Reveal All</button>
+  <button type="button" class="btn btn-outline-secondary btn-sm" onclick="toggleAllCards(false)">Reset All</button>
+</p>
+```
 
-::: {.flashcard onclick="revealAnswer(this)"}
-::: question
+::: {.flashcard-grid}
+::: {.flashcard tabindex="0" role="button" onclick="toggleCard(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCard(this);}"}
+::: {.flashcard-question}
+1. What is the Null Hypothesis ($H_0$) in One-Way ANOVA?
+:::
+::: {.flashcard-toggle-hint}
 Click to reveal answer
 :::
-
-::: {.answer style="display: none;"}
-The null hypothesis (H₀) in hypothesis testing states that there is no significant difference or relationship between variables.
+::: {.flashcard-answer}
+All population group means are equal: $H_0: \mu_1 = \mu_2 = \dots = \mu_k$. (There is no true difference among the population means.)
 :::
 :::
 
-## Constructing Hypotheses
-
-What is the purpose of formulating both written and mathematical hypotheses?
-
-::: {.flashcard onclick="revealAnswer(this)"}
-::: question
+::: {.flashcard tabindex="0" role="button" onclick="toggleCard(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCard(this);}"}
+::: {.flashcard-question}
+2. What is the Alternative Hypothesis ($H_1$) in One-Way ANOVA?
+:::
+::: {.flashcard-toggle-hint}
 Click to reveal answer
 :::
-
-::: {.answer style="display: none;"}
-Formulating both written and mathematical hypotheses ensures clarity and precision in stating the research question and allows for statistical testing.
+::: {.flashcard-answer}
+At least one population group mean differs from the others. ANOVA is an omnibus test — it does not by itself tell you *which* specific pairs differ.
 :::
 :::
 
-## Type 1 Error
-
-What is Type 1 Error?
-
-::: {.flashcard onclick="revealAnswer(this)"}
-::: question
+::: {.flashcard tabindex="0" role="button" onclick="toggleCard(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCard(this);}"}
+::: {.flashcard-question}
+3. What are the core assumptions of One-Way ANOVA?
+:::
+::: {.flashcard-toggle-hint}
 Click to reveal answer
 :::
-
-::: {.answer style="display: none;"}
-Type 1 Error occurs when the null hypothesis is incorrectly rejected, indicating a significant result when there is no true effect or relationship (false positive).
+::: {.flashcard-answer}
+- **Independence** of observations (within and across groups)
+- **Normality of residuals** (outcomes normally distributed within each group)
+- **Homogeneity of variances** (homoscedasticity — roughly equal variances across groups)
+- Continuous dependent variable and categorical independent variable (factor)
 :::
 :::
 
-## Type 2 Error
-
-What is Type 2 Error?
-
-::: {.flashcard onclick="revealAnswer(this)"}
-::: question
+::: {.flashcard tabindex="0" role="button" onclick="toggleCard(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCard(this);}"}
+::: {.flashcard-question}
+4. What does the F-statistic represent?
+:::
+::: {.flashcard-toggle-hint}
 Click to reveal answer
 :::
-
-::: {.answer style="display: none;"}
-Type 2 Error occurs when the null hypothesis is incorrectly retained, failing to detect a true effect or relationship (false negative).
+::: {.flashcard-answer}
+$F = \dfrac{MS_{\text{between}}}{MS_{\text{within}}}$ — the ratio of variance *between* group means (signal) to variance *within* groups (noise). Larger $F$ values provide stronger evidence against $H_0$.
 :::
 :::
 
-## Assumptions of ANOVA
-
-What are the assumptions of ANOVA?
-
-::: {.flashcard onclick="revealAnswer(this)"}
-::: question
+::: {.flashcard tabindex="0" role="button" onclick="toggleCard(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCard(this);}"}
+::: {.flashcard-question}
+5. How are degrees of freedom calculated in One-Way ANOVA?
+:::
+::: {.flashcard-toggle-hint}
 Click to reveal answer
 :::
-
-::: {.answer style="display: none;"}
-Assumptions of ANOVA include: normal distribution of the residuals, homogeneity of variance, independence of observations, and categorical independent variables.
+::: {.flashcard-answer}
+- **Between-groups:** $df_{\text{between}} = k - 1$ (number of groups minus 1)
+- **Within-groups (error):** $df_{\text{within}} = N - k$ (total sample size minus number of groups)
+- **Total:** $df_{\text{total}} = N - 1$
 :::
 :::
 
-## Visualizing Data Distribution
-
-How do boxplots help in visualizing data distribution?
-
-::: {.flashcard onclick="revealAnswer(this)"}
-::: question
+::: {.flashcard tabindex="0" role="button" onclick="toggleCard(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCard(this);}"}
+::: {.flashcard-question}
+6. How do you correctly interpret a p-value in ANOVA?
+:::
+::: {.flashcard-toggle-hint}
 Click to reveal answer
 :::
-
-::: {.answer style="display: none;"}
-Boxplots provide a graphical representation of the distribution of data, showing the median, quartiles, and outliers across different groups or categories.
+::: {.flashcard-answer}
+The probability of observing an $F$-statistic **as extreme or more extreme** than the one calculated, assuming the null hypothesis ($H_0$) is true. If $p < \alpha$ (typically $0.05$), we reject $H_0$.
 :::
 :::
 
-## Calculating Degrees of Freedom
-
-How are degrees of freedom calculated in ANOVA?
-
-::: {.flashcard onclick="revealAnswer(this)"}
-::: question
+::: {.flashcard tabindex="0" role="button" onclick="toggleCard(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCard(this);}"}
+::: {.flashcard-question}
+7. Why do we use post-hoc tests (e.g., Tukey's HSD) instead of multiple unadjusted t-tests?
+:::
+::: {.flashcard-toggle-hint}
 Click to reveal answer
 :::
-
-::: {.answer style="display: none;"}
-Degrees of freedom in ANOVA are calculated as the number of independent observations minus the number of parameters estimated from the sample.
+::: {.flashcard-answer}
+Running multiple unadjusted pairwise t-tests inflates the **family-wise Type I error rate** (false positive risk). Post-hoc tests like Tukey's HSD adjust for multiple comparisons to identify *which specific group pairs* differ while controlling the overall error rate.
 :::
 :::
 
-## Understanding the F Statistic
-
-What does the F statistic represent in ANOVA?
-
-::: {.flashcard onclick="revealAnswer(this)"}
-::: question
+::: {.flashcard tabindex="0" role="button" onclick="toggleCard(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCard(this);}"}
+::: {.flashcard-question}
+8. What is the nonparametric alternative if normality is severely violated?
+:::
+::: {.flashcard-toggle-hint}
 Click to reveal answer
 :::
-
-::: {.answer style="display: none;"}
-The F statistic in ANOVA measures the ratio of variance between groups to variance within groups, indicating whether there are significant differences among group means.
+::: {.flashcard-answer}
+The **Kruskal-Wallis test** (`kruskal.test()` in R), which compares rank distributions across 3 or more independent groups without assuming normal residuals. (If variances are unequal but data are roughly normal, use **Welch's ANOVA** via `oneway.test()`.)
 :::
-:::
-
-## Post-hoc Analysis
-
-What is the purpose of post-hoc analysis in ANOVA?
-
-::: {.flashcard onclick="revealAnswer(this)"}
-::: question
-Click to reveal answer
-:::
-
-::: {.answer style="display: none;"}
-Post-hoc analysis in ANOVA is performed after finding a significant F-statistic to identify which specific groups differ from each other.
-:::
-:::
-
-## Homogeneity of Variance
-
-Why is homogeneity of variance important in ANOVA?
-
-::: {.flashcard onclick="revealAnswer(this)"}
-::: question
-Click to reveal answer
-:::
-
-::: {.answer style="display: none;"}
-Homogeneity of variance ensures that the variability within each group is approximately equal across all groups, which is an assumption for valid ANOVA results.
-:::
-:::
-
-## The F Distribution
-
-How is the p-value calculated from the F distribution?
-
-::: {.flashcard onclick="revealAnswer(this)"}
-::: question
-Click to reveal answer
-:::
-
-::: {.answer style="display: none;"}
-The p-value in ANOVA is calculated based on the F statistic and the degrees of freedom, representing the probability of obtaining the observed results under the null hypothesis.
-:::
-:::
-
-## Sum of Squares
-
-What are Sum of Squares Between (SSB) and Sum of Squares Within (SSW) in ANOVA?
-
-::: {.flashcard onclick="revealAnswer(this)"}
-::: question
-Click to reveal answer
-:::
-
-::: {.answer style="display: none;"}
-SSB represents the variation between groups' means, while SSW represents the variation within each group.
-:::
-:::
-
-## ANOVA Hypotheses
-
-What are the null and alternative hypotheses in ANOVA?
-
-::: {.flashcard onclick="revealAnswer(this)"}
-::: question
-Click to reveal answer
-:::
-
-::: {.answer style="display: none;"}
-The null hypothesis (H₀) states that all group means are equal, while the alternative hypothesis (H₁) states that at least one group mean is different.
-:::
-:::
-
-## ANOVA Assumptions
-
-What assumptions should be checked before performing ANOVA?
-
-::: {.flashcard onclick="revealAnswer(this)"}
-::: question
-Click to reveal answer
-:::
-
-::: {.answer style="display: none;"}
-Before performing ANOVA, it is essential to check assumptions such as normality of residuals, homogeneity of variance, independence of observations, and linearity of relationships.
-:::
-:::
-
-## Comparing ANOVA and t-tests
-
-What is the difference between ANOVA and t-tests?
-
-::: {.flashcard onclick="revealAnswer(this)"}
-::: question
-Click to reveal answer
-:::
-
-::: {.answer style="display: none;"}
-While t-tests are used to compare means between two groups, ANOVA is used to compare means across multiple groups simultaneously.
-:::
-:::
-
-## Understanding Degrees of Freedom
-
-Why are degrees of freedom important in statistical analysis?
-
-::: {.flashcard onclick="revealAnswer(this)"}
-::: question
-Click to reveal answer
-:::
-
-::: {.answer style="display: none;"}
-Degrees of freedom represent the number of independent pieces of information available for estimating statistical parameters, influencing the precision and reliability of statistical tests.
-:::
-:::
-
-## Visualizing ANOVA Results
-
-How can ANOVA results be visually represented?
-
-::: {.flashcard onclick="revealAnswer(this)"}
-::: question
-Click to reveal answer
-:::
-
-::: {.answer style="display: none;"}
-ANOVA results can be visually represented using bar charts, boxplots, or interaction plots to illustrate group differences and statistical significance.
-:::
-:::
-
-## Understanding Post-hoc Tests
-
-When should post-hoc tests be conducted in ANOVA?
-
-::: {.flashcard onclick="revealAnswer(this)"}
-::: question
-Click to reveal answer
-:::
-
-::: {.answer style="display: none;"}
-Post-hoc tests should be conducted after obtaining a significant ANOVA result to determine which specific group differences contribute to the overall significance.
-:::
-:::
-
-## Statistical Power in ANOVA
-
-What is statistical power in ANOVA?
-
-::: {.flashcard onclick="revealAnswer(this)"}
-::: question
-Click to reveal answer
-:::
-
-::: {.answer style="display: none;"}
-Statistical power in ANOVA represents the probability of detecting a true effect or relationship when it exists, minimizing the risk of Type 2 Error.
 :::
 :::
 
 ```{=html}
 <script>
-function revealAnswer(card) {
-  var question = card.querySelector('.question');
-  var answer = card.querySelector('.answer');
-  question.style.display = 'none';
-  answer.style.display = 'block';
+function toggleCard(card) {
+  card.classList.toggle('is-open');
+}
+function toggleAllCards(open) {
+  document.querySelectorAll('.flashcard').forEach(c => c.classList.toggle('is-open', open));
 }
 </script>
-```
-```{=html}
-<style>
-.flashcard {
-  width: 300px;
-  height: auto;
-  background-color: #f0f0f0;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  margin-bottom: 20px;
-  overflow: hidden;
-}
-
-.flashcard .question,
-.flashcard .answer {
-  padding: 10px;
-  text-align: center;
-}
-
-.flashcard .question {
-  cursor: pointer;
-}
-
-.flashcard .answer {
-  display: none;
-}
-</style>
 ```

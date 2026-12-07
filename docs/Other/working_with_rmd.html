@@ -75,7 +75,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f17caaac48426fa16e753065ab0207b0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-edea2f37dd155b60faf08ba51f9639de.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -178,25 +178,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="dropdown-item" href="../Lectures/introduction-to-logistic-regression.html">
  <span class="dropdown-text">Introduction to Logistic Regression</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="../Lectures/QI_and_EBP.html">
- <span class="dropdown-text">Q&amp;A for EBP and QI Projects</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-flashcards" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Flashcards</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-flashcards">    
-        <li>
-    <a class="dropdown-item" href="../Flashcards/flashcards_anova.html">
- <span class="dropdown-text">ANOVA</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Flashcards/flashcards_2wanova.html">
- <span class="dropdown-text">2-Way ANOVA</span></a>
-  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -206,38 +187,63 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <ul class="dropdown-menu" aria-labelledby="nav-menu-assignments">    
         <li>
     <a class="dropdown-item" href="../Assignments/hw1.html">
- <span class="dropdown-text">HW1</span></a>
+ <span class="dropdown-text">HW 1: R &amp; Preliminaries</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Assignments/hw2.html">
- <span class="dropdown-text">HW2</span></a>
+ <span class="dropdown-text">HW 2: One-Way ANOVA</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Assignments/hw3.html">
- <span class="dropdown-text">HW3</span></a>
+ <span class="dropdown-text">HW 3: Two-Way ANOVA</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Assignments/hw4.html">
- <span class="dropdown-text">HW4</span></a>
+ <span class="dropdown-text">HW 4: Repeated-Measures ANOVA</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Assignments/hw5.html">
- <span class="dropdown-text">HW5</span></a>
+ <span class="dropdown-text">HW 5: Linear Regression</span></a>
   </li>  
+        <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="../Assignments/midterm.html">
- <span class="dropdown-text">Midterm Presentation</span></a>
+ <span class="dropdown-text">Midterm Project (ANOVA)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Assignments/final.html">
- <span class="dropdown-text">Final Project</span></a>
+ <span class="dropdown-text">Final Project (MLR)</span></a>
   </li>  
     </ul>
   </li>
-  <li class="nav-item">
-    <a class="nav-link" href="../Other/aboutDrL.html"> 
-<span class="menu-text">About Dr.&nbsp;L</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-resources" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Resources</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-resources">    
+        <li>
+    <a class="dropdown-item" href="../Other/working_with_rmd.html">
+ <span class="dropdown-text">Working with R Markdown</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../Flashcards/flashcards_anova.html">
+ <span class="dropdown-text">Flashcards: One-Way ANOVA</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Flashcards/flashcards_2wanova.html">
+ <span class="dropdown-text">Flashcards: Two-Way ANOVA</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Lectures/QI_and_EBP.html">
+ <span class="dropdown-text">Q&amp;A for EBP and QI Projects</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../Other/aboutDrL.html">
+ <span class="dropdown-text">About Dr.&nbsp;L</span></a>
+  </li>  
+    </ul>
+  </li>
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -255,13 +261,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#what-is-r-markdown" id="toc-what-is-r-markdown" class="nav-link active" data-scroll-target="#what-is-r-markdown">What is R Markdown?</a></li>
-  <li><a href="#the-anatomy-of-an-r-markdown-file" id="toc-the-anatomy-of-an-r-markdown-file" class="nav-link" data-scroll-target="#the-anatomy-of-an-r-markdown-file">The Anatomy of an R Markdown File</a>
+  <li><a href="#anatomy-of-an-r-markdown-file" id="toc-anatomy-of-an-r-markdown-file" class="nav-link" data-scroll-target="#anatomy-of-an-r-markdown-file">Anatomy of an R Markdown File</a>
   <ul class="collapse">
   <li><a href="#the-yaml-header" id="toc-the-yaml-header" class="nav-link" data-scroll-target="#the-yaml-header">1. The YAML Header</a></li>
-  <li><a href="#text-markdown" id="toc-text-markdown" class="nav-link" data-scroll-target="#text-markdown">2. Text (Markdown)</a></li>
-  <li><a href="#code-chunks" id="toc-code-chunks" class="nav-link" data-scroll-target="#code-chunks">3. Code Chunks</a></li>
+  <li><a href="#written-text-markdown" id="toc-written-text-markdown" class="nav-link" data-scroll-target="#written-text-markdown">2. Written Text (Markdown)</a></li>
+  <li><a href="#r-code-chunks" id="toc-r-code-chunks" class="nav-link" data-scroll-target="#r-code-chunks">3. R Code Chunks</a></li>
   </ul></li>
-  <li><a href="#how-to-complete-your-assignments" id="toc-how-to-complete-your-assignments" class="nav-link" data-scroll-target="#how-to-complete-your-assignments">How to Complete Your Assignments</a></li>
+  <li><a href="#how-to-complete-your-homework-assignments" id="toc-how-to-complete-your-homework-assignments" class="nav-link" data-scroll-target="#how-to-complete-your-homework-assignments">How to Complete Your Homework Assignments</a></li>
   <li><a href="#troubleshooting" id="toc-troubleshooting" class="nav-link" data-scroll-target="#troubleshooting">Troubleshooting</a></li>
   </ul>
 </nav>
@@ -290,65 +296,68 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="what-is-r-markdown" class="level1">
 <h1>What is R Markdown?</h1>
-<p>R Markdown (<code>.Rmd</code>) is a file format that allows you to save and execute R code within a document. It combines your code, the output of that code (graphs, tables, values), and your written commentary into a single nice-looking report (HTML, PDF, or Word).</p>
+<p>R Markdown (<code>.Rmd</code>) is a file format that combines your R code, the output of that code (graphs, tables, statistical summaries), and your written commentary into a single reproducible report (HTML, PDF, or Word).</p>
 </section>
-<section id="the-anatomy-of-an-r-markdown-file" class="level1">
-<h1>The Anatomy of an R Markdown File</h1>
-<p>An RMD file has three main parts:</p>
+<section id="anatomy-of-an-r-markdown-file" class="level1">
+<h1>Anatomy of an R Markdown File</h1>
+<p>An <code>.Rmd</code> file has three main parts:</p>
 <section id="the-yaml-header" class="level2">
 <h2 class="anchored" data-anchor-id="the-yaml-header">1. The YAML Header</h2>
-<p>This is the block of text at the very top of the file, enclosed by three dashes (<code>---</code>). It controls the document’s settings.</p>
+<p>The block of text at the very top of the file, enclosed by three dashes (<code>---</code>), controls document metadata and output format:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">"Homework 1"</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">"NPHD 9040 Homework 1"</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">author</span><span class="kw">:</span><span class="at"> </span><span class="st">"Your Name"</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">date</span><span class="kw">:</span><span class="at"> </span><span class="st">"2024-01-01"</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">output</span><span class="kw">:</span><span class="at"> html_document</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>What you do:</strong> Change the <code>author</code> and <code>date</code> to your own.</p>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">date</span><span class="kw">:</span><span class="at"> </span><span class="st">"2027-01-26"</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">output</span><span class="kw">:</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">html_document</span><span class="kw">:</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">toc</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>What you do:</strong> Update <code>author</code> and <code>date</code> to your own name and submission date.</p>
 </section>
-<section id="text-markdown" class="level2">
-<h2 class="anchored" data-anchor-id="text-markdown">2. Text (Markdown)</h2>
-<p>You can type normal text anywhere in the document (outside of the code chunks). You can use Markdown syntax to format your text:</p>
+<section id="written-text-markdown" class="level2">
+<h2 class="anchored" data-anchor-id="written-text-markdown">2. Written Text (Markdown)</h2>
+<p>Type your answers and statistical interpretations in the white space outside code chunks using simple Markdown formatting:</p>
 <ul>
-<li><strong>Bold</strong>: <code>**text**</code> -&gt; <strong>text</strong></li>
-<li><em>Italic</em>: <code>*text*</code> -&gt; <em>text</em></li>
-<li>Headers: <code>#</code> for main titles, <code>##</code> for section titles.</li>
+<li><strong>Bold</strong>: <code>**text**</code> → <strong>text</strong></li>
+<li><em>Italic</em>: <code>*text*</code> → <em>text</em></li>
+<li>Section headers: <code>#</code> for main headings, <code>##</code> for subheadings</li>
 </ul>
 </section>
-<section id="code-chunks" class="level2">
-<h2 class="anchored" data-anchor-id="code-chunks">3. Code Chunks</h2>
-<p>This is where your R code lives. A code chunk looks like this:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>`r ''````{r}</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu"># This is a comment inside code</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>mean(c(1, 2, 3))</span>
+<section id="r-code-chunks" class="level2">
+<h2 class="anchored" data-anchor-id="r-code-chunks">3. R Code Chunks</h2>
+<p>R code lives inside fenced code chunks starting with <code>```{r}</code> and ending with <code>```</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Comments start with #</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>))</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
-<li><strong>Insert a Chunk</strong>: You can type it manually or use the shortcut <code>Ctrl + Alt + I</code> (Windows) or <code>Cmd + Option + I</code> (Mac).</li>
-<li><strong>Run a Chunk</strong>: Click the green “Play” button at the top right of the chunk to run the code and see the output immediately below it.</li>
+<li><strong>Insert a Chunk:</strong> Type it manually or press <code>Ctrl + Alt + I</code> (Windows) / <code>Cmd + Option + I</code> (Mac).</li>
+<li><strong>Run a Chunk:</strong> Click the green <strong>Play</strong> arrow at the top right of a chunk to run it and preview output right below.</li>
 </ul>
 </section>
 </section>
-<section id="how-to-complete-your-assignments" class="level1">
-<h1>How to Complete Your Assignments</h1>
+<section id="how-to-complete-your-homework-assignments" class="level1">
+<h1>How to Complete Your Homework Assignments</h1>
 <ol type="1">
-<li><strong>Download the Template</strong>: Use the link provided in the assignment page.</li>
-<li><strong>Open in RStudio</strong>: Do not just double-click; ensure it opens in RStudio.</li>
-<li><strong>Edit</strong>:
+<li><strong>Create a folder for the assignment</strong> on your computer (e.g., <code>NPHD9040/HW1/</code>).</li>
+<li><strong>Download the <code>.Rmd</code> template and dataset(s)</strong> from the assignment page and save them into that <strong>same folder</strong>.</li>
+<li><strong>Open the <code>.Rmd</code> file in RStudio</strong> (File → Open File).</li>
+<li><strong>Edit the file:</strong>
 <ul>
-<li>Update the YAML top section with your name.</li>
-<li>Scroll down to the questions.</li>
-<li>Type your specific code into the empty code chunks provided (e.g., <code># Your code here</code>).</li>
-<li>Type your written answers in the white space outside the chunks.</li>
+<li>Update <code>author</code> and <code>date</code> in the YAML header.</li>
+<li>Add your R code inside each provided code chunk (<code># Your code here</code>).</li>
+<li>Type your written answers and interpretations where prompted.</li>
 </ul></li>
-<li><strong>Knit</strong>: When you are finished, click the <strong>Knit</strong> button at the top of the editor window. This will execute all your code from scratch and create an HTML file.</li>
-<li><strong>Submit</strong>: Upload both the <code>.Rmd</code> file and the resulting <code>.html</code> file to Canvas.</li>
+<li><strong>Knit the document:</strong> Click the <strong>Knit</strong> button at the top of the editor pane. RStudio executes every chunk cleanly from top to bottom and generates an HTML (or PDF/Word) report.</li>
+<li><strong>Submit to Canvas:</strong> Upload <strong>both</strong> your completed <code>.Rmd</code> file and the rendered output file (HTML, PDF, or Word).</li>
 </ol>
 </section>
 <section id="troubleshooting" class="level1">
 <h1>Troubleshooting</h1>
 <ul>
-<li><strong>Code error?</strong> If your code has an error, the document will likely fail to Knit. Check the “Render” tab or run your chunks manually to find the mistake.</li>
-<li><strong>Missing package?</strong> If you see “there is no package called…”, run <code>install.packages("package_name")</code> in your <strong>Console</strong> (bottom left), not in the RMD file itself.</li>
+<li><strong>Knitting fails with a code error?</strong> Check the <strong>R Markdown</strong> tab (bottom pane in RStudio) for the line number and error message, or run your chunks one by one from the top.</li>
+<li><strong>“Cannot open file … No such file or directory”?</strong> Make sure the <code>.csv</code> dataset is saved in the <strong>exact same folder</strong> as your <code>.Rmd</code> file and check spelling/capitalization.</li>
+<li><strong>“There is no package called…”?</strong> Run <code>install.packages("package_name")</code> once in the <strong>Console</strong> (bottom left) — do <strong>not</strong> put <code>install.packages()</code> inside your <code>.Rmd</code> chunks.</li>
 </ul>
 
 

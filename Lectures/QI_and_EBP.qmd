@@ -5,14 +5,12 @@ format:
   html:
     toc: true
     toc-title: "Topics"
-    css: styles.css
 ---
 
-[**Download R Code for this Lecture**](code/QI_and_EBP.R){ .btn .btn-primary }
-
-
-
-This page presents frequently asked statistics questions by students related to QI and EBP final projects. Links for the [t-test](https://ucincinnati.shinyapps.io/ttest/) or [chi-square](https://ucincinnati.shinyapps.io/chimc/). Please email [joshua.lambert@uc.edu](mailto:joshua.lambert@uc.edu) with more questions.
+::: {.callout-note}
+## Quick Calculators & Note
+This reference page collects frequently asked statistics questions from DNP QI and EBP projects. Interactive web calculators: [t-test Calculator](https://ucincinnati.shinyapps.io/ttest/) and [Chi-square Calculator](https://ucincinnati.shinyapps.io/chimc/). For NPHD 9040 coursework, all analyses are performed in R. Email [joshua.lambert\@uc.edu](mailto:joshua.lambert@uc.edu) with additional questions.
+:::
 
 ---
 

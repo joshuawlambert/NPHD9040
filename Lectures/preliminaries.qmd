@@ -1,14 +1,12 @@
 ---
 title: "Preliminaries"
 author: "Dr. Joshua Lambert"
-output: html
 format:
   html:
     toc: true
     toc-title: "Preliminary Steps"
     code-fold: false
     code-tools: true
-    css: ../styles.css
 ---
 
 [**Download R Code for this Lecture**](code/preliminaries.R){ .btn .btn-primary }
@@ -32,6 +30,11 @@ Before conducting statistical analyses in R, it's crucial to follow these steps:
 - Research Question: Does a new pain management intervention reduce pain scores compared to standard care?
 - H₀: The mean pain score is the same for both groups.
 - Hₐ: The mean pain score differs between groups.
+
+### Independent vs. Dependent Variables
+
+-   **Independent Variable (IV / Predictor / Factor):** The variable manipulated, assigned, or used to group or predict outcomes (e.g., treatment group, hours of sleep, time/intervention phase such as pre vs. post).
+-   **Dependent Variable (DV / Outcome):** The measured outcome expected to respond to or vary across the independent variable (e.g., anxiety score, reaction time, blood pressure).
 
 ### Pick Appropriate Variables and Measures
 
@@ -59,12 +62,12 @@ pain_level <- factor(c("low", "medium", "high", "low", "high"),
 
 -   The p-value is a statistical measure that helps assess evidence against the null hypothesis.
 -   **Pros:**
-    -   Easy to interpret.
-    -   Helps determine statistical significance.
+    -   Widely standardized across journals and statistical software.
+    -   Provides a consistent decision rule for hypothesis testing at a pre-specified $\alpha$ level.
 -   **Cons:**
-    -   Often misinterpreted (e.g., "significant" does not always imply clinical relevance).
-    -   Can be misleading in the presence of small sample sizes.
-    -   Does not measure effect size or practical importance.
+    -   Frequently misinterpreted ("statistically significant" does not automatically mean clinically important).
+    -   Sensitive to sample size (very large samples can yield small p-values for trivial effects; small samples may miss real effects).
+    -   Does not by itself measure effect size or practical importance — always report effect sizes and confidence intervals alongside p-values.
 
 > **💡 R Tip**: In R, p-values are typically found in the output of statistical tests. Look for columns labeled `Pr(>|t|)`, `p-value`, or similar. A common threshold is p < 0.05 for statistical significance.
 
@@ -312,21 +315,22 @@ legend("topright",
 # Reset plot layout
 par(mfrow = c(1, 1))
 
-# Step 10: Check assumptions visually
-# Normality of pain reduction
-cat("\n\nShapiro-Wilk Test for Normality (Pain Reduction):\n")
-shapiro.test(pain_study$pain_reduction)
+# Step 10: Check normality of model residuals (not the pooled outcome across groups!)
+pain_model <- aov(pain_reduction ~ treatment, data = pain_study)
+cat("\n\nShapiro-Wilk Test for Normality of Model Residuals:\n")
+shapiro.test(residuals(pain_model))
 
-# Q-Q plot for normality
-qqnorm(pain_study$pain_reduction)
-qqline(pain_study$pain_reduction, col = "red")
+# Q-Q plot for model residuals
+qqnorm(residuals(pain_model), main = "Normal Q-Q Plot of Model Residuals")
+qqline(residuals(pain_model), col = "red")
 
 # Step 11: Save cleaned data (optional)
 # write.csv(pain_study, "pain_study_cleaned.csv", row.names = FALSE)
 
 cat("\n\n=== Exploratory Analysis Complete ===\n")
-cat("Next steps: Proceed with formal statistical testing in the [Introduction to ANOVA](introduction-to-anova.qmd) lecture.\n")
 ```
+
+Next steps: Proceed with formal statistical testing in the [Introduction to ANOVA](introduction-to-anova.qmd) lecture.
 
 ## Key Takeaways
 

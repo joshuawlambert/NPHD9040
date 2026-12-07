@@ -8,7 +8,8 @@ project:
     - "!Assignments/hw_templates/*"
   resources:
     - "Assignments/hw_templates"
-
+    - "course_data"
+    - "Lectures/code"
 
 website:
   title: "NPHD 9040"
@@ -40,42 +41,40 @@ website:
             href: Lectures/introduction-to-multiple-linear-regression.qmd
           - text: "Introduction to Logistic Regression"
             href: Lectures/introduction-to-logistic-regression.qmd
-          - text: "Q&A for EBP and QI Projects"
-            href: Lectures/QI_and_EBP.qmd
-      - text: "Flashcards"
-        menu:
-          - text: "ANOVA"
-            href: Flashcards/flashcards_anova.qmd
-          - text: "2-Way ANOVA"
-            href: Flashcards/flashcards_2wanova.qmd
       - text: "Assignments"
         menu:
-          - text: "HW1"
+          - text: "HW 1: R & Preliminaries"
             href: Assignments/hw1.qmd
-          - text: "HW2"
+          - text: "HW 2: One-Way ANOVA"
             href: Assignments/hw2.qmd
-          - text: "HW3"
+          - text: "HW 3: Two-Way ANOVA"
             href: Assignments/hw3.qmd
-          - text: "HW4"
+          - text: "HW 4: Repeated-Measures ANOVA"
             href: Assignments/hw4.qmd
-          - text: "HW5"
+          - text: "HW 5: Linear Regression"
             href: Assignments/hw5.qmd
-
-          - text: "Midterm Presentation"
+          - text: "---"
+          - text: "Midterm Project (ANOVA)"
             href: Assignments/midterm.qmd
-          - text: "Final Project"
+          - text: "Final Project (MLR)"
             href: Assignments/final.qmd
-      - text: "About Dr. L"
-        href: Other/aboutDrL.qmd
+      - text: "Resources"
+        menu:
+          - text: "Working with R Markdown"
+            href: Other/working_with_rmd.qmd
+          - text: "Flashcards: One-Way ANOVA"
+            href: Flashcards/flashcards_anova.qmd
+          - text: "Flashcards: Two-Way ANOVA"
+            href: Flashcards/flashcards_2wanova.qmd
+          - text: "Q&A for EBP and QI Projects"
+            href: Lectures/QI_and_EBP.qmd
+          - text: "---"
+          - text: "About Dr. L"
+            href: Other/aboutDrL.qmd
 
 format:
   html:
     toc: true
     toc-depth: 3
     theme: journal
-    columns: 12
     css: styles.css
-
-
-
-

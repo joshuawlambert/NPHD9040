@@ -1,165 +1,133 @@
 ---
 title: "NPHD 9040 Homework 1"
 subtitle: "Getting Started with R & Preliminaries"
-format: 
+format:
   html:
     toc: true
-    css: ../styles.css
 ---
+
 ::: {.callout-tip icon=false}
 ## New to R Markdown?
-[**Click here for a guide on Getting Started with R Markdown**](../Other/working_with_rmd.qmd)
+[**Click here for a guide on Working with R Markdown**](../Other/working_with_rmd.qmd)
 :::
 
 ::: {.callout-note icon=false}
 ## Downloads
-[**Download Assignment Template**](hw_templates/hw1.Rmd){ .btn .btn-primary}
-
-[**Download Data: Coffee Data.csv**](../course_data/Coffee Data.csv){ .btn .btn-success }
-
+<a href="hw_templates/hw1.Rmd" download="hw1.Rmd" class="btn btn-primary">Download Assignment Template (hw1.Rmd)</a>
+<a href="../course_data/coffee_data.csv" download="coffee_data.csv" class="btn btn-success">Download Data (coffee_data.csv)</a>
 :::
-
 
 # Instructions
 
-1.  **Download** the assignment template (right-click and "Save Link As..." on the button above).
-2.  **Open** the `.Rmd` file in RStudio.
-3.  **Complete** the assignment by adding your R code chunks and written answers where indicated.
-4.  **Submission**: Submit **BOTH** your completed R Markdown file (`.Rmd`) and the rendered output file (HTML, PDF, or Word) to Canvas.
+1. **Download** both the assignment template (`hw1.Rmd`) and the dataset (`coffee_data.csv`) into the **same folder** on your computer.
+2. **Open** `hw1.Rmd` in RStudio and update the `author` and `date` fields at the top.
+3. **Complete** each question by adding your R code inside the chunks and your written answers below them.
+4. **Knit & Submit**: Click **Knit** in RStudio and submit **BOTH** your completed `.Rmd` file and the rendered output file (HTML, PDF, or Word) to Canvas.
 
-**Goal**: This assignment is designed to ensure you are effectively set up with R and RStudio, to practice manual data entry and calculation with vectors, and to perform basic plotting.
+**Goal**: Verify that your R and RStudio environment is ready, practice creating vectors and data frames, generate basic plots, import a CSV dataset, and identify variables in research scenarios.
 
 # Question 1: R Setup
 
 **Task**: Demonstrate that your R environment is ready.
 
-1.  Open RStudio.
-2.  In the Console pane, type `R.version.string` and press Enter.
-3.  Take a screenshot of your full RStudio window showing this output.
+1. Open RStudio.
+2. In the **Console** pane, type `R.version.string` and press Enter (or run it in an R chunk).
+3. Take a screenshot of your full RStudio window showing this output and embed it in your `.Rmd` file (or include the R chunk output showing `R.version.string`).
 
 **Produce**:
-*   An image file (e.g., png or jpg) embedded below.
+
+- A screenshot of RStudio showing your R version output (or embedded image via `![My RStudio](path/to/image.png)`).
 
 ::: {.callout-tip}
 ## Hint
-Unsure where to find the console? Check the [interface overview](../Lectures/getting-started-with-r.qmd#understanding-the-rstudio-interface).
+Review the [RStudio interface overview](../Lectures/getting-started-with-r.qmd#understanding-the-rstudio-interface).
 :::
-
-*Replace this text with your screenshot: `![My RStudio](path/to/image.png)` or simply paste your image here if your editor supports it.*
 
 # Question 2: Vectors and Manual Data Entry
 
-**Task**: Create a dataset from scratch using vectors.
+**Task**: Create a small dataset from scratch using three numeric vectors:
 
-1.  Create a vector called `height_cm` with the following values: `165, 170, 178, 160, 182`
-2.  Create a vector called `weight_kg` with the following values: `68, 75, 82, 55, 90`
-3.  Create a vector called `sbp` (Systolic Blood Pressure) with values: `120, 135, 140, 115, 150`
-
-**produce**:
-*   **Code**: The R commands to create these three vectors.
-
-::: {.callout-tip}
-## Hint
-Review how to create vectors using the `c()` function in [Getting Started with R](../Lectures/getting-started-with-r.qmd#vectors).
-:::
-
-```{r}
-#| label: create-vectors
-
-# Your code here
-```
-
-# Question 3: Calculations and Dataframes
-
-**Task**: Perform calculations on vectors and combine them.
-
-1.  Create a new vector `height_m` by dividing `height_cm` by 100.
-2.  Calculate `bmi` using the formula: $BMI = \frac{weight_{kg}}{height_m^2}$.
-3.  Combine `height_cm`, `weight_kg`, `sbp`, and `bmi` into a data frame called `health_data`.
-4.  Print the `health_data` object.
+1. `height_cm`: `165, 170, 178, 160, 182`
+2. `weight_kg`: `68, 75, 82, 55, 90`
+3. `sbp` (Systolic Blood Pressure): `120, 135, 140, 115, 150`
 
 **Produce**:
-*   **Code**: Calculations and data frame creation.
-*   **Output**: The printed data frame showing all 5 subjects.
+
+- **Code**: The R commands using `c()` to create all three vectors.
 
 ::: {.callout-tip}
 ## Hint
-Need help computing the math or creating a dataframe? See [Functions](../Lectures/getting-started-with-r.qmd#functions) and [Data Frames](../Lectures/getting-started-with-r.qmd#data-frames).
+Review [Vectors](../Lectures/getting-started-with-r.qmd#vectors) in Getting Started with R.
 :::
 
-```{r}
-#| label: calc-bmi
+# Question 3: Calculations and Data Frames
 
-# Your code here
-```
+**Task**: Perform vectorized calculations and combine your vectors into a data frame.
 
-# Question 4: Basic Graphing
-
-**Task**: Visualize your manually created data.
-
-1.  Create a **Histogram** of the `bmi` variable. Give it a title "Distribution of BMI" and label the x-axis "BMI".
-2.  Create a **Scatterplot** plotting `bmi` on the X-axis and `sbp` on the Y-axis. Title it "BMI vs Systolic BP".
+1. Create `height_m` by dividing `height_cm` by `100`.
+2. Calculate `bmi` using the formula: $\text{BMI} = \frac{\text{weight}_{\text{kg}}}{\text{height}_{\text{m}}^2}$.
+3. Combine `height_cm`, `weight_kg`, `sbp`, and `bmi` into a data frame called `health_data`.
+4. Print the `health_data` object.
 
 **Produce**:
-*   **Code**: `hist()` and `plot()` commands.
-*   **Output**: The two plots.
-*   **Interpretation**: Briefly describe the relationship you see in the scatterplot (e.g., as BMI increases, what happens to SBP?).
+
+- **Code**: Vectorized arithmetic and `data.frame()` creation.
+- **Output**: The printed `health_data` table showing all 5 subjects.
 
 ::: {.callout-tip}
 ## Hint
-See [Graphing Your Data](../Lectures/graphing-your-data.qmd) for examples of histograms and scatterplots (check sections [Histogram](../Lectures/graphing-your-data.qmd#histogram) and [Scatter Plot](../Lectures/graphing-your-data.qmd#scatter-plot)).
+Review [Creating New Variables](../Lectures/getting-started-with-r.qmd#creating-new-variables) and [Data Frames](../Lectures/getting-started-with-r.qmd#data-frames).
 :::
 
-```{r}
-#| label: basic-plots
+# Question 4: Visualizing Relationships
 
-# Your code here
-```
+**Task**: Visualize your manually created `health_data` dataset.
 
-# Question 5: Loading External Data
-
-**Task**: Load the course dataset `Coffee Data.csv`.
-
-1.  Download the dataset from the link at the top of the page.
-2.  Load it into an R object named `coffee` using `read.csv()`.
-3.  Display the first 6 rows using the `head()` function.
+1. Create a **Scatterplot** with `bmi` on the X-axis and `sbp` on the Y-axis. Give it the title `"BMI vs Systolic BP"` and clear axis labels (`xlab = "BMI"`, `ylab = "Systolic BP (mmHg)"`).
+2. Briefly describe the direction and strength of the relationship you observe.
 
 **Produce**:
-*   **Code**: The R commands to read the file and display the head.
-*   **Output**: The standard R output showing the data frame structure.
+
+- **Code**: Your `plot()` command.
+- **Output**: The scatterplot.
+- **Interpretation**: 1–2 sentences describing how systolic BP changes as BMI increases.
 
 ::: {.callout-tip}
 ## Hint
-Forgotten how to read a CSV? Review [Importing Data](../Lectures/getting-started-with-r.qmd#reading-data-from-csv-files).
+Review [Scatter Plot](../Lectures/graphing-your-data.qmd#scatter-plot) in Graphing Your Data.
 :::
 
-```{r}
-#| label: load-data
-#| warning: false
+# Question 5: Loading External Data & Distribution Plot
 
-# Your code here
-```
+**Task**: Import and inspect the course dataset `coffee_data.csv` (48 coffee-brewing observations).
 
-# Question 6: Research Scenarios
-
-**Task**: For each research scenario, identify the variables.
+1. Load `coffee_data.csv` into an R object named `coffee` using `read.csv("coffee_data.csv")`.
+2. Display the **first 6 rows** using `head(coffee)`.
+3. Create a **Histogram** of `coffee$Strength` with the title `"Distribution of Coffee Strength"` and x-axis label `"Strength"`.
 
 **Produce**:
-*   **Written Answer**: Clearly state the Independent Variable (IV) and Dependent Variable (DV) for each case.
+
+- **Code**: The `read.csv()`, `head()`, and `hist()` commands.
+- **Output**: The first 6 rows of `coffee` and the histogram.
 
 ::: {.callout-tip}
 ## Hint
-Need a refresher on Independent vs Dependent variables? Check the [Preliminaries Lecture](../Lectures/preliminaries.qmd).
+Review [Reading Data from CSV Files](../Lectures/getting-started-with-r.qmd#reading-data-from-csv-files) and [Histogram](../Lectures/graphing-your-data.qmd#histogram).
 :::
 
-1.  **Scenario**: A researcher wants to study if the type of music played in a waiting room (Classical, Jazz, or No Music) affects patient anxiety levels (measured on a scale of 1-10).
-    *   **IV**: [Your Answer Here]
-    *   **DV**: [Your Answer Here]
+# Question 6: Research Scenarios (Identifying IV & DV)
 
-2.  **Scenario**: A study looks at whether the number of hours of sleep (continuous variable) predicts reaction time (milliseconds) in drivers.
-    *   **IV**: [Your Answer Here]
-    *   **DV**: [Your Answer Here]
+**Task**: For each research scenario below, identify the **Independent Variable (IV)** and the **Dependent Variable (DV)**.
 
-3.  **Scenario**: Comparing the blood pressure of patients before and after an exercise intervention.
-    *   **IV**: [Your Answer Here]
-    *   **DV**: [Your Answer Here]
+**Produce**:
+
+- **Written Answer**: Clearly state the IV and DV for all three scenarios.
+
+::: {.callout-tip}
+## Hint
+Review [Independent vs. Dependent Variables](../Lectures/preliminaries.qmd#independent-vs.-dependent-variables) in the Preliminaries lecture.
+:::
+
+1. **Scenario**: A researcher studies whether the type of music played in a waiting room (Classical, Jazz, or No Music) affects patient anxiety levels (measured on a 1–10 scale).
+2. **Scenario**: A study examines whether hours of sleep (continuous) predicts reaction time (milliseconds) in drivers.
+3. **Scenario**: A clinical study compares patients' systolic blood pressure before versus after an 8-week exercise intervention (Time / Intervention Phase: Pre vs. Post).

@@ -1,126 +1,92 @@
 ---
 title: "NPHD 9040 Homework 4"
-subtitle: "Repeated Measures ANOVA"
-author: "Your Name Here"
-date: "Due Date"
-format: 
-  html:
+subtitle: "Repeated-Measures ANOVA"
+author: "Your Name"
+date: "2027-03-23"
+output:
+  html_document:
     toc: true
 ---
 
 # Instructions
 
-1.  **Download** the assignment template (right-click and "Save Link As..." on the button above).
-2.  **Open** the `.Rmd` file in RStudio.
-3.  **Complete** the assignment by adding your R code chunks and written answers where indicated.
-4.  **Submission**: Submit **BOTH** your completed R Markdown file (`.Rmd`) and the rendered output file (HTML, PDF, or Word) to Canvas.
+1. Make sure `rm_ex.csv` is saved in the **same folder** as this `hw4.Rmd` file.
+2. Update `author` and `date` in the YAML header above.
+3. Add your R code inside each chunk and type your written answers below each chunk.
+4. Click **Knit** in RStudio and submit **BOTH** your completed `.Rmd` file and the rendered output file (HTML, PDF, or Word) to Canvas.
 
-**Goal**: This assignment covers One-Way Repeated Measures ANOVA.
+---
 
 # Question 1: Data Import and Structure
 
-**Task**: Load and format data.
+**Task**: Load `rm_ex.csv` into `rm_data`, convert `Subject` to a factor, order `Time` as `c("Baseline", "Week1", "Week3")`, and display `str(rm_data)` and `head(rm_data)`.
 
-1.  Load `rm_ex.csv`.
-2.  **Crucial Step**: Ensure `Subject` is a Factor. Ensure `Time` is a Factor.
+> **Hint:** Review [Worked Example in R](https://joshuawlambert.github.io/NPHD9040/Lectures/introduction-to-repeated-measures-anova.html#worked-example-in-r).
 
-**Produce**:
-*   **Code**: Loading and `as.factor()` conversion.
-*   **Output**: Verification (str or summary).
-
-::: {.callout-tip}
-## Hint
-Subject ID must be a factor for the error term to work. See [Understanding the Structure](../Lectures/introduction-to-repeated-measures-anova.qmd#understanding-the-structure-of-a-repeated-measures-design).
-:::
-
-```{r}
-#| label: load-data
-#| warning: false
-
+```{r import-rm, warning=FALSE}
 # Your code here
+
 ```
 
-# Question 2: Descriptive Statistics and Visualization
+**Explanation:** [Why must Subject be converted to a factor rather than left as numeric?]
 
-**Task**: Visualize subject trajectories.
+---
 
-1.  Calculate Means by Time.
-2.  Create a "Spaghetti Plot" (lines connecting each subject's data points) OR a Boxplot by Time.
+# Question 2: Visualization Across Time
 
-**Produce**:
-*   **Code**: Plotting commands.
-*   **Output**: The plot.
-*   **Interpretation**: Do subjects seem to increase or decrease over time? Is there a consistent pattern?
+**Task**: Calculate mean and SD of `BP` at each `Time`, and create a boxplot or spaghetti plot of `BP` across `Time`.
 
-::: {.callout-tip}
-## Hint
-While the lecture focuses on analysis, you can see general graphing tips in [Reference](../Lectures/graphing-your-data.qmd) or check out general R resources for "spaghetti plots".
-:::
+> **Hint:** Review [Worked Example in R](https://joshuawlambert.github.io/NPHD9040/Lectures/introduction-to-repeated-measures-anova.html#worked-example-in-r).
 
-```{r}
-#| label: visualize-rm
-
+```{r plot-rm}
 # Your code here
+
 ```
 
-# Question 3: Assumption Checking
+**Observation:** [Describe the trend in BP across Baseline, Week1, and Week3.]
 
-**Task**: Understand Sphericity.
+---
 
-1.  Repeated measures ANOVA assumes "Sphericity".
-2.  Provide a written definition.
-3.  (Optional) Run `ezANOVA` or `anova_test` (rstatix) to see Mauchly's Test for Sphericity results.
+# Question 3: Sphericity & Assumptions
 
-**Produce**:
-*   **Written Answer**: What is sphericity? Why does it matter?
-*   **(Optional) Code/Output**: Mauchly's test result.
+**Task**: Define **Sphericity** in your own words and explain what adjustment is used if Mauchly's test is significant ($p < 0.05$). *(Optional: run `ez::ezANOVA()` below to view Mauchly's test.)*
 
-::: {.callout-tip}
-## Hint
-Read about [Sphericity Assumption](../Lectures/introduction-to-repeated-measures-anova.qmd#sphericity-assumption).
-:::
+> **Hint:** Review [Assumptions and Sphericity](https://joshuawlambert.github.io/NPHD9040/Lectures/introduction-to-repeated-measures-anova.html#assumptions-and-sphericity).
 
-# Question 4: Run Repeated Measures ANOVA
-
-**Task**: Determine if Time has an effect.
-
-1.  Run the Repeated Measures ANOVA. (Hint: `aov(BP ~ Time + Error(Subject/Time))`).
-2.  Display the summary.
-
-**Produce**:
-*   **Code**: The `aov` command with the Error term.
-*   **Output**: The ANOVA summary table.
-*   **Interpretation**: Is the effect of Time significant? Report F, df, and p-value.
-
-::: {.callout-tip}
-## Hint
-See [Example 1 in Repeated Measures](../Lectures/introduction-to-repeated-measures-anova.qmd#examples-of-repeated-measures-anova-in-nursing-research) for `ezANOVA` usage, or standard R guides for `aov`.
-:::
-
-```{r}
-#| label: run-rm-anova
-
-# Your code here
+```{r check-sphericity, message=FALSE, warning=FALSE}
+# Optional: if ez is installed, uncomment the lines below
+# library(ez)
+# ezANOVA(data = rm_data, dv = BP, wid = Subject, within = Time)
 ```
 
-# Question 5: Post-Hoc Analysis
+**Written Answer:** [Define sphericity and explain what correction is applied when violated.]
 
-**Task**: Pairwise comparisons.
+---
 
-1.  If Time is significant, test differences between specific time points (Baseline vs Week 1, etc.) using `pairwise.t.test` with `paired = TRUE` and a correction method (like Bonferroni).
+# Question 4: Running the Repeated-Measures ANOVA
 
-**Produce**:
-*   **Code**: Pairwise t-test command.
-*   **Output**: Matrix of p-values.
-*   **Interpretation**: Which specific time points differ significantly?
+**Task**: Fit `rm_model <- aov(BP ~ Time + Error(Subject/Time), data = rm_data)` and print `summary(rm_model)`.
 
-::: {.callout-tip}
-## Hint
-See [Bonferroni Correction](../Lectures/introduction-to-repeated-measures-anova.qmd#bonferroni-correction) for the concept.
-:::
+> **Hint:** Review [Worked Example in R](https://joshuawlambert.github.io/NPHD9040/Lectures/introduction-to-repeated-measures-anova.html#worked-example-in-r).
 
-```{r}
-#| label: post-hoc-rm
-
+```{r run-rm-anova}
 # Your code here
+
 ```
+
+**Interpretation:** [Report F, df, p-value from Error: Subject:Time, and state whether BP changed significantly over time.]
+
+---
+
+# Question 5: Post-Hoc Analysis (Paired Comparisons with Bonferroni Adjustment)
+
+**Task**: Run `pairwise.t.test(rm_data$BP, rm_data$Time, paired = TRUE, p.adjust.method = "bonferroni")` and summarize which time points differ significantly.
+
+> **Hint:** Review [Post-hoc Analysis](https://joshuawlambert.github.io/NPHD9040/Lectures/introduction-to-repeated-measures-anova.html#post-hoc-analysis).
+
+```{r post-hoc-rm}
+# Your code here
+
+```
+
+**Conclusion:** [Summarize which specific time points differ significantly and the direction of the BP change.]

@@ -1,48 +1,61 @@
-# R Code for introduction-to-repeated-measures-anova.qmd
+## ----eval=FALSE---------------------------------------------------------------
+# pairwise.t.test(rm_data$BP, rm_data$Time, paired = TRUE, p.adjust.method = "bonferroni")
 
-#------------------------------
-# ```{r, eval=FALSE}
-#------------------------------
 
-# Example in R
-# Simulated data
-set.seed(123)
-data <- data.frame(
-  Subject = rep(1:20, each = 3),
-  Time = factor(rep(c("Baseline", "Week1", "Week3"), times = 20)),
-  BP = rnorm(60, mean = rep(c(120, 115, 110), each = 20), sd = 10)
+## ----message=FALSE, warning=FALSE---------------------------------------------
+# 1. Load data and set factors properly
+rm_data <- read.csv("../course_data/rm_ex.csv")
+rm_data$Subject <- as.factor(rm_data$Subject)
+rm_data$Time <- factor(rm_data$Time, levels = c("Baseline", "Week1", "Week3"))
+
+str(rm_data)
+aggregate(BP ~ Time, data = rm_data, FUN = function(x) c(Mean = round(mean(x), 1), SD = round(sd(x), 1)))
+
+# 2. Visualize: Boxplot + Spaghetti Plot (individual patient trajectories)
+par(mfrow = c(1, 2))
+boxplot(BP ~ Time, data = rm_data,
+        main = "Systolic BP Across Time",
+        xlab = "Time Point", ylab = "Systolic BP (mmHg)",
+        col = c("lightcoral", "khaki", "lightgreen"))
+
+interaction.plot(
+  x.factor = rm_data$Time,
+  trace.factor = rm_data$Subject,
+  response = rm_data$BP,
+  legend = FALSE,
+  col = rgb(0.2, 0.4, 0.7, 0.45),
+  lty = 1,
+  xlab = "Time Point", ylab = "Systolic BP (mmHg)",
+  main = "Spaghetti Plot (Individual Patients)"
 )
+par(mfrow = c(1, 1))
 
-# Repeated Measures ANOVA
-install.packages("ez")
-library(ez)
-anova_results <- ezANOVA(
-  data = data,
-  dv = BP,
-  wid = Subject,
-  within = Time
-)
-print(anova_results)
+# 3. Fit Repeated-Measures ANOVA in base R using Error(Subject/Time)
+rm_model <- aov(BP ~ Time + Error(Subject/Time), data = rm_data)
+summary(rm_model)
 
-#------------------------------
-# ```{r, eval=FALSE}
-#------------------------------
+# 4. Post-hoc paired comparisons with Bonferroni correction
+pairwise.t.test(rm_data$BP, rm_data$Time, paired = TRUE, p.adjust.method = "bonferroni")
 
-# Example in R
-# Simulated data
-set.seed(456)
-data2 <- data.frame(
-  Subject = rep(1:15, each = 4),
-  Session = factor(rep(c("Session1", "Session2", "Session3", "Session4"), times = 15)),
-  Score = rnorm(60, mean = rep(c(80, 85, 90, 95), each = 15), sd = 5)
-)
 
-# Repeated Measures ANOVA
-library(ez)
-anova_results2 <- ezANOVA(
-  data = data2,
-  dv = Score,
-  wid = Subject,
-  within = Session
-)
-print(anova_results2)
+## ----eval=FALSE---------------------------------------------------------------
+# library(ez)
+# ez_results <- ezANOVA(
+#   data = rm_data,
+#   dv = BP,
+#   wid = Subject,
+#   within = Time
+# )
+# print(ez_results)
+
+
+## ----eval=FALSE---------------------------------------------------------------
+# rm_data2 <- read.csv("../course_data/rm_ex2.csv")
+# rm_data2$Subject <- as.factor(rm_data2$Subject)
+# rm_data2$Session <- factor(rm_data2$Session,
+#                            levels = c("Session1", "Session2", "Session3", "Session4"))
+# 
+# rm_model2 <- aov(Score ~ Session + Error(Subject/Session), data = rm_data2)
+# summary(rm_model2)
+# pairwise.t.test(rm_data2$Score, rm_data2$Session, paired = TRUE, p.adjust.method = "bonferroni")
+

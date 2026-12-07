@@ -2,301 +2,129 @@
 title: "Flashcards: Two-Way ANOVA"
 format:
   html:
-    code-fold: true
-    code-tools: true
-    css: styles.css
+    toc: false
 ---
 
-### What is the purpose of Two-Way ANOVA?
+Click any card to reveal or hide the answer.
 
-::: {.flashcard onclick="revealAnswer(this)"}
-::: question
-Click to reveal answer
-:::
-
-::: {.answer style="display: none;"}
-Two-Way ANOVA evaluates the effects of two independent variables on a continuous dependent variable, including their interaction.
-:::
-:::
-
-### What is a main effect in Two-Way ANOVA?
-
-::: {.flashcard onclick="revealAnswer(this)"}
-::: question
-Click to reveal answer
-:::
-
-::: {.answer style="display: none;"}
-A main effect is the impact of one independent variable on the dependent variable, ignoring the levels of the other independent variable.
-:::
-:::
-
-### What is an interaction effect in Two-Way ANOVA?
-
-::: {.flashcard onclick="revealAnswer(this)"}
-::: question
-Click to reveal answer
-:::
-
-::: {.answer style="display: none;"}
-An interaction effect occurs when the combined effect of two independent variables on the dependent variable is different from the sum of their individual effects.
-:::
-:::
-
-### How many main effects and interaction effects can be analyzed in a Two-Way ANOVA?
-
-::: {.flashcard onclick="revealAnswer(this)"}
-::: question
-Click to reveal answer
-:::
-
-::: {.answer style="display: none;"}
-Two-Way ANOVA can analyze two main effects (one for each factor) and one interaction effect between them.
-:::
-:::
-
-### What is the null hypothesis for the main effect of Factor A in Two-Way ANOVA?
-
-::: {.flashcard onclick="revealAnswer(this)"}
-::: question
-Click to reveal answer
-:::
-
-::: {.answer style="display: none;"}
-The null hypothesis ((H_0)) for the main effect of Factor A states that all levels of Factor A have the same mean.
-:::
-:::
-
-### What is the alternative hypothesis for the main effect of Factor B in Two-Way ANOVA?
-
-::: {.flashcard onclick="revealAnswer(this)"}
-::: question
-Click to reveal answer
-:::
-
-::: {.answer style="display: none;"}
-The alternative hypothesis ((H_1)) for the main effect of Factor B states that at least one level of Factor B has a different mean.
-:::
-:::
-
-### What is the null hypothesis for the interaction effect in Two-Way ANOVA?
-
-::: {.flashcard onclick="revealAnswer(this)"}
-::: question
-Click to reveal answer
-:::
-
-::: {.answer style="display: none;"}
-The null hypothesis ((H_0)) for the interaction effect states that there is no interaction between Factors A and B.
-:::
-:::
-
-### What are the assumptions of Two-Way ANOVA?
-
-::: {.flashcard onclick="revealAnswer(this)"}
-::: question
-Click to reveal answer
-:::
-
-::: {.answer style="display: none;"}
-```         
-<ul>
-  <li>Normality of residuals</li>
-  <li>Homogeneity of variances</li>
-  <li>Continuous dependent variable</li>
-  <li>Categorical independent variables</li>
-  <li>Random sampling</li>
-</ul>
+```{=html}
+<p>
+  <button type="button" class="btn btn-outline-primary btn-sm" onclick="toggleAllCards(true)">Reveal All</button>
+  <button type="button" class="btn btn-outline-secondary btn-sm" onclick="toggleAllCards(false)">Reset All</button>
+</p>
 ```
-:::
-:::
 
-### What is the Sum of Squares for Factor A (SSA)?
-
-::: {.flashcard onclick="revealAnswer(this)"}
-::: question
+::: {.flashcard-grid}
+::: {.flashcard tabindex="0" role="button" onclick="toggleCard(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCard(this);}"}
+::: {.flashcard-question}
+1. What is a Main Effect in Two-Way ANOVA?
+:::
+::: {.flashcard-toggle-hint}
 Click to reveal answer
 :::
-
-::: {.answer style="display: none;"}
-$$
-SSA = \sum_{j=1}^{a} n_{j} (\bar{Y}_{j\cdot} - \bar{Y})^2
-$$
+::: {.flashcard-answer}
+The average effect of one categorical independent variable on the dependent variable, **averaged (marginalized) across** the levels of the other factor. Note: main effects should be interpreted cautiously when a significant interaction is present.
 :::
 :::
 
-### How do you calculate the Mean Square for Factor B (MSB)?
-
-::: {.flashcard onclick="revealAnswer(this)"}
-::: question
+::: {.flashcard tabindex="0" role="button" onclick="toggleCard(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCard(this);}"}
+::: {.flashcard-question}
+2. What is an Interaction Effect?
+:::
+::: {.flashcard-toggle-hint}
 Click to reveal answer
 :::
-
-::: {.answer style="display: none;"}
-$$
-MSB = \frac{SSB}{b - 1}
-$$
+::: {.flashcard-answer}
+An interaction occurs when the effect of Factor A on the outcome **depends on the level of Factor B**. On an interaction plot, non-parallel (diverging or crossing) lines indicate a potential interaction.
 :::
 :::
 
-### What is the formula for the F-Ratio of the main effect for Factor A?
-
-::: {.flashcard onclick="revealAnswer(this)"}
-::: question
+::: {.flashcard tabindex="0" role="button" onclick="toggleCard(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCard(this);}"}
+::: {.flashcard-question}
+3. What are the three hypotheses tested in Two-Way ANOVA?
+:::
+::: {.flashcard-toggle-hint}
 Click to reveal answer
 :::
-
-::: {.answer style="display: none;"}
-$$
-F_A = \frac{MSA}{MSE}
-$$
+::: {.flashcard-answer}
+- **Main Effect A ($H_0$):** No difference in marginal means across levels of Factor A.
+- **Main Effect B ($H_0$):** No difference in marginal means across levels of Factor B.
+- **Interaction ($H_0$):** No interaction between Factor A and Factor B (the effect of A is consistent across levels of B).
 :::
 :::
 
-### What does a significant interaction effect imply in a Two-Way ANOVA?
-
-::: {.flashcard onclick="revealAnswer(this)"}
-::: question
+::: {.flashcard tabindex="0" role="button" onclick="toggleCard(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCard(this);}"}
+::: {.flashcard-question}
+4. What are the core assumptions of Two-Way ANOVA?
+:::
+::: {.flashcard-toggle-hint}
 Click to reveal answer
 :::
-
-::: {.answer style="display: none;"}
-A significant interaction effect indicates that the impact of one factor on the dependent variable differs depending on the levels of the other factor.
+::: {.flashcard-answer}
+- **Independence of observations** across and within cells
+- **Normality of residuals** (checked via Shapiro-Wilk test or Q-Q plot on `residuals(model)`)
+- **Homogeneity of variances** across all Factor A $\times$ Factor B cell combinations (checked via Levene's test)
 :::
 :::
 
-### What is eta squared (( \eta\^2 )) in Two-Way ANOVA?
-
-::: {.flashcard onclick="revealAnswer(this)"}
-::: question
+::: {.flashcard tabindex="0" role="button" onclick="toggleCard(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCard(this);}"}
+::: {.flashcard-question}
+5. How are the three F-statistics calculated in Two-Way ANOVA?
+:::
+::: {.flashcard-toggle-hint}
 Click to reveal answer
 :::
+::: {.flashcard-answer}
+Each effect has its own $F$-statistic comparing its Mean Square to the Error Mean Square ($MSE$):
 
-::: {.answer style="display: none;"}
-Eta squared (( \eta\^2 )) is a measure of the proportion of the total variance explained by a factor or interaction effect.
+$F_A = \dfrac{MSA}{MSE}$, &nbsp; $F_B = \dfrac{MSB}{MSE}$, &nbsp; $F_{AB} = \dfrac{MSAB}{MSE}$.
 :::
 :::
 
-### What post-hoc test is commonly used in Two-Way ANOVA to compare specific group means?
-
-::: {.flashcard onclick="revealAnswer(this)"}
-::: question
+::: {.flashcard tabindex="0" role="button" onclick="toggleCard(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCard(this);}"}
+::: {.flashcard-question}
+6. How do you partition Sums of Squares in a balanced Two-Way ANOVA?
+:::
+::: {.flashcard-toggle-hint}
 Click to reveal answer
 :::
-
-::: {.answer style="display: none;"}
-Tukey's Honestly Significant Difference (HSD) test.
+::: {.flashcard-answer}
+$SST = SSA + SSB + SSAB + SSE$, with $df_A = a - 1$, $df_B = b - 1$, $df_{AB} = (a-1)(b-1)$, and $df_E = N - ab$. (For *unbalanced* designs, use Type II or Type III SS instead of sequential Type I SS.)
 :::
 :::
 
-### How do you interpret a significant main effect in Two-Way ANOVA?
-
-::: {.flashcard onclick="revealAnswer(this)"}
-::: question
+::: {.flashcard tabindex="0" role="button" onclick="toggleCard(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCard(this);}"}
+::: {.flashcard-question}
+7. What is Eta-Squared ($\eta^2$) and Partial Eta-Squared ($\eta_p^2$)?
+:::
+::: {.flashcard-toggle-hint}
 Click to reveal answer
 :::
-
-::: {.answer style="display: none;"}
-A significant main effect indicates that the means of different levels of one factor are not equal.
+::: {.flashcard-answer}
+$\eta^2 = \dfrac{SS_{\text{effect}}}{SST}$ is the proportion of *total* variance explained by an effect. Partial eta-squared, $\eta_p^2 = \dfrac{SS_{\text{effect}}}{SS_{\text{effect}} + SSE}$, measures the proportion of variance explained after removing other model effects.
 :::
 :::
 
-### What graphical method can help identify the presence of interaction effects in Two-Way ANOVA?
-
-::: {.flashcard onclick="revealAnswer(this)"}
-::: question
+::: {.flashcard tabindex="0" role="button" onclick="toggleCard(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCard(this);}"}
+::: {.flashcard-question}
+8. What should you examine first in Two-Way ANOVA output?
+:::
+::: {.flashcard-toggle-hint}
 Click to reveal answer
 :::
-
-::: {.answer style="display: none;"}
-Interaction plots can help identify the presence of interaction effects by plotting the means of different groups.
+::: {.flashcard-answer}
+Always inspect the **interaction term ($A \times B$) first**. If the interaction is significant, interpret simple effects (cell-to-cell comparisons via `TukeyHSD()` and an interaction plot) rather than relying on main effects alone.
 :::
-:::
-
-### What does the F-statistic represent in Two-Way ANOVA?
-
-::: {.flashcard onclick="revealAnswer(this)"}
-::: question
-Click to reveal answer
-:::
-
-::: {.answer style="display: none;"}
-The F-statistic represents the ratio of the variance between groups to the variance within groups.
-:::
-:::
-
-### What are the degrees of freedom for the interaction effect in Two-Way ANOVA?
-
-::: {.flashcard onclick="revealAnswer(this)"}
-::: question
-Click to reveal answer
-:::
-
-::: {.answer style="display: none;"}
-$$
-df_{AB} = (a - 1)(b - 1)
-$$
-:::
-:::
-
-### What is the purpose of a residual plot in Two-Way ANOVA?
-
-::: {.flashcard onclick="revealAnswer(this)"}
-::: question
-Click to reveal answer
-:::
-
-::: {.answer style="display: none;"}
-A residual plot helps check for homoscedasticity and outliers by plotting the residuals against fitted values.
-:::
-:::
-
-### Why is it important to check for influential observations in Two-Way ANOVA?
-
-::: {.flashcard onclick="revealAnswer(this)"}
-::: question
-Click to reveal answer
-:::
-
-::: {.answer style="display: none;"}
-Influential observations can unduly affect the results of Two-Way ANOVA, leading to biased or incorrect conclusions.
 :::
 :::
 
 ```{=html}
 <script>
-function revealAnswer(card) {
-  var question = card.querySelector('.question');
-  var answer = card.querySelector('.answer');
-  question.style.display = 'none';
-  answer.style.display = 'block';
+function toggleCard(card) {
+  card.classList.toggle('is-open');
+}
+function toggleAllCards(open) {
+  document.querySelectorAll('.flashcard').forEach(c => c.classList.toggle('is-open', open));
 }
 </script>
-```
-```{=html}
-<style>
-.flashcard {
-  width: 300px;
-  height: auto;
-  background-color: #f0f0f0;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  margin-bottom: 20px;
-  overflow: hidden;
-}
-
-.flashcard .question,
-.flashcard .answer {
-  padding: 10px;
-  text-align: center;
-}
-
-.flashcard .question {
-  cursor: pointer;
-}
-
-.flashcard .answer {
-  display: none;
-}
-</style>
 ```

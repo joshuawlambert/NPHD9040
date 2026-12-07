@@ -7,7 +7,6 @@ format:
     toc-title: "Table of Contents"
     code-fold: false
     code-tools: true
-    css: ../styles.css
 ---
 
 [**Download R Code for this Lecture**](code/getting-started-with-r.R){ .btn .btn-primary }
@@ -58,7 +57,7 @@ When you open RStudio, you'll see four main panes:
 - Save your work here for future use
 
 ### 2. Console (Bottom Left)
-- Where R executes commands and displays results
+- **Console**: Where R executes commands and displays results. For example, type `R.version.string` and press Enter to check your installed R version.
 - You can type commands directly here, but they won't be saved
 - Output and messages appear here
 
@@ -328,8 +327,8 @@ patient_data
 # Log transformation
 patient_data$log_outcome <- log(patient_data$outcome)
 
-# Standardization (z-scores)
-patient_data$outcome_z <- scale(patient_data$outcome)
+# Standardization (z-scores) — wrap in as.numeric() so it stays a plain vector
+patient_data$outcome_z <- as.numeric(scale(patient_data$outcome))
 
 # View results
 head(patient_data)
@@ -502,24 +501,25 @@ recovery_data <- data.frame(
 )
 
 # Step 2: Examine the data
-print("First few rows:")
+cat("First few rows:\n")
 head(recovery_data)
 
-print("\nData structure:")
+cat("\nData structure:\n")
 str(recovery_data)
 
-print("\nSummary statistics:")
+cat("\nSummary statistics:\n")
 summary(recovery_data)
 
 # Step 3: Basic descriptive statistics by group
-print("\nMean recovery days by treatment:")
+cat("\nMean recovery days by treatment:\n")
 tapply(recovery_data$recovery_days, recovery_data$treatment, mean)
 
-print("\nStandard deviation by treatment:")
+cat("\nStandard deviation by treatment:\n")
 tapply(recovery_data$recovery_days, recovery_data$treatment, sd)
 
-# Step 4: Create a new variable (age group)
-recovery_data$age_group <- ifelse(recovery_data$age >= 50, "50+", "Under 50")
+# Step 4: Create a new variable (age group) and convert categorical columns to factors
+recovery_data$treatment <- as.factor(recovery_data$treatment)
+recovery_data$age_group <- as.factor(ifelse(recovery_data$age >= 50, "50+", "Under 50"))
 
 # Step 5: Create a simple visualization
 boxplot(recovery_days ~ treatment, 
@@ -529,18 +529,16 @@ boxplot(recovery_days ~ treatment,
         ylab = "Recovery Days",
         col = c("lightblue", "lightgreen", "lightcoral"))
 
-# For more advanced visualizations, see the [Graphing Your Data](graphing-your-data.qmd) lecture.
-
-# Step 6: Basic statistical test (we'll learn more about this later)
-# ANOVA to test if recovery days differ by treatment
-# Learn more in the [Introduction to ANOVA](introduction-to-anova.qmd) lecture.
+# Step 6: Basic statistical test (ANOVA to test if recovery days differ by treatment)
 anova_result <- aov(recovery_days ~ treatment, data = recovery_data)
-print("\nANOVA Results:")
+cat("\nANOVA Results:\n")
 summary(anova_result)
 
 # Step 7: Save the cleaned data (if this were a real analysis)
 # write.csv(recovery_data, "recovery_data_cleaned.csv", row.names = FALSE)
 ```
+
+Continue to [Graphing Your Data](graphing-your-data.qmd), [Introduction to ANOVA](introduction-to-anova.qmd), or [Working with R Markdown](../Other/working_with_rmd.qmd).
 
 ## Summary
 

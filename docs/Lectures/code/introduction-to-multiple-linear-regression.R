@@ -1,45 +1,38 @@
-# R Code for introduction-to-multiple-linear-regression.qmd
+## ----message=FALSE, warning=FALSE---------------------------------------------
+library(car)
 
-#------------------------------
-# ```{r, eval=FALSE}
-#------------------------------
+# 1. Load data and inspect correlations
+mlr_data <- read.csv("../course_data/mlr_ex1.csv")
+head(mlr_data)
+round(cor(mlr_data), 2)
 
-# Example in R
-# Simulated data
-set.seed(456)
-data <- data.frame(
-  Age = rnorm(100, mean = 50, sd = 10),
-  Medication_Adherence = rnorm(100, mean = 75, sd = 10),
-  Physiotherapy_Sessions = rnorm(100, mean = 20, sd = 5),
-  Recovery_Time = rnorm(100, mean = 30, sd = 5)
-)
-
-# Multiple Linear Regression
-fit <- lm(Recovery_Time ~ Age + Medication_Adherence + Physiotherapy_Sessions, data = data)
+# 2. Fit Multiple Linear Regression
+fit <- lm(Recovery_Time ~ Age + Medication_Adherence + Physiotherapy_Sessions,
+          data = mlr_data)
 summary(fit)
+confint(fit)
 
-# Residual Plots
+# 3. Check multicollinearity (VIF) and residual normality
+vif(fit)
+shapiro.test(residuals(fit))
+
+# 4. Residual diagnostic plots
 par(mfrow = c(2, 2))
 plot(fit)
+par(mfrow = c(1, 1))
 
-#------------------------------
-# ```{r, eval=FALSE}
-#------------------------------
 
-# Example in R
-# Simulated data
-set.seed(789)
-data2 <- data.frame(
-  Exercise_Frequency = rnorm(100, mean = 3, sd = 1),
-  Diet_Quality = rnorm(100, mean = 7, sd = 2),
-  Sleep_Duration = rnorm(100, mean = 8, sd = 1),
-  Heart_Health_Index = rnorm(100, mean = 75, sd = 10)
-)
+## ----eval=FALSE---------------------------------------------------------------
+# mlr_data2 <- read.csv("../course_data/mlr_ex2.csv")
+# round(cor(mlr_data2), 2)
+# 
+# fit2 <- lm(Heart_Health_Index ~ Exercise_Frequency + Diet_Quality + Sleep_Duration,
+#            data = mlr_data2)
+# summary(fit2)
+# confint(fit2)
+# car::vif(fit2)
+# 
+# par(mfrow = c(2, 2))
+# plot(fit2)
+# par(mfrow = c(1, 1))
 
-# Multiple Linear Regression
-fit2 <- lm(Heart_Health_Index ~ Exercise_Frequency + Diet_Quality + Sleep_Duration, data = data2)
-summary(fit2)
-
-# Residual Plots
-par(mfrow = c(2, 2))
-plot(fit2)

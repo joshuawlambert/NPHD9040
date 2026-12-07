@@ -7,265 +7,179 @@ format:
     toc-title: "Table of Contents"
     code-fold: false
     code-tools: true
-    css: ../styles.css
-editor: 
-  markdown: 
-    wrap: 72
 ---
 
 [**Download R Code for this Lecture**](code/introduction-to-two-way-anova.R){ .btn .btn-primary }
-
-
 
 # Introduction to Two-Way ANOVA
 
 ## Objectives
 
--   Understand the fundamentals of Two-Way ANOVA
--   Learn the definition and purpose of Two-Way ANOVA
--   Identify the key differences between One-Way ANOVA and Two-Way ANOVA
--   Understand the structure of a Two-Way ANOVA design
--   Recognize main effects and interaction
--   Comprehend the assumptions of Two-Way ANOVA
--   Calculate Sum of Squares (SS) and Mean Squares (MS)
--   Conduct hypothesis testing for main effects and interaction
--   Measure effect sizes and significance
--   Interpret main effects and interaction
--   Conduct post-hoc analysis
--   Identify outliers and influential observations, normality, and
-    homogeneity
--   Explore examples of Two-Way ANOVA in nursing research
+- Understand the purpose of Two-Way ANOVA and how it differs from One-Way ANOVA
+- Distinguish **main effects** from **interaction effects**
+- Check core assumptions (independence, normality of residuals, homogeneity of variances)
+- Understand Sum of Squares (SS), Mean Squares (MS), $F$-ratios, and effect sizes ($\eta^2$, $\eta_p^2$)
+- Compute cell means, draw interaction plots, fit `aov(Y ~ A * B)`, and run `TukeyHSD()` in R
 
 ## Definition and Purpose of Two-Way ANOVA
 
-Two-Way ANOVA is a statistical test used to examine the impact of two
-independent variables on a continuous dependent variable. It is an
-extension of One-Way ANOVA but allows for the simultaneous evaluation of
-two factors, making it suitable for analyzing more complex experimental
-designs.
+Two-Way ANOVA examines the impact of **two categorical independent variables (factors)** on a **continuous dependent variable** simultaneously, including whether the effect of one factor depends on the level of the other factor (an **interaction**).
 
 ### Key Differences Between One-Way and Two-Way ANOVA
 
--   **One-Way ANOVA:** Evaluates the effect of a single independent
-    variable on a continuous outcome.
--   **Two-Way ANOVA:** Evaluates the effects of two independent
-    variables (factors), including any interaction between them.
+- **One-Way ANOVA:** Evaluates the effect of a single categorical factor on a continuous outcome.
+- **Two-Way ANOVA:** Evaluates the main effects of two categorical factors **plus** their interaction ($A \times B$).
 
-## Understanding the Structure of a Two-Way ANOVA Design
+## Structure of a Two-Way ANOVA Design
 
-In a Two-Way ANOVA, each factor (independent variable) can have multiple
-levels. For example, in a clinical trial examining the effects of drug
-dosage (Factor 1) and diet (Factor 2), the design might include: -
-**Factor 1 (Dosage):** Low, Medium, High - **Factor 2 (Diet):** Control,
-Low-Fat, High-Fat
+In a factorial Two-Way ANOVA, every level of Factor A is crossed with every level of Factor B. For example, in a clinical trial studying blood pressure:
+
+- **Factor 1 (Dosage):** Low, Medium, High
+- **Factor 2 (Diet):** Control, Low-Sodium, DASH
 
 ### Main Effects and Interaction
 
--   **Main Effect:** The impact of one factor on the dependent variable,
-    ignoring the levels of the other factor.
--   **Interaction Effect:** The combined effect of both factors on the
-    dependent variable that is different from the sum of their
-    individual effects.
+- **Main Effect:** The effect of one factor on the dependent variable, **averaged (marginalized) across** the levels of the other factor.
+- **Interaction Effect:** Occurs when the effect of Factor A **depends on the level of Factor B** (non-parallel lines on an interaction plot). **Always inspect the interaction term first** — if it is significant, interpret cell-to-cell simple effects rather than relying on main effects alone.
 
 ## Assumptions of Two-Way ANOVA
 
-### Normality of Residuals
+1. **Independence of observations** within and across all Factor A $\times$ Factor B cells.
+2. **Normality of residuals:** Model residuals (`residuals(model)`) should be approximately normally distributed (checked via Q-Q plot and `shapiro.test(residuals(model))`).
+3. **Homogeneity of variances:** Error variance should be roughly equal across all $a \times b$ cells (checked via `car::leveneTest(Y ~ A * B, data = ...)`).
 
-Residuals (errors) should be normally distributed.
+## Sums of Squares (SS) and Mean Squares (MS)
 
-### Homogeneity of Variances
+For a **balanced** factorial design with $a$ levels of Factor A, $b$ levels of Factor B, $n$ observations per cell, and total sample size $N = abn$:
 
-Variances should be approximately equal across all levels of the
-factors.
+### Sums of Squares
 
-## Calculation of SS (Sum of Squares) and MS (Mean Squares)
+- **Total Sum of Squares ($SST$):**
+  $$SST = \sum_{i=1}^{N} (Y_i - \bar{Y})^2$$
+  where $Y_i$ is each individual observation and $\bar{Y}$ is the grand mean.
 
-### Sum of Squares
+- **Factor A ($SSA$):**
+  $$SSA = \sum_{j=1}^{a} n_{j\cdot} (\bar{Y}_{j\cdot} - \bar{Y})^2$$
+  where $n_{j\cdot}$ and $\bar{Y}_{j\cdot}$ are the sample size and mean for level $j$ of Factor A.
 
--   **Total Sum of Squares (SST):** $$
-    SST = \sum_{i=1}^{n} (Y_i - \bar{Y})^2
-    $$ where ( Y_i ) is each individual observation, and ( \bar{Y} ) is
-    the overall mean.
+- **Factor B ($SSB$):**
+  $$SSB = \sum_{k=1}^{b} n_{\cdot k} (\bar{Y}_{\cdot k} - \bar{Y})^2$$
+  where $n_{\cdot k}$ and $\bar{Y}_{\cdot k}$ are the sample size and mean for level $k$ of Factor B.
 
--   **Sum of Squares for Factor A (SSA):** $$
-    SSA = \sum_{j=1}^{a} n_{j} (\bar{Y}_{j\cdot} - \bar{Y})^2
-    $$ where ( n\_{j} ) is the number of observations in each level of
-    Factor A, ( \bar{Y}\_{j\cdot} ) is the mean for each level of Factor
+- **Interaction ($SSAB$):**
+  $$SSAB = \sum_{j=1}^{a} \sum_{k=1}^{b} n_{jk} (\bar{Y}_{jk} - \bar{Y}_{j\cdot} - \bar{Y}_{\cdot k} + \bar{Y})^2$$
+  where $\bar{Y}_{jk}$ is the mean for the $(j, k)$ cell.
 
-    A.  
+- **Error ($SSE$):**
+  $$SSE = \sum_{j=1}^{a} \sum_{k=1}^{b} \sum_{i=1}^{n_{jk}} (Y_{ijk} - \bar{Y}_{jk})^2$$
 
--   **Sum of Squares for Factor B (SSB):** $$
-    SSB = \sum_{k=1}^{b} n_{k} (\bar{Y}_{\cdot k} - \bar{Y})^2
-    $$ where ( n\_{k} ) is the number of observations in each level of
-    Factor B, ( \bar{Y}\_{\cdot k} ) is the mean for each level of
-    Factor B.
+> **Note on Unbalanced Designs:** When cell sizes are unequal, $SST$ does not decompose additively using the balanced formulas above; use Type II or Type III sums of squares (`car::Anova()`) instead of R's sequential Type I `aov()`.
 
--   **Sum of Squares for Interaction (SSAB):** $$
-    SSAB = \sum_{j=1}^{a} \sum_{k=1}^{b} n_{jk} (\bar{Y}_{jk} - \bar{Y}_{j\cdot} - \bar{Y}_{\cdot k} + \bar{Y})^2
-    $$ where ( \bar{Y}\_{jk} ) is the mean of each combination of levels
-    in Factors A and B.
+### Mean Squares and Degrees of Freedom
 
--   **Sum of Squares for Error (SSE):** $$
-    SSE = \sum_{j=1}^{a} \sum_{k=1}^{b} \sum_{i=1}^{n_{jk}} (Y_{ijk} - \bar{Y}_{jk})^2
-    $$
+- $MSA = \dfrac{SSA}{a - 1}$
+- $MSB = \dfrac{SSB}{b - 1}$
+- $MSAB = \dfrac{SSAB}{(a - 1)(b - 1)}$
+- $MSE = \dfrac{SSE}{N - ab}$ (for balanced designs, $N - ab = ab(n - 1)$)
 
-### Mean Squares
+## Hypothesis Testing
 
-Mean Squares are obtained by dividing each Sum of Squares by the
-corresponding degrees of freedom.
+### Three Hypotheses
 
--   **Mean Square for Factor A (MSA):** $$
-    MSA = \frac{SSA}{a - 1}
-    $$
+- **Main Effect A:** $H_0$: All marginal means of Factor A are equal; $H_1$: At least one level of Factor A differs.
+- **Main Effect B:** $H_0$: All marginal means of Factor B are equal; $H_1$: At least one level of Factor B differs.
+- **Interaction ($A \times B$):** $H_0$: No interaction between Factors A and B; $H_1$: An interaction exists between Factors A and B.
 
--   **Mean Square for Factor B (MSB):** $$
-    MSB = \frac{SSB}{b - 1}
-    $$
+### $F$-Ratios
 
--   **Mean Square for Interaction (MSAB):** $$
-    MSAB = \frac{SSAB}{(a - 1)(b - 1)}
-    $$
-
--   **Mean Square for Error (MSE):** $$
-    MSE = \frac{SSE}{ab(n - 1)}
-    $$
-
-## Hypothesis Testing for Main Effects and Interaction
-
-### Hypotheses
-
--   **Factor A (Main Effect):**
-    -   Null Hypothesis (( H_0 )): All levels of Factor A have the same
-        mean.
-    -   Alternative Hypothesis (( H_1 )): At least one level of Factor A
-        has a different mean.
--   **Factor B (Main Effect):**
-    -   Null Hypothesis (( H_0 )): All levels of Factor B have the same
-        mean.
-    -   Alternative Hypothesis (( H_1 )): At least one level of Factor B
-        has a different mean.
--   **Interaction Effect:**
-    -   Null Hypothesis (( H_0 )): No interaction between Factors A and
-        B.  
-    -   Alternative Hypothesis (( H_1 )): Interaction exists between
-        Factors A and B.
-
-### F-Ratio Calculations
-
--   **Factor A:** $$
-    F_A = \frac{MSA}{MSE}
-    $$
-
--   **Factor B:** $$
-    F_B = \frac{MSB}{MSE}
-    $$
-
--   **Interaction (A x B):** $$
-    F_{AB} = \frac{MSAB}{MSE}
-    $$
-
-### Interpretation
-
--   Compare the F-ratios to the critical values from the F-distribution.
--   If the calculated F-ratio is greater than the critical value, reject
-    the null hypothesis.
+$$F_A = \frac{MSA}{MSE}, \qquad F_B = \frac{MSB}{MSE}, \qquad F_{AB} = \frac{MSAB}{MSE}$$
 
 [**Open Two-Way ANOVA App**](http://modeling.nursing.uc.edu/anova_2w_app_1/){ .btn .btn-primary target="_blank" }
 
 > Note: This app is served over HTTP (not HTTPS), so it cannot be embedded on the course site (GitHub Pages uses HTTPS). Use the button above to open it in a new tab.
 
-## Effect Sizes and Significance
+## Effect Sizes ($\eta^2$ and $\eta_p^2$)
 
-### Eta Squared (( \eta\^2 ))
+- **Eta-Squared ($\eta^2$):** Proportion of total variance explained:
+  $$\eta^2_A = \frac{SSA}{SST}, \qquad \eta^2_B = \frac{SSB}{SST}, \qquad \eta^2_{AB} = \frac{SSAB}{SST}$$
+- **Partial Eta-Squared ($\eta_p^2$):** Proportion of variance explained after removing other model effects:
+  $$\eta^2_{p,\text{effect}} = \frac{SS_{\text{effect}}}{SS_{\text{effect}} + SSE}$$
 
-Represents the proportion of the total variance explained by each
-factor.
+## Post-Hoc Analysis {#post-hoc-analysis}
 
--   **Factor A:** $$
-    \eta^2_A = \frac{SSA}{SST}
-    $$
+When a main effect or interaction is statistically significant, **Tukey's Honestly Significant Difference (HSD)** identifies which specific group or cell pairs differ while controlling the family-wise Type I error rate:
 
--   **Factor B:** $$
-    \eta^2_B = \frac{SSB}{SST}
-    $$
+$$HSD = q \sqrt{\frac{MSE}{n}}$$
 
--   **Interaction (A x B):** $$
-    \eta^2_{AB} = \frac{SSAB}{SST}
-    $$
+where $q$ is the studentized range critical value and $n$ is the per-cell sample size.
 
-## Post-Hoc Analysis
+In R, `TukeyHSD(model)` returns three tables: pairwise comparisons for Factor A, Factor B, and the **`A:B` interaction cells**. When the interaction is significant, focus on the **`A:B` section** (e.g., comparing `Fine:Hot` vs. `Fine:Cold`) to explain how one factor's effect changes across levels of the other factor.
 
-If significant main or interaction effects are found, post-hoc tests
-(e.g., Tukey's HSD) can identify which specific groups differ.
+## Worked Example in R {#worked-example-in-r}
 
-### Tukey's HSD
+Below is a complete Two-Way ANOVA workflow using the course dataset `coffee_data.csv` (`Grind`: `Coarse`, `Medium`, `Fine` $\times$ `Temperature`: `Cold`, `Hot` predicting brew `Strength`).
 
-$$
-HSD = q \sqrt{\frac{MSE}{n}}
-$$ where ( q ) is the studentized range statistic, and ( n ) is the
-sample size per group.
+<a href="../course_data/coffee_data.csv" download="coffee_data.csv" class="btn btn-success">Download Example Data (coffee_data.csv)</a>
 
-## Identifying Outliers and Influential Observations
+```{r, message=FALSE, warning=FALSE}
+# 1. Load data and convert factors
+coffee <- read.csv("../course_data/coffee_data.csv")
+coffee$Grind <- as.factor(coffee$Grind)
+coffee$Temperature <- as.factor(coffee$Temperature)
 
-### Normality
+str(coffee)
+table(coffee$Grind, coffee$Temperature)
 
--   Use Q-Q plots to check the normality of residuals.
+# 2. Cell means using aggregate()
+aggregate(Strength ~ Grind + Temperature, data = coffee, FUN = mean)
 
-### Homogeneity of Variances
-
--   Use Levene's test or Bartlett's test.
-
-### Outliers
-
--   Use residual plots or Cook's distance to identify influential
-    points.
-
-## Examples of Two-Way ANOVA in Nursing Research
-
-### Example 1: Evaluating Drug Dosage and Diet Effects
-
--   **Research Question:** How do drug dosage and diet affect blood
-    pressure levels in patients?
--   **Factors:**
-    -   Dosage (Low, Medium, High)
-    -   Diet (Control, Low-Fat, High-Fat)
--   **Response Variable:** Blood Pressure Levels
-
-```{r, eval=FALSE}
-# Example in R
-# Simulated data
-set.seed(123)
-data <- data.frame(
-  Dosage = factor(rep(c("Low", "Medium", "High"), each = 30)),
-  Diet = factor(rep(c("Control", "Low-Fat", "High-Fat"), times = 30)),
-  BP = rnorm(90, mean = rep(c(120, 115, 130), each = 30), sd = 10)
+# 3. Interaction plot (non-parallel lines suggest an interaction)
+interaction.plot(
+  x.factor = coffee$Grind,
+  trace.factor = coffee$Temperature,
+  response = coffee$Strength,
+  fun = mean,
+  type = "b",
+  pch = c(19, 17),
+  col = c("steelblue", "firebrick"),
+  lwd = 2,
+  xlab = "Coffee Grind",
+  ylab = "Mean Brew Strength",
+  trace.label = "Temperature",
+  main = "Interaction Plot: Grind x Temperature on Coffee Strength"
 )
 
-# Two-Way ANOVA
-model <- aov(BP ~ Dosage * Diet, data = data)
+# 4. Fit Two-Way ANOVA with interaction (Grind * Temperature = Grind + Temperature + Grind:Temperature)
+model <- aov(Strength ~ Grind * Temperature, data = coffee)
 summary(model)
+
+# 5. Check residual normality and homogeneity of variances
+shapiro.test(residuals(model))
+car::leveneTest(Strength ~ Grind * Temperature, data = coffee)
+
+# 6. Post-hoc Tukey HSD comparisons (focus on Grind:Temperature when interaction is significant)
+TukeyHSD(model)
 ```
 
-### Example 2: Nursing Intervention and Patient Demographics
+### Clinical Nursing Research Example (Simulated)
 
--   **Research Question:** How do a nursing intervention and patient
-    demographics affect recovery time?
--   **Factors:**
-    -   Intervention (Control, Intensive)
-    -   Gender (Male, Female)
--   **Response Variable:** Recovery Time
+Suppose we evaluate whether a **Drug Dosage** (`Low`, `High`) and **Diet** (`Control`, `Low-Sodium`) interact to reduce systolic blood pressure (`BP`):
 
 ```{r, eval=FALSE}
-# Example in R
-# Simulated data
-set.seed(456)
-data2 <- data.frame(
-  Intervention = factor(rep(c("Control", "Intensive"), each = 50)),
-  Gender = factor(rep(c("Male", "Female"), times = 50)),
-  RecoveryTime = rnorm(100, mean = rep(c(14, 12), each = 50), sd = 3)
+set.seed(2027)
+bp_study <- data.frame(
+  Dosage = as.factor(rep(c("Low", "High"), each = 30)),
+  Diet   = as.factor(rep(rep(c("Control", "Low-Sodium"), each = 15), times = 2))
 )
+bp_study$BP <- 142 -
+  ifelse(bp_study$Dosage == "High", 8, 0) -
+  ifelse(bp_study$Diet == "Low-Sodium", 6, 0) -
+  ifelse(bp_study$Dosage == "High" & bp_study$Diet == "Low-Sodium", 7, 0) +
+  rnorm(60, mean = 0, sd = 5)
 
-# Two-Way ANOVA
-model2 <- aov(RecoveryTime ~ Intervention * Gender, data = data2)
-summary(model2)
+bp_model <- aov(BP ~ Dosage * Diet, data = bp_study)
+summary(bp_model)
+interaction.plot(bp_study$Dosage, bp_study$Diet, bp_study$BP,
+                 xlab = "Dosage", ylab = "Mean Systolic BP", trace.label = "Diet")
+TukeyHSD(bp_model)
 ```

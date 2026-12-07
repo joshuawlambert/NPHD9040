@@ -20,41 +20,6 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 </style>
 
 
@@ -75,7 +40,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f17caaac48426fa16e753065ab0207b0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-edea2f37dd155b60faf08ba51f9639de.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -104,6 +69,35 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../styles.css">
 </head>
@@ -178,25 +172,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="dropdown-item" href="../Lectures/introduction-to-logistic-regression.html">
  <span class="dropdown-text">Introduction to Logistic Regression</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="../Lectures/QI_and_EBP.html">
- <span class="dropdown-text">Q&amp;A for EBP and QI Projects</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-flashcards" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Flashcards</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-flashcards">    
-        <li>
-    <a class="dropdown-item" href="../Flashcards/flashcards_anova.html">
- <span class="dropdown-text">ANOVA</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Flashcards/flashcards_2wanova.html">
- <span class="dropdown-text">2-Way ANOVA</span></a>
-  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -206,38 +181,63 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <ul class="dropdown-menu" aria-labelledby="nav-menu-assignments">    
         <li>
     <a class="dropdown-item" href="../Assignments/hw1.html">
- <span class="dropdown-text">HW1</span></a>
+ <span class="dropdown-text">HW 1: R &amp; Preliminaries</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Assignments/hw2.html">
- <span class="dropdown-text">HW2</span></a>
+ <span class="dropdown-text">HW 2: One-Way ANOVA</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Assignments/hw3.html">
- <span class="dropdown-text">HW3</span></a>
+ <span class="dropdown-text">HW 3: Two-Way ANOVA</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Assignments/hw4.html">
- <span class="dropdown-text">HW4</span></a>
+ <span class="dropdown-text">HW 4: Repeated-Measures ANOVA</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Assignments/hw5.html">
- <span class="dropdown-text">HW5</span></a>
+ <span class="dropdown-text">HW 5: Linear Regression</span></a>
   </li>  
+        <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="../Assignments/midterm.html">
- <span class="dropdown-text">Midterm Presentation</span></a>
+ <span class="dropdown-text">Midterm Project (ANOVA)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Assignments/final.html">
- <span class="dropdown-text">Final Project</span></a>
+ <span class="dropdown-text">Final Project (MLR)</span></a>
   </li>  
     </ul>
   </li>
-  <li class="nav-item">
-    <a class="nav-link" href="../Other/aboutDrL.html"> 
-<span class="menu-text">About Dr.&nbsp;L</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-resources" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Resources</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-resources">    
+        <li>
+    <a class="dropdown-item" href="../Other/working_with_rmd.html">
+ <span class="dropdown-text">Working with R Markdown</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../Flashcards/flashcards_anova.html">
+ <span class="dropdown-text">Flashcards: One-Way ANOVA</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Flashcards/flashcards_2wanova.html">
+ <span class="dropdown-text">Flashcards: Two-Way ANOVA</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Lectures/QI_and_EBP.html">
+ <span class="dropdown-text">Q&amp;A for EBP and QI Projects</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../Other/aboutDrL.html">
+ <span class="dropdown-text">About Dr.&nbsp;L</span></a>
+  </li>  
+    </ul>
+  </li>
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -256,10 +256,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul>
   <li><a href="#instructions" id="toc-instructions" class="nav-link active" data-scroll-target="#instructions">Instructions</a></li>
   <li><a href="#question-1-data-import-and-structure" id="toc-question-1-data-import-and-structure" class="nav-link" data-scroll-target="#question-1-data-import-and-structure">Question 1: Data Import and Structure</a></li>
-  <li><a href="#question-2-descriptive-statistics-and-visualization" id="toc-question-2-descriptive-statistics-and-visualization" class="nav-link" data-scroll-target="#question-2-descriptive-statistics-and-visualization">Question 2: Descriptive Statistics and Visualization</a></li>
-  <li><a href="#question-3-assumption-checking" id="toc-question-3-assumption-checking" class="nav-link" data-scroll-target="#question-3-assumption-checking">Question 3: Assumption Checking</a></li>
-  <li><a href="#question-4-run-repeated-measures-anova" id="toc-question-4-run-repeated-measures-anova" class="nav-link" data-scroll-target="#question-4-run-repeated-measures-anova">Question 4: Run Repeated Measures ANOVA</a></li>
-  <li><a href="#question-5-post-hoc-analysis" id="toc-question-5-post-hoc-analysis" class="nav-link" data-scroll-target="#question-5-post-hoc-analysis">Question 5: Post-Hoc Analysis</a></li>
+  <li><a href="#question-2-visualization-across-time" id="toc-question-2-visualization-across-time" class="nav-link" data-scroll-target="#question-2-visualization-across-time">Question 2: Visualization Across Time</a></li>
+  <li><a href="#question-3-sphericity-assumptions" id="toc-question-3-sphericity-assumptions" class="nav-link" data-scroll-target="#question-3-sphericity-assumptions">Question 3: Sphericity &amp; Assumptions</a></li>
+  <li><a href="#question-4-running-the-repeated-measures-anova" id="toc-question-4-running-the-repeated-measures-anova" class="nav-link" data-scroll-target="#question-4-running-the-repeated-measures-anova">Question 4: Running the Repeated-Measures ANOVA</a></li>
+  <li><a href="#question-5-post-hoc-analysis-paired-comparisons-with-bonferroni-adjustment" id="toc-question-5-post-hoc-analysis-paired-comparisons-with-bonferroni-adjustment" class="nav-link" data-scroll-target="#question-5-post-hoc-analysis-paired-comparisons-with-bonferroni-adjustment">Question 5: Post-Hoc Analysis (Paired Comparisons with Bonferroni Adjustment)</a></li>
   </ul>
 </nav>
     </div>
@@ -269,7 +269,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">NPHD 9040 Homework 4</h1>
-<p class="subtitle lead">Repeated Measures ANOVA</p>
+<p class="subtitle lead">Repeated-Measures ANOVA</p>
 </div>
 
 
@@ -296,7 +296,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><a href="../Other/working_with_rmd.html"><strong>Click here for a guide on Getting Started with R Markdown</strong></a></p>
+<p><a href="../Other/working_with_rmd.html"><strong>Click here for a guide on Working with R Markdown</strong></a></p>
 </div>
 </div>
 <div class="callout callout-style-default callout-note no-icon callout-titled">
@@ -309,28 +309,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><a href="hw_templates/hw4.Rmd" class="btn btn-primary"><strong>Download Assignment Template</strong></a></p>
-<p><a href="../course_data/rm_ex.csv" class="btn btn-success"><strong>Download Data: rm_ex.csv</strong></a></p>
+<p><a href="hw_templates/hw4.Rmd" download="hw4.Rmd" class="btn btn-primary">Download Assignment Template (hw4.Rmd)</a> <a href="../course_data/rm_ex.csv" download="rm_ex.csv" class="btn btn-success">Download Data (rm_ex.csv)</a></p>
 </div>
 </div>
 <section id="instructions" class="level1">
 <h1>Instructions</h1>
 <ol type="1">
-<li><strong>Download</strong> the assignment template (right-click and “Save Link As…” on the button above).</li>
-<li><strong>Open</strong> the <code>.Rmd</code> file in RStudio.</li>
-<li><strong>Complete</strong> the assignment by adding your R code chunks and written answers where indicated.</li>
-<li><strong>Submission</strong>: Submit <strong>BOTH</strong> your completed R Markdown file (<code>.Rmd</code>) and the rendered output file (HTML, PDF, or Word) to Canvas.</li>
+<li><strong>Download</strong> both the assignment template (<code>hw4.Rmd</code>) and the dataset (<code>rm_ex.csv</code>) into the <strong>same folder</strong> on your computer.</li>
+<li><strong>Open</strong> <code>hw4.Rmd</code> in RStudio and update <code>author</code> and <code>date</code> in the YAML header.</li>
+<li><strong>Complete</strong> each question by adding your R code inside the chunks and your written answers below them.</li>
+<li><strong>Knit &amp; Submit</strong>: Click <strong>Knit</strong> in RStudio and submit <strong>BOTH</strong> your completed <code>.Rmd</code> file and the rendered output file (HTML, PDF, or Word) to Canvas.</li>
 </ol>
-<p><strong>Goal</strong>: This assignment covers One-Way Repeated Measures ANOVA.</p>
+<p><strong>Goal</strong>: Conduct a One-Way Repeated-Measures ANOVA in R to evaluate whether systolic blood pressure (<code>BP</code>) changes over three time points (<code>Baseline</code>, <code>Week1</code>, <code>Week3</code>) measured on the same 20 patients.</p>
 </section>
 <section id="question-1-data-import-and-structure" class="level1">
 <h1>Question 1: Data Import and Structure</h1>
-<p><strong>Task</strong>: Load and format data.</p>
+<p><strong>Task</strong>: Load and prepare <code>rm_ex.csv</code> (60 observations: 20 patients measured at <code>Baseline</code>, <code>Week1</code>, and <code>Week3</code>).</p>
 <ol type="1">
-<li>Load <code>rm_ex.csv</code>.</li>
-<li><strong>Crucial Step</strong>: Ensure <code>Subject</code> is a Factor. Ensure <code>Time</code> is a Factor.</li>
+<li>Load <code>rm_ex.csv</code> into an R object named <code>rm_data</code>.</li>
+<li>Inspect the structure (<code>str(rm_data)</code>) and first 6 rows (<code>head(rm_data)</code>).</li>
+<li>Convert <code>Subject</code> to a factor using <code>as.factor()</code>, and set <code>Time</code> as an ordered factor (<code>factor(rm_data$Time, levels = c("Baseline", "Week1", "Week3"))</code>) so plots and outputs appear in chronological order.</li>
 </ol>
-<p><strong>Produce</strong>: * <strong>Code</strong>: Loading and <code>as.factor()</code> conversion. * <strong>Output</strong>: Verification (str or summary).</p>
+<p><strong>Produce</strong>:</p>
+<ul>
+<li><strong>Code &amp; Output</strong>: <code>read.csv()</code>, factor conversions, <code>str()</code>, and <code>head()</code>.</li>
+<li><strong>Written Explanation</strong>: Why is it essential to convert <code>Subject</code> from numeric to a factor in a repeated-measures ANOVA?</li>
+</ul>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -341,69 +345,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Subject ID must be a factor for the error term to work. See <a href="../Lectures/introduction-to-repeated-measures-anova.html#understanding-the-structure-of-a-repeated-measures-design">Understanding the Structure</a>.</p>
-</div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="question-2-descriptive-statistics-and-visualization" class="level1">
-<h1>Question 2: Descriptive Statistics and Visualization</h1>
-<p><strong>Task</strong>: Visualize subject trajectories.</p>
-<ol type="1">
-<li>Calculate Means by Time.</li>
-<li>Create a “Spaghetti Plot” (lines connecting each subject’s data points) OR a Boxplot by Time.</li>
-</ol>
-<p><strong>Produce</strong>: * <strong>Code</strong>: Plotting commands. * <strong>Output</strong>: The plot. * <strong>Interpretation</strong>: Do subjects seem to increase or decrease over time? Is there a consistent pattern?</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Hint
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>While the lecture focuses on analysis, you can see general graphing tips in <a href="../Lectures/graphing-your-data.html">Reference</a> or check out general R resources for “spaghetti plots”.</p>
-</div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="question-3-assumption-checking" class="level1">
-<h1>Question 3: Assumption Checking</h1>
-<p><strong>Task</strong>: Understand Sphericity.</p>
-<ol type="1">
-<li>Repeated measures ANOVA assumes “Sphericity”.</li>
-<li>Provide a written definition.</li>
-<li>(Optional) Run <code>ezANOVA</code> or <code>anova_test</code> (rstatix) to see Mauchly’s Test for Sphericity results.</li>
-</ol>
-<p><strong>Produce</strong>: * <strong>Written Answer</strong>: What is sphericity? Why does it matter? * <strong>(Optional) Code/Output</strong>: Mauchly’s test result.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Hint
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Read about <a href="../Lectures/introduction-to-repeated-measures-anova.html#sphericity-assumption">Sphericity Assumption</a>.</p>
+<p>Review <a href="../Lectures/introduction-to-repeated-measures-anova.html#worked-example-in-r">Worked Example in R</a> in Introduction to Repeated Measures ANOVA.</p>
 </div>
 </div>
 </section>
-<section id="question-4-run-repeated-measures-anova" class="level1">
-<h1>Question 4: Run Repeated Measures ANOVA</h1>
-<p><strong>Task</strong>: Determine if Time has an effect.</p>
+<section id="question-2-visualization-across-time" class="level1">
+<h1>Question 2: Visualization Across Time</h1>
+<p><strong>Task</strong>: Visualize how <code>BP</code> changes across <code>Baseline</code>, <code>Week1</code>, and <code>Week3</code>.</p>
 <ol type="1">
-<li>Run the Repeated Measures ANOVA. (Hint: <code>aov(BP ~ Time + Error(Subject/Time))</code>).</li>
-<li>Display the summary.</li>
+<li>Calculate the mean and SD of <code>BP</code> at each time point (e.g., using <code>aggregate()</code> or <code>tapply()</code>).</li>
+<li>Create a <strong>Boxplot</strong> of <code>BP</code> across <code>Time</code> <strong>OR</strong> a <strong>Spaghetti Plot</strong> (individual patient trajectories across <code>Time</code>, as shown in the lecture).</li>
 </ol>
-<p><strong>Produce</strong>: * <strong>Code</strong>: The <code>aov</code> command with the Error term. * <strong>Output</strong>: The ANOVA summary table. * <strong>Interpretation</strong>: Is the effect of Time significant? Report F, df, and p-value.</p>
+<p><strong>Produce</strong>:</p>
+<ul>
+<li><strong>Code &amp; Output</strong>: Summary statistics by time point and your plot.</li>
+<li><strong>Observation</strong>: Describe the overall trend in blood pressure from <code>Baseline</code> to <code>Week1</code> to <code>Week3</code>.</li>
+</ul>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -414,20 +371,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>See <a href="../Lectures/introduction-to-repeated-measures-anova.html#examples-of-repeated-measures-anova-in-nursing-research">Example 1 in Repeated Measures</a> for <code>ezANOVA</code> usage, or standard R guides for <code>aov</code>.</p>
+<p>Review <a href="../Lectures/introduction-to-repeated-measures-anova.html#worked-example-in-r">Visualizing Repeated-Measures Data</a> in Introduction to Repeated Measures ANOVA.</p>
 </div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="question-5-post-hoc-analysis" class="level1">
-<h1>Question 5: Post-Hoc Analysis</h1>
-<p><strong>Task</strong>: Pairwise comparisons.</p>
+<section id="question-3-sphericity-assumptions" class="level1">
+<h1>Question 3: Sphericity &amp; Assumptions</h1>
+<p><strong>Task</strong>: Explain the key assumption unique to repeated-measures ANOVA and optionally test it in R.</p>
 <ol type="1">
-<li>If Time is significant, test differences between specific time points (Baseline vs Week 1, etc.) using <code>pairwise.t.test</code> with <code>paired = TRUE</code> and a correction method (like Bonferroni).</li>
+<li>In your own words, define <strong>Sphericity</strong> and explain what correction (e.g., Greenhouse-Geisser) is used if Mauchly’s test is significant (<span class="math inline">\(p &lt; 0.05\)</span>).</li>
+<li><em>(Optional)</em> If you have the <code>ez</code> package installed, run <code>ez::ezANOVA(data = rm_data, dv = BP, wid = Subject, within = Time)</code> to inspect Mauchly’s Test for Sphericity.</li>
 </ol>
-<p><strong>Produce</strong>: * <strong>Code</strong>: Pairwise t-test command. * <strong>Output</strong>: Matrix of p-values. * <strong>Interpretation</strong>: Which specific time points differ significantly?</p>
+<p><strong>Produce</strong>:</p>
+<ul>
+<li><strong>Written Answer</strong>: Clear definition of sphericity and what to do if it is violated.</li>
+<li><em>(Optional)</em> Code and output from <code>ezANOVA()</code>.</li>
+</ul>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -438,11 +397,60 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>See <a href="../Lectures/introduction-to-repeated-measures-anova.html#bonferroni-correction">Bonferroni Correction</a> for the concept.</p>
+<p>Review <a href="../Lectures/introduction-to-repeated-measures-anova.html#assumptions-and-sphericity">Assumptions and Sphericity</a> in Introduction to Repeated Measures ANOVA.</p>
 </div>
 </div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="question-4-running-the-repeated-measures-anova" class="level1">
+<h1>Question 4: Running the Repeated-Measures ANOVA</h1>
+<p><strong>Task</strong>: Fit the One-Way Repeated-Measures ANOVA testing whether mean <code>BP</code> differs across <code>Time</code>.</p>
+<ol type="1">
+<li>Run <code>rm_model &lt;- aov(BP ~ Time + Error(Subject/Time), data = rm_data)</code> (or <code>ez::ezANOVA()</code>).</li>
+<li>Display the results using <code>summary(rm_model)</code>.</li>
+</ol>
+<p><strong>Produce</strong>:</p>
+<ul>
+<li><strong>Code &amp; Output</strong>: The Repeated-Measures ANOVA table (specifically the <code>Error: Subject:Time</code> stratum).</li>
+<li><strong>Interpretation</strong>: Report the <span class="math inline">\(F\)</span>-statistic, degrees of freedom (<span class="math inline">\(df_{\text{Time}}, df_{\text{Error}}\)</span>), and <span class="math inline">\(p\)</span>-value, and state whether blood pressure changed significantly across time at <span class="math inline">\(\alpha = 0.05\)</span>.</li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Hint
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Review <a href="../Lectures/introduction-to-repeated-measures-anova.html#worked-example-in-r">Worked Example in R</a> in Introduction to Repeated Measures ANOVA.</p>
+</div>
+</div>
+</section>
+<section id="question-5-post-hoc-analysis-paired-comparisons-with-bonferroni-adjustment" class="level1">
+<h1>Question 5: Post-Hoc Analysis (Paired Comparisons with Bonferroni Adjustment)</h1>
+<p><strong>Task</strong>: Determine which specific pairs of time points (<code>Baseline</code> vs.&nbsp;<code>Week1</code>, <code>Baseline</code> vs.&nbsp;<code>Week3</code>, <code>Week1</code> vs.&nbsp;<code>Week3</code>) differ significantly.</p>
+<ol type="1">
+<li>Run <code>pairwise.t.test(rm_data$BP, rm_data$Time, paired = TRUE, p.adjust.method = "bonferroni")</code>.</li>
+<li>Inspect the Bonferroni-adjusted <span class="math inline">\(p\)</span>-values for all three pairs.</li>
+</ol>
+<p><strong>Produce</strong>:</p>
+<ul>
+<li><strong>Code &amp; Output</strong>: <code>pairwise.t.test()</code> results.</li>
+<li><strong>Conclusion</strong>: Write 2–3 sentences summarizing which specific time points differ significantly and the clinical direction of the blood pressure change.</li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Hint
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Review <a href="../Lectures/introduction-to-repeated-measures-anova.html#post-hoc-analysis">Post-hoc Analysis</a> in Introduction to Repeated Measures ANOVA.</p>
+</div>
 </div>
 
 

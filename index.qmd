@@ -1,97 +1,53 @@
 ---
-title: "Welcome to NPHD9040"
+title: "Welcome to NPHD 9040"
+subtitle: "Applied Multivariable Analysis — Spring 2027"
 author: "Dr. Joshua Lambert"
-output: html
 format:
   html:
     toc: true
-    toc-title: "Topics"
-    css: styles.css
+    toc-title: "On This Page"
 ---
 
-# Welcome to NPHD9040 - Applied Multivariable Analysis
+Welcome to **NPHD 9040 — Applied Multivariable Analysis**!
 
-Hello and welcome to NPHD9040 - Applied Multivariable Analysis!
+I'm Dr. Josh Lambert, and I'll be your instructor for this course. This site hosts our lecture notes, R code scripts, course datasets, homework prompts and templates, project guidelines, and interactive study flashcards. All assignment submissions, announcements, and grades are managed in **Canvas**.
 
-I'm Dr. Josh Lambert, and I'll be your instructor for this course. I'm excited to guide you through this journey as we explore the fascinating world of advanced statistical methods and their application in nursing and healthcare research.
+## Quick Links
+
+- [**Spring 2027 Syllabus (Simple Syllabus)**](Other/syl.qmd) — Official schedule, policies, and grading breakdown
+- [**Getting Started with R**](Lectures/getting-started-with-r.qmd) — Installing R & RStudio and R fundamentals
+- [**Working with R Markdown**](Other/working_with_rmd.qmd) — How to complete and knit your `.Rmd` homework templates
+- [**Midterm Project (ANOVA)**](Assignments/midterm.qmd) & [**Final Project (MLR)**](Assignments/final.qmd)
 
 ## How to Reach Me
 
--   **Email:** [joshua.lambert\@uc.edu](mailto:joshua.lambert@uc.edu)
--   **Microsoft Teams:** Message me on Teams (search **"Josh Lambert"** in the UC directory).
+- **Email:** [joshua.lambert\@uc.edu](mailto:joshua.lambert@uc.edu)
+- **Microsoft Teams:** Message me on Teams (search **"Josh Lambert"** in the UC directory)
+- **Virtual Office Hours:** 1:00–3:00 p.m. ET via Microsoft Teams (and by appointment)
 
-Feel free to reach out to me with any questions or concerns. I'm here to help you succeed in this course and deepen your understanding of the topics we will cover.
+## Getting Started with R & RStudio
 
-## Overview of NPHD9040
+**NPHD 9040 uses R and RStudio** for all statistical analyses and reproducible homework reports. Both are completely free:
 
-NPHD9040 is designed to provide an in-depth exploration of advanced statistical methods relevant to healthcare research. **The course uses R statistical software** for all analyses, emphasizing practical applications and reproducible research. Topics include:
+1. **Download R first:** [https://cran.r-project.org/](https://cran.r-project.org/)
+2. **Download RStudio Desktop:** [https://posit.co/download/rstudio-desktop/](https://posit.co/download/rstudio-desktop/)
 
-## Getting Started with R
-
-**New to R?** Start here! We've created a comprehensive guide to help you get up and running with R and RStudio:
-
-### [📘 Getting Started with R](Lectures/getting-started-with-r.qmd)
-
-This module covers everything you need to know:
-- Installing R and RStudio
-- Navigating the RStudio interface  
-- R fundamentals (objects, data types, functions)
-- Importing and manipulating data
-- Using R packages
-- Getting help and troubleshooting
-
-### Download R and RStudio
-
-1. **Download R**: [https://cran.r-project.org/](https://cran.r-project.org/)
-2. **Download RStudio**: [https://posit.co/download/rstudio-desktop/](https://posit.co/download/rstudio-desktop/)
-
-> **💡 Tip**: Install R first, then RStudio. Both are completely free!
+New to R or R Markdown? Start with [**Getting Started with R**](Lectures/getting-started-with-r.qmd) and [**Working with R Markdown**](Other/working_with_rmd.qmd).
 
 ## Course Topics
 
-### [Preliminaries](Lectures/preliminaries.qmd)
+### Foundations & Visualization
+- [**Getting Started with R**](Lectures/getting-started-with-r.qmd) — Installing R/RStudio, objects, vectors, data frames, importing data, and packages
+- [**Preliminaries**](Lectures/preliminaries.qmd) — Research design, variables (IV/DV), hypothesis testing, and power calculations
+- [**Graphing Your Data**](Lectures/graphing-your-data.qmd) — Univariate and bivariate visualizations and best practices in R
 
--   Research design and hypothesis formulation
--   Types of statistical inference
--   Understanding variables, sampling, and power calculations
+### Analysis of Variance (ANOVA) Frameworks
+- [**Introduction to ANOVA**](Lectures/introduction-to-anova.qmd) — One-way ANOVA, assumptions, post-hoc tests (Tukey HSD), and Kruskal-Wallis
+- [**Introduction to ANCOVA**](Lectures/introduction-to-ancova.qmd) — Adjusting for covariates, homogeneity of regression slopes, and adjusted group comparisons
+- [**Introduction to Two-Way ANOVA**](Lectures/introduction-to-two-way-anova.qmd) — Main effects, interaction plots, and post-hoc comparisons
+- [**Introduction to Repeated Measures ANOVA**](Lectures/introduction-to-repeated-measures-anova.qmd) — Within-subjects designs, sphericity, `ezANOVA` / `aov(Error())`, and paired post-hoc tests
 
-### [Graphing Your Data](Lectures/graphing-your-data.qmd)
-
--   Principles of graphical excellence
--   Univariate and bivariate graph types
--   Best practices for data visualization
-
-### [Introduction to ANOVA](Lectures/introduction-to-anova.qmd)
-
--   One-way ANOVA
--   Assumptions, hypothesis testing, and interpretation
-
-### [Introduction to ANCOVA](Lectures/introduction-to-ancova.qmd)
-
--   Analysis of Covariance
--   Controlling for covariates and interpreting results
-
-### [Introduction to Two-Way ANOVA](Lectures/introduction-to-two-way-anova.qmd)
-
--   Two-way ANOVA concepts
--   Interactions and interpretation
-
-### [Introduction to Repeated Measures ANOVA](Lectures/introduction-to-repeated-measures-anova.qmd)
-
--   Analyzing repeated measures data
--   Assumptions and appropriate tests
-
-### [Introduction to Simple Linear Regression](Lectures/introduction-to-simple-linear-regression.qmd)
-
--   Basics of linear regression
--   Assumptions and model evaluation
-
-### [Introduction to Multiple Linear Regression](Lectures/introduction-to-multiple-linear-regression.qmd)
-
--   Expanding linear models to multiple predictors
--   Interpretation and model assumptions
-
-### [Introduction to Logistic Regression](Lectures/introduction-to-logistic-regression.qmd)
-
--   Understanding logistic regression models
--   Interpreting odds ratios and diagnostic statistics
+### Regression Frameworks
+- [**Introduction to Simple Linear Regression**](Lectures/introduction-to-simple-linear-regression.qmd) — Correlation, OLS regression, diagnostics, and interpretation
+- [**Introduction to Multiple Linear Regression**](Lectures/introduction-to-multiple-linear-regression.qmd) — Adjusted effects, $R^2$ vs. Adjusted $R^2$, multicollinearity (VIF), and diagnostics
+- [**Introduction to Logistic Regression**](Lectures/introduction-to-logistic-regression.qmd) — Binary outcomes, log-odds, odds ratios, confidence intervals, and model fit

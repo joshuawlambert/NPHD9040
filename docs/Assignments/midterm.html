@@ -76,7 +76,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f17caaac48426fa16e753065ab0207b0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-edea2f37dd155b60faf08ba51f9639de.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -105,6 +105,35 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../styles.css">
 </head>
@@ -179,25 +208,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="dropdown-item" href="../Lectures/introduction-to-logistic-regression.html">
  <span class="dropdown-text">Introduction to Logistic Regression</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="../Lectures/QI_and_EBP.html">
- <span class="dropdown-text">Q&amp;A for EBP and QI Projects</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-flashcards" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Flashcards</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-flashcards">    
-        <li>
-    <a class="dropdown-item" href="../Flashcards/flashcards_anova.html">
- <span class="dropdown-text">ANOVA</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Flashcards/flashcards_2wanova.html">
- <span class="dropdown-text">2-Way ANOVA</span></a>
-  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -207,38 +217,63 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <ul class="dropdown-menu" aria-labelledby="nav-menu-assignments">    
         <li>
     <a class="dropdown-item" href="../Assignments/hw1.html">
- <span class="dropdown-text">HW1</span></a>
+ <span class="dropdown-text">HW 1: R &amp; Preliminaries</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Assignments/hw2.html">
- <span class="dropdown-text">HW2</span></a>
+ <span class="dropdown-text">HW 2: One-Way ANOVA</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Assignments/hw3.html">
- <span class="dropdown-text">HW3</span></a>
+ <span class="dropdown-text">HW 3: Two-Way ANOVA</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Assignments/hw4.html">
- <span class="dropdown-text">HW4</span></a>
+ <span class="dropdown-text">HW 4: Repeated-Measures ANOVA</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Assignments/hw5.html">
- <span class="dropdown-text">HW5</span></a>
+ <span class="dropdown-text">HW 5: Linear Regression</span></a>
   </li>  
+        <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="../Assignments/midterm.html">
- <span class="dropdown-text">Midterm Presentation</span></a>
+ <span class="dropdown-text">Midterm Project (ANOVA)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Assignments/final.html">
- <span class="dropdown-text">Final Project</span></a>
+ <span class="dropdown-text">Final Project (MLR)</span></a>
   </li>  
     </ul>
   </li>
-  <li class="nav-item">
-    <a class="nav-link" href="../Other/aboutDrL.html"> 
-<span class="menu-text">About Dr.&nbsp;L</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-resources" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Resources</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-resources">    
+        <li>
+    <a class="dropdown-item" href="../Other/working_with_rmd.html">
+ <span class="dropdown-text">Working with R Markdown</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../Flashcards/flashcards_anova.html">
+ <span class="dropdown-text">Flashcards: One-Way ANOVA</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Flashcards/flashcards_2wanova.html">
+ <span class="dropdown-text">Flashcards: Two-Way ANOVA</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Lectures/QI_and_EBP.html">
+ <span class="dropdown-text">Q&amp;A for EBP and QI Projects</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../Other/aboutDrL.html">
+ <span class="dropdown-text">About Dr.&nbsp;L</span></a>
+  </li>  
+    </ul>
+  </li>
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -255,18 +290,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#intro" id="toc-intro" class="nav-link active" data-scroll-target="#intro">Intro</a></li>
-  <li><a href="#midterm-project-details-and-guidelines" id="toc-midterm-project-details-and-guidelines" class="nav-link" data-scroll-target="#midterm-project-details-and-guidelines">Midterm Project Details and Guidelines</a>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a>
   <ul class="collapse">
-  <li><a href="#project-datasets-nhanes-2017-2018" id="toc-project-datasets-nhanes-2017-2018" class="nav-link" data-scroll-target="#project-datasets-nhanes-2017-2018">Project Datasets: NHANES 2017-2018</a>
+  <li><a href="#dataset-selection-nhanes-20172018-or-approved-dataset" id="toc-dataset-selection-nhanes-20172018-or-approved-dataset" class="nav-link" data-scroll-target="#dataset-selection-nhanes-20172018-or-approved-dataset">Dataset Selection: NHANES 2017–2018 (or Approved Dataset)</a>
   <ul class="collapse">
-  <li><a href="#using-the-nhanesa-package" id="toc-using-the-nhanesa-package" class="nav-link" data-scroll-target="#using-the-nhanesa-package">Using the <code>nhanesA</code> Package</a></li>
+  <li><a href="#accessing-nhanes-20172018-in-r-nhanesa" id="toc-accessing-nhanes-20172018-in-r-nhanesa" class="nav-link" data-scroll-target="#accessing-nhanes-20172018-in-r-nhanesa">Accessing NHANES 2017–2018 in R (<code>nhanesA</code>)</a></li>
   </ul></li>
   <li><a href="#project-proposal" id="toc-project-proposal" class="nav-link" data-scroll-target="#project-proposal">Project Proposal</a></li>
   <li><a href="#project-presentation" id="toc-project-presentation" class="nav-link" data-scroll-target="#project-presentation">Project Presentation</a></li>
   <li><a href="#project-paper" id="toc-project-paper" class="nav-link" data-scroll-target="#project-paper">Project Paper</a></li>
-  <li><a href="#grading-criteria" id="toc-grading-criteria" class="nav-link" data-scroll-target="#grading-criteria">Grading Criteria</a></li>
-  <li><a href="#additional-details-and-questions" id="toc-additional-details-and-questions" class="nav-link" data-scroll-target="#additional-details-and-questions">Additional Details and Questions</a></li>
+  <li><a href="#grading-criteria-matches-spring-2027-syllabus" id="toc-grading-criteria-matches-spring-2027-syllabus" class="nav-link" data-scroll-target="#grading-criteria-matches-spring-2027-syllabus">Grading Criteria (Matches Spring 2027 Syllabus)</a></li>
+  <li><a href="#questions" id="toc-questions" class="nav-link" data-scroll-target="#questions">Questions?</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -277,6 +311,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Midterm Project: ANOVA</h1>
+<p class="subtitle lead">NPHD 9040 — Spring 2027</p>
 </div>
 
 
@@ -299,123 +334,121 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="intro" class="level1">
-<h1>Intro</h1>
-<p>Please review the lecture <a href="../Lectures/introduction-to-anova.html">Introduction to ANOVA</a>. Ideally, your project will follow standard academic reporting guidelines. Please expand thoroughly during all three phases of your project.</p>
-</section>
-<section id="midterm-project-details-and-guidelines" class="level1">
-<h1>Midterm Project Details and Guidelines</h1>
-<p>This academic project is a team effort involving a group of students, ideally with three-four members, unless specified otherwise by Dr.&nbsp;Lambert.</p>
-<p>The main goal of the Midterm Project is to assess your understanding of Analysis of Variance (ANOVA). The project has three parts: a project proposal, a presentation, and a comprehensive paper, following the standard structure used in academic research, including Title page, Abstract, Introduction, Methods, Results, Discussion, and References.</p>
-<p>The project proposal should be concise, focusing on the key ideas and <strong>excluding Results and Discussion</strong>. It lays the groundwork for the subsequent presentation. The presentation builds on the proposal by adding the omitted Results and Discussion sections, along with References. Feedback received during the presentation should be taken into account when finalizing the project paper.</p>
-<p>The project paper is the most substantial part, requiring at least five pages. It involves a thorough exploration of the subject, with in-depth discussions tailored to the reviewer’s interests.</p>
-<p>These components together simulate the academic research process, allowing participants to comprehensively utilize ANOVA through collaboration and scholarly investigation.</p>
-<p>For the project, you will develop a hypothesis and use NHANES data (specifically 2017-2018) to answer it. Present the findings in a clear and understandable manner, and consider incorporating insights from the lectures whenever possible.</p>
-<section id="project-datasets-nhanes-2017-2018" class="level2">
-<h2 class="anchored" data-anchor-id="project-datasets-nhanes-2017-2018">Project Datasets: NHANES 2017-2018</h2>
-<p>For this project, you are required to use data from the National Health and Nutrition Examination Survey (NHANES) for the 2017-2018 cycle. You will access this data directly in R using the <code>nhanesA</code> package.</p>
-<section id="using-the-nhanesa-package" class="level3">
-<h3 class="anchored" data-anchor-id="using-the-nhanesa-package">Using the <code>nhanesA</code> Package</h3>
-<p>First, ensure you have the package installed and loaded:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"nhanesA"</span>)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(nhanesA)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="overview" class="level1">
+<h1>Overview</h1>
+<p>Please review <a href="../Lectures/introduction-to-anova.html">Introduction to ANOVA</a> (as well as ANCOVA and Two-Way ANOVA as relevant to your research question). The goal of the Midterm Project is to apply Analysis of Variance (ANOVA) to a real health dataset following standard scholarly reporting guidelines.</p>
+<p>The project has <strong>three deliverables</strong> (all submitted in Canvas):</p>
+<ol type="1">
+<li><strong>Project Proposal</strong> — Due <strong>Tuesday, February 2, 2027</strong> (11:59 p.m. ET)</li>
+<li><strong>Project Presentation (In Person)</strong> — <strong>Tuesday, February 23, 2027</strong> during Intensive Day 2 (upload slides by 8:00 a.m. ET)</li>
+<li><strong>Project Paper</strong> — Due <strong>Tuesday, March 9, 2027</strong> (11:59 p.m. ET), incorporating feedback from your presentation</li>
+</ol>
+<p><em>(Individual vs.&nbsp;team format will be confirmed by Dr.&nbsp;Lambert on Intensive Day 1 based on course enrollment.)</em></p>
+<section id="dataset-selection-nhanes-20172018-or-approved-dataset" class="level2">
+<h2 class="anchored" data-anchor-id="dataset-selection-nhanes-20172018-or-approved-dataset">Dataset Selection: NHANES 2017–2018 (or Approved Dataset)</h2>
+<p>Students may use the <strong>National Health and Nutrition Examination Survey (NHANES) 2017–2018</strong> cycle via the <code>nhanesA</code> R package (instructions below), or propose another health/nursing dataset approved by Dr.&nbsp;Lambert during your proposal meeting.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
 </div>
-<p>The 2017-2018 data cycle in NHANES is typically denoted by the suffix <code>_J</code> in the table names (e.g., <code>DEMO_J</code> for Demographics).</p>
-<p>You can search for available tables in different categories (e.g., Demographics, Examination, Laboratory, Questionnaire) using <code>nhanesTables</code>. The year argument <code>2017</code> covers the 2017-2018 cycle.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># List demographic tables for 2017-2018</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">nhanesTables</span>(<span class="st">'DEMO'</span>, <span class="dv">2017</span>)</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># List examination tables for 2017-2018</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">nhanesTables</span>(<span class="st">'EXAM'</span>, <span class="dv">2017</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Classroom Note on NHANES Survey Weights
 </div>
-<p>To download a specific table, use the <code>nhanes()</code> function with the table name. For example, to get the Demographics data:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Download the 2017-2018 Demographics data</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>demo_data <span class="ot">&lt;-</span> <span class="fu">nhanes</span>(<span class="st">'DEMO_J'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>If you need to analyze variables from multiple tables (e.g., comparing a health outcome from the Examination data across demographic groups), you will need to merge the datasets. NHANES tables usually contain a common identifier column <code>SEQN</code>.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example of merging demographics with another table (e.g., Body Measures 'BMX_J')</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>bmx_data <span class="ot">&lt;-</span> <span class="fu">nhanes</span>(<span class="st">'BMX_J'</span>)</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>merged_data <span class="ot">&lt;-</span> <span class="fu">merge</span>(demo_data, bmx_data, <span class="at">by =</span> <span class="st">"SEQN"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout-body-container callout-body">
+<p>NHANES uses a complex, multistage probability sampling design (<code>WTMEC2YR</code>, <code>SDMVPSU</code>, <code>SDMVSTRA</code>). For the purposes of NPHD 9040, an <strong>unweighted ANOVA</strong> in R is acceptable — please note the unweighted analysis as a methodological limitation in your Discussion section.</p>
 </div>
-<p><strong>Task:</strong> Identify variables suitable for an ANOVA analysis. This typically involves a continuous outcome variable (Dependent Variable) and a categorical grouping variable (Independent Variable) with three or more levels.</p>
-<p>Information about the variables and what they measure can be found on the <a href="https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/default.aspx?BeginYear=2017">NHANES 2017-2018 website</a>.</p>
+</div>
+<section id="accessing-nhanes-20172018-in-r-nhanesa" class="level3">
+<h3 class="anchored" data-anchor-id="accessing-nhanes-20172018-in-r-nhanesa">Accessing NHANES 2017–2018 in R (<code>nhanesA</code>)</h3>
+<p>Install <code>nhanesA</code> once in the RStudio Console (<code>install.packages("nhanesA")</code>), then load it in your script:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(nhanesA)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Browse 2017–2018 tables by category: 'DEMO', 'EXAM', 'LAB', 'Q' (Questionnaire), 'DIET'</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">nhanesTables</span>(<span class="st">'DEMO'</span>, <span class="dv">2017</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">nhanesTables</span>(<span class="st">'EXAM'</span>, <span class="dv">2017</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Download specific 2017–2018 tables (suffix _J)</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>demo_data <span class="ot">&lt;-</span> <span class="fu">nhanes</span>(<span class="st">'DEMO_J'</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>bmx_data  <span class="ot">&lt;-</span> <span class="fu">nhanes</span>(<span class="st">'BMX_J'</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Merge tables by participant ID (SEQN)</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>merged_data <span class="ot">&lt;-</span> <span class="fu">merge</span>(demo_data, bmx_data, <span class="at">by =</span> <span class="st">"SEQN"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>Task:</strong> Select variables appropriate for ANOVA — a <strong>continuous dependent variable</strong> (outcome) and a <strong>categorical independent variable</strong> with three or more levels (plus an optional covariate or second factor if running ANCOVA / Two-Way ANOVA). Full variable codebooks are available on the <a href="https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/default.aspx?BeginYear=2017">CDC NHANES 2017–2018 website</a>.</p>
 </section>
 </section>
 <section id="project-proposal" class="level2">
 <h2 class="anchored" data-anchor-id="project-proposal">Project Proposal</h2>
 <ul>
-<li><strong>Length</strong>: 1-2 pages.</li>
-<li><strong>Content</strong>:
+<li><strong>Due:</strong> Tuesday, February 2, 2027 (11:59 p.m. ET)</li>
+<li><strong>Length:</strong> 1–2 pages (concise — <strong>exclude Results and Discussion</strong>)</li>
+<li><strong>Required Content:</strong>
 <ul>
-<li><strong>Introduction</strong>: Briefly introduce the topic and the relevance of the variables you chose from NHANES.</li>
-<li><strong>Goals and Hypotheses</strong>: Clearly state the research question and hypothesis. Ensure it is textable via ANOVA.</li>
-<li><strong>Statistical Analysis Plan (SAP)</strong>: Outline the course of action for data collection (listing specific NHANES tables), data analysis, the type of statistical software used (R/RStudio), and plans for results and interpretations.</li>
-<li><strong>Meeting</strong>: Schedule a meeting with Dr.&nbsp;Lambert at least two weeks prior to the project presentation to discuss your proposal.</li>
+<li><strong>Introduction &amp; Goals:</strong> Briefly introduce the clinical/nursing topic, chosen dataset/variables, and your research question and testable ANOVA hypothesis.</li>
+<li><strong>Statistical Analysis Plan (SAP):</strong> Specify the exact NHANES tables (or approved dataset), outcome and grouping variables, planned assumption checks, ANOVA model and post-hoc tests, and R/RStudio workflow.</li>
+<li><strong>Instructor Meeting:</strong> Schedule a brief meeting with Dr.&nbsp;Lambert at least <strong>two weeks prior</strong> to the February 23 presentation to review your proposal.</li>
 </ul></li>
 </ul>
 </section>
 <section id="project-presentation" class="level2">
 <h2 class="anchored" data-anchor-id="project-presentation">Project Presentation</h2>
 <ul>
-<li><strong>Length</strong>: 20 minutes (10-15 PowerPoint slides).</li>
-<li><strong>Content</strong>:
+<li><strong>Date:</strong> <strong>Tuesday, February 23, 2027 (In Person — Intensive Day 2)</strong>; upload slides/poster to Canvas by 8:00 a.m. ET</li>
+<li><strong>Format &amp; Length:</strong> ~10-minute conference-style speed presentation (PowerPoint slides or poster) plus ~5 minutes for Q&amp;A</li>
+<li><strong>Content:</strong>
 <ul>
-<li><strong>Structure</strong>: One slide for each section from your paper (hypothesis, data description, statistical methods, results, and conclusions). Distribute these slides evenly throughout the presentation, adding detailed explanations in between.</li>
-<li><strong>Creativity</strong>: Use original and engaging methods to present your results. Utilize external resources and materials to enhance your presentation.</li>
-<li><strong>Q&amp;A</strong>: Reserve 5-10 minutes for questions.</li>
-<li><strong>Peer Review</strong>: Classmates will critique each presentation based on a scoring rubric. These reviews will be averaged for the peer review grade.</li>
+<li>Cover all five core paper components: <strong>Hypothesis, Dataset Description, Statistical Methods, Results, and Conclusions</strong>.</li>
+<li>Present your findings clearly and engagingly (e.g., clean plots, summary tables, clear clinical takeaways).</li>
+<li>Classmates and Dr.&nbsp;Lambert will provide constructive feedback to help strengthen your final Midterm Paper.</li>
 </ul></li>
 </ul>
 </section>
 <section id="project-paper" class="level2">
 <h2 class="anchored" data-anchor-id="project-paper">Project Paper</h2>
 <ul>
-<li><strong>Length</strong>: At least 5 pages.</li>
-<li><strong>Content</strong>:
+<li><strong>Due:</strong> Tuesday, March 9, 2027 (11:59 p.m. ET)</li>
+<li><strong>Length:</strong> <strong>3–5 pages</strong> (excluding title page and references), incorporating feedback from your in-person presentation</li>
+<li><strong>Required Sections:</strong>
 <ul>
-<li><strong>Introduction</strong>: Provide a comprehensive introduction to the topic and explain why this research is necessary and interesting.</li>
-<li><strong>Data Description</strong>: Present the dataset (NHANES 2017-2018) and give a short description of the variables.</li>
-<li><strong>Statistical Methods</strong>: Justify the chosen statistical methods (ANOVA) and explain how they will be applied (checking assumptions, etc.).</li>
-<li><strong>Results</strong>: Present the findings from the analysis. Report statistical results as effect (95% CI; p-value) where appropriate, or F-statistics and p-values for ANOVA.</li>
-<li><strong>Discussion and Conclusion</strong>: Summarize the findings, discuss implications, and suggest future research directions. Address possible pitfalls in the study.</li>
-<li><strong>References</strong>: Include a comprehensive list of references used in your research.</li>
+<li><strong>Hypothesis &amp; Introduction:</strong> Clear research question, clinical motivation, and testable ANOVA hypothesis.</li>
+<li><strong>Dataset Description:</strong> Describe the data source (e.g., NHANES 2017–2018), sample size, and key variables with descriptive statistics.</li>
+<li><strong>Statistical Methods:</strong> Justify ANOVA, describe assumption checks (normality of residuals, homogeneity of variances) and post-hoc testing in R.</li>
+<li><strong>Results:</strong> Report <span class="math inline">\(F\)</span>-statistics, degrees of freedom, <span class="math inline">\(p\)</span>-values, group means/SDs, and post-hoc comparisons with 95% CIs and clear figures/tables.</li>
+<li><strong>Discussion &amp; Conclusion:</strong> Interpret clinical significance, acknowledge limitations (e.g., cross-sectional design, unweighted NHANES analysis), and suggest next steps, with APA references.</li>
 </ul></li>
 </ul>
 </section>
-<section id="grading-criteria" class="level2">
-<h2 class="anchored" data-anchor-id="grading-criteria">Grading Criteria</h2>
+<section id="grading-criteria-matches-spring-2027-syllabus" class="level2">
+<h2 class="anchored" data-anchor-id="grading-criteria-matches-spring-2027-syllabus">Grading Criteria (Matches Spring 2027 Syllabus)</h2>
 <ul>
-<li><strong>Proposal</strong>:
+<li><strong>Proposal (10% of course grade across Midterm &amp; Final):</strong>
 <ul>
-<li>Introduction to the Topic: 20%.</li>
-<li>Statistical Analysis Plan: 40%.</li>
-<li>Goals: 20%.</li>
-<li>Meeting with Dr.&nbsp;Lambert: 20%.</li>
+<li>Meeting with Dr.&nbsp;Lambert: <strong>20%</strong></li>
+<li>Statistical Analysis Plan: <strong>60%</strong></li>
+<li>Goals &amp; Hypotheses: <strong>20%</strong></li>
 </ul></li>
-<li><strong>Presentation</strong>:
+<li><strong>Presentation (10% of course grade across Midterm &amp; Final):</strong>
 <ul>
-<li>Creativity: 40%.</li>
-<li>Paper Components: 40%.</li>
-<li>Questions: 20%.</li>
+<li>Creativity &amp; Delivery: <strong>20%</strong></li>
+<li>Coverage of All Five Paper Components: <strong>50%</strong></li>
+<li>Handling Questions (Q&amp;A): <strong>30%</strong></li>
 </ul></li>
-<li><strong>Paper</strong>:
+<li><strong>Paper (20% of course grade across Midterm &amp; Final):</strong>
 <ul>
-<li>Introduction: 10%</li>
-<li>Data Description: 10%</li>
-<li>Statistical Methods: 25%</li>
-<li>Results: 25%</li>
-<li>Discussion and Conclusion: 25%</li>
-<li>References: 5%</li>
+<li>Hypothesis: <strong>20%</strong></li>
+<li>Dataset Description: <strong>20%</strong></li>
+<li>Statistical Methods: <strong>20%</strong></li>
+<li>Results: <strong>20%</strong></li>
+<li>Discussion &amp; Conclusion: <strong>20%</strong></li>
 </ul></li>
 </ul>
 </section>
-<section id="additional-details-and-questions" class="level2">
-<h2 class="anchored" data-anchor-id="additional-details-and-questions">Additional Details and Questions</h2>
-<p>If you need any additional details or have questions please email me at <a href="mailto:joshua.lambert@uc.edu">joshua.lambert@uc.edu</a>.</p>
+<section id="questions" class="level2">
+<h2 class="anchored" data-anchor-id="questions">Questions?</h2>
+<p>Email <a href="mailto:joshua.lambert@uc.edu">joshua.lambert@uc.edu</a> or message Dr.&nbsp;Lambert on Microsoft Teams.</p>
 
 
 </section>

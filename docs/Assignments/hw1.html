@@ -20,41 +20,6 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 </style>
 
 
@@ -75,7 +40,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f17caaac48426fa16e753065ab0207b0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-edea2f37dd155b60faf08ba51f9639de.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -207,25 +172,6 @@ window.Quarto = {
     <a class="dropdown-item" href="../Lectures/introduction-to-logistic-regression.html">
  <span class="dropdown-text">Introduction to Logistic Regression</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="../Lectures/QI_and_EBP.html">
- <span class="dropdown-text">Q&amp;A for EBP and QI Projects</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-flashcards" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Flashcards</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-flashcards">    
-        <li>
-    <a class="dropdown-item" href="../Flashcards/flashcards_anova.html">
- <span class="dropdown-text">ANOVA</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Flashcards/flashcards_2wanova.html">
- <span class="dropdown-text">2-Way ANOVA</span></a>
-  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -235,38 +181,63 @@ window.Quarto = {
     <ul class="dropdown-menu" aria-labelledby="nav-menu-assignments">    
         <li>
     <a class="dropdown-item" href="../Assignments/hw1.html">
- <span class="dropdown-text">HW1</span></a>
+ <span class="dropdown-text">HW 1: R &amp; Preliminaries</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Assignments/hw2.html">
- <span class="dropdown-text">HW2</span></a>
+ <span class="dropdown-text">HW 2: One-Way ANOVA</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Assignments/hw3.html">
- <span class="dropdown-text">HW3</span></a>
+ <span class="dropdown-text">HW 3: Two-Way ANOVA</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Assignments/hw4.html">
- <span class="dropdown-text">HW4</span></a>
+ <span class="dropdown-text">HW 4: Repeated-Measures ANOVA</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Assignments/hw5.html">
- <span class="dropdown-text">HW5</span></a>
+ <span class="dropdown-text">HW 5: Linear Regression</span></a>
   </li>  
+        <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="../Assignments/midterm.html">
- <span class="dropdown-text">Midterm Presentation</span></a>
+ <span class="dropdown-text">Midterm Project (ANOVA)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Assignments/final.html">
- <span class="dropdown-text">Final Project</span></a>
+ <span class="dropdown-text">Final Project (MLR)</span></a>
   </li>  
     </ul>
   </li>
-  <li class="nav-item">
-    <a class="nav-link" href="../Other/aboutDrL.html"> 
-<span class="menu-text">About Dr.&nbsp;L</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-resources" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Resources</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-resources">    
+        <li>
+    <a class="dropdown-item" href="../Other/working_with_rmd.html">
+ <span class="dropdown-text">Working with R Markdown</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../Flashcards/flashcards_anova.html">
+ <span class="dropdown-text">Flashcards: One-Way ANOVA</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Flashcards/flashcards_2wanova.html">
+ <span class="dropdown-text">Flashcards: Two-Way ANOVA</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Lectures/QI_and_EBP.html">
+ <span class="dropdown-text">Q&amp;A for EBP and QI Projects</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../Other/aboutDrL.html">
+ <span class="dropdown-text">About Dr.&nbsp;L</span></a>
+  </li>  
+    </ul>
+  </li>
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -286,10 +257,10 @@ window.Quarto = {
   <li><a href="#instructions" id="toc-instructions" class="nav-link active" data-scroll-target="#instructions">Instructions</a></li>
   <li><a href="#question-1-r-setup" id="toc-question-1-r-setup" class="nav-link" data-scroll-target="#question-1-r-setup">Question 1: R Setup</a></li>
   <li><a href="#question-2-vectors-and-manual-data-entry" id="toc-question-2-vectors-and-manual-data-entry" class="nav-link" data-scroll-target="#question-2-vectors-and-manual-data-entry">Question 2: Vectors and Manual Data Entry</a></li>
-  <li><a href="#question-3-calculations-and-dataframes" id="toc-question-3-calculations-and-dataframes" class="nav-link" data-scroll-target="#question-3-calculations-and-dataframes">Question 3: Calculations and Dataframes</a></li>
-  <li><a href="#question-4-basic-graphing" id="toc-question-4-basic-graphing" class="nav-link" data-scroll-target="#question-4-basic-graphing">Question 4: Basic Graphing</a></li>
-  <li><a href="#question-5-loading-external-data" id="toc-question-5-loading-external-data" class="nav-link" data-scroll-target="#question-5-loading-external-data">Question 5: Loading External Data</a></li>
-  <li><a href="#question-6-research-scenarios" id="toc-question-6-research-scenarios" class="nav-link" data-scroll-target="#question-6-research-scenarios">Question 6: Research Scenarios</a></li>
+  <li><a href="#question-3-calculations-and-data-frames" id="toc-question-3-calculations-and-data-frames" class="nav-link" data-scroll-target="#question-3-calculations-and-data-frames">Question 3: Calculations and Data Frames</a></li>
+  <li><a href="#question-4-visualizing-relationships" id="toc-question-4-visualizing-relationships" class="nav-link" data-scroll-target="#question-4-visualizing-relationships">Question 4: Visualizing Relationships</a></li>
+  <li><a href="#question-5-loading-external-data-distribution-plot" id="toc-question-5-loading-external-data-distribution-plot" class="nav-link" data-scroll-target="#question-5-loading-external-data-distribution-plot">Question 5: Loading External Data &amp; Distribution Plot</a></li>
+  <li><a href="#question-6-research-scenarios-identifying-iv-dv" id="toc-question-6-research-scenarios-identifying-iv-dv" class="nav-link" data-scroll-target="#question-6-research-scenarios-identifying-iv-dv">Question 6: Research Scenarios (Identifying IV &amp; DV)</a></li>
   </ul>
 </nav>
     </div>
@@ -326,7 +297,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><a href="../Other/working_with_rmd.html"><strong>Click here for a guide on Getting Started with R Markdown</strong></a></p>
+<p><a href="../Other/working_with_rmd.html"><strong>Click here for a guide on Working with R Markdown</strong></a></p>
 </div>
 </div>
 <div class="callout callout-style-default callout-note no-icon callout-titled">
@@ -339,29 +310,31 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><a href="hw_templates/hw1.Rmd" class="btn btn-primary"><strong>Download Assignment Template</strong></a></p>
-<p><a href="../course_data/Coffee Data.csv" class="btn btn-success"><strong>Download Data: Coffee Data.csv</strong></a></p>
+<p><a href="hw_templates/hw1.Rmd" download="hw1.Rmd" class="btn btn-primary">Download Assignment Template (hw1.Rmd)</a> <a href="../course_data/coffee_data.csv" download="coffee_data.csv" class="btn btn-success">Download Data (coffee_data.csv)</a></p>
 </div>
 </div>
 <section id="instructions" class="level1">
 <h1>Instructions</h1>
 <ol type="1">
-<li><strong>Download</strong> the assignment template (right-click and “Save Link As…” on the button above).</li>
-<li><strong>Open</strong> the <code>.Rmd</code> file in RStudio.</li>
-<li><strong>Complete</strong> the assignment by adding your R code chunks and written answers where indicated.</li>
-<li><strong>Submission</strong>: Submit <strong>BOTH</strong> your completed R Markdown file (<code>.Rmd</code>) and the rendered output file (HTML, PDF, or Word) to Canvas.</li>
+<li><strong>Download</strong> both the assignment template (<code>hw1.Rmd</code>) and the dataset (<code>coffee_data.csv</code>) into the <strong>same folder</strong> on your computer.</li>
+<li><strong>Open</strong> <code>hw1.Rmd</code> in RStudio and update the <code>author</code> and <code>date</code> fields at the top.</li>
+<li><strong>Complete</strong> each question by adding your R code inside the chunks and your written answers below them.</li>
+<li><strong>Knit &amp; Submit</strong>: Click <strong>Knit</strong> in RStudio and submit <strong>BOTH</strong> your completed <code>.Rmd</code> file and the rendered output file (HTML, PDF, or Word) to Canvas.</li>
 </ol>
-<p><strong>Goal</strong>: This assignment is designed to ensure you are effectively set up with R and RStudio, to practice manual data entry and calculation with vectors, and to perform basic plotting.</p>
+<p><strong>Goal</strong>: Verify that your R and RStudio environment is ready, practice creating vectors and data frames, generate basic plots, import a CSV dataset, and identify variables in research scenarios.</p>
 </section>
 <section id="question-1-r-setup" class="level1">
 <h1>Question 1: R Setup</h1>
 <p><strong>Task</strong>: Demonstrate that your R environment is ready.</p>
 <ol type="1">
 <li>Open RStudio.</li>
-<li>In the Console pane, type <code>R.version.string</code> and press Enter.</li>
-<li>Take a screenshot of your full RStudio window showing this output.</li>
+<li>In the <strong>Console</strong> pane, type <code>R.version.string</code> and press Enter (or run it in an R chunk).</li>
+<li>Take a screenshot of your full RStudio window showing this output and embed it in your <code>.Rmd</code> file (or include the R chunk output showing <code>R.version.string</code>).</li>
 </ol>
-<p><strong>Produce</strong>: * An image file (e.g., png or jpg) embedded below.</p>
+<p><strong>Produce</strong>:</p>
+<ul>
+<li>A screenshot of RStudio showing your R version output (or embedded image via <code>![My RStudio](path/to/image.png)</code>).</li>
+</ul>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -372,20 +345,22 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Unsure where to find the console? Check the <a href="../Lectures/getting-started-with-r.html#understanding-the-rstudio-interface">interface overview</a>.</p>
+<p>Review the <a href="../Lectures/getting-started-with-r.html#understanding-the-rstudio-interface">RStudio interface overview</a>.</p>
 </div>
 </div>
-<p><em>Replace this text with your screenshot: <code>![My RStudio](path/to/image.png)</code> or simply paste your image here if your editor supports it.</em></p>
 </section>
 <section id="question-2-vectors-and-manual-data-entry" class="level1">
 <h1>Question 2: Vectors and Manual Data Entry</h1>
-<p><strong>Task</strong>: Create a dataset from scratch using vectors.</p>
+<p><strong>Task</strong>: Create a small dataset from scratch using three numeric vectors:</p>
 <ol type="1">
-<li>Create a vector called <code>height_cm</code> with the following values: <code>165, 170, 178, 160, 182</code></li>
-<li>Create a vector called <code>weight_kg</code> with the following values: <code>68, 75, 82, 55, 90</code></li>
-<li>Create a vector called <code>sbp</code> (Systolic Blood Pressure) with values: <code>120, 135, 140, 115, 150</code></li>
+<li><code>height_cm</code>: <code>165, 170, 178, 160, 182</code></li>
+<li><code>weight_kg</code>: <code>68, 75, 82, 55, 90</code></li>
+<li><code>sbp</code> (Systolic Blood Pressure): <code>120, 135, 140, 115, 150</code></li>
 </ol>
-<p><strong>produce</strong>: * <strong>Code</strong>: The R commands to create these three vectors.</p>
+<p><strong>Produce</strong>:</p>
+<ul>
+<li><strong>Code</strong>: The R commands using <code>c()</code> to create all three vectors.</li>
+</ul>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -396,23 +371,24 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Review how to create vectors using the <code>c()</code> function in <a href="../Lectures/getting-started-with-r.html#vectors">Getting Started with R</a>.</p>
+<p>Review <a href="../Lectures/getting-started-with-r.html#vectors">Vectors</a> in Getting Started with R.</p>
 </div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="question-3-calculations-and-dataframes" class="level1">
-<h1>Question 3: Calculations and Dataframes</h1>
-<p><strong>Task</strong>: Perform calculations on vectors and combine them.</p>
+<section id="question-3-calculations-and-data-frames" class="level1">
+<h1>Question 3: Calculations and Data Frames</h1>
+<p><strong>Task</strong>: Perform vectorized calculations and combine your vectors into a data frame.</p>
 <ol type="1">
-<li>Create a new vector <code>height_m</code> by dividing <code>height_cm</code> by 100.</li>
-<li>Calculate <code>bmi</code> using the formula: <span class="math inline">\(BMI = \frac{weight_{kg}}{height_m^2}\)</span>.</li>
+<li>Create <code>height_m</code> by dividing <code>height_cm</code> by <code>100</code>.</li>
+<li>Calculate <code>bmi</code> using the formula: <span class="math inline">\(\text{BMI} = \frac{\text{weight}_{\text{kg}}}{\text{height}_{\text{m}}^2}\)</span>.</li>
 <li>Combine <code>height_cm</code>, <code>weight_kg</code>, <code>sbp</code>, and <code>bmi</code> into a data frame called <code>health_data</code>.</li>
 <li>Print the <code>health_data</code> object.</li>
 </ol>
-<p><strong>Produce</strong>: * <strong>Code</strong>: Calculations and data frame creation. * <strong>Output</strong>: The printed data frame showing all 5 subjects.</p>
+<p><strong>Produce</strong>:</p>
+<ul>
+<li><strong>Code</strong>: Vectorized arithmetic and <code>data.frame()</code> creation.</li>
+<li><strong>Output</strong>: The printed <code>health_data</code> table showing all 5 subjects.</li>
+</ul>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -423,21 +399,23 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Need help computing the math or creating a dataframe? See <a href="../Lectures/getting-started-with-r.html#functions">Functions</a> and <a href="../Lectures/getting-started-with-r.html#data-frames">Data Frames</a>.</p>
+<p>Review <a href="../Lectures/getting-started-with-r.html#creating-new-variables">Creating New Variables</a> and <a href="../Lectures/getting-started-with-r.html#data-frames">Data Frames</a>.</p>
 </div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="question-4-basic-graphing" class="level1">
-<h1>Question 4: Basic Graphing</h1>
-<p><strong>Task</strong>: Visualize your manually created data.</p>
+<section id="question-4-visualizing-relationships" class="level1">
+<h1>Question 4: Visualizing Relationships</h1>
+<p><strong>Task</strong>: Visualize your manually created <code>health_data</code> dataset.</p>
 <ol type="1">
-<li>Create a <strong>Histogram</strong> of the <code>bmi</code> variable. Give it a title “Distribution of BMI” and label the x-axis “BMI”.</li>
-<li>Create a <strong>Scatterplot</strong> plotting <code>bmi</code> on the X-axis and <code>sbp</code> on the Y-axis. Title it “BMI vs Systolic BP”.</li>
+<li>Create a <strong>Scatterplot</strong> with <code>bmi</code> on the X-axis and <code>sbp</code> on the Y-axis. Give it the title <code>"BMI vs Systolic BP"</code> and clear axis labels (<code>xlab = "BMI"</code>, <code>ylab = "Systolic BP (mmHg)"</code>).</li>
+<li>Briefly describe the direction and strength of the relationship you observe.</li>
 </ol>
-<p><strong>Produce</strong>: * <strong>Code</strong>: <code>hist()</code> and <code>plot()</code> commands. * <strong>Output</strong>: The two plots. * <strong>Interpretation</strong>: Briefly describe the relationship you see in the scatterplot (e.g., as BMI increases, what happens to SBP?).</p>
+<p><strong>Produce</strong>:</p>
+<ul>
+<li><strong>Code</strong>: Your <code>plot()</code> command.</li>
+<li><strong>Output</strong>: The scatterplot.</li>
+<li><strong>Interpretation</strong>: 1–2 sentences describing how systolic BP changes as BMI increases.</li>
+</ul>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -448,22 +426,23 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>See <a href="../Lectures/graphing-your-data.html">Graphing Your Data</a> for examples of histograms and scatterplots (check sections <a href="../Lectures/graphing-your-data.html#histogram">Histogram</a> and <a href="../Lectures/graphing-your-data.html#scatter-plot">Scatter Plot</a>).</p>
+<p>Review <a href="../Lectures/graphing-your-data.html#scatter-plot">Scatter Plot</a> in Graphing Your Data.</p>
 </div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="question-5-loading-external-data" class="level1">
-<h1>Question 5: Loading External Data</h1>
-<p><strong>Task</strong>: Load the course dataset <code>Coffee Data.csv</code>.</p>
+<section id="question-5-loading-external-data-distribution-plot" class="level1">
+<h1>Question 5: Loading External Data &amp; Distribution Plot</h1>
+<p><strong>Task</strong>: Import and inspect the course dataset <code>coffee_data.csv</code> (48 coffee-brewing observations).</p>
 <ol type="1">
-<li>Download the dataset from the link at the top of the page.</li>
-<li>Load it into an R object named <code>coffee</code> using <code>read.csv()</code>.</li>
-<li>Display the first 6 rows using the <code>head()</code> function.</li>
+<li>Load <code>coffee_data.csv</code> into an R object named <code>coffee</code> using <code>read.csv("coffee_data.csv")</code>.</li>
+<li>Display the <strong>first 6 rows</strong> using <code>head(coffee)</code>.</li>
+<li>Create a <strong>Histogram</strong> of <code>coffee$Strength</code> with the title <code>"Distribution of Coffee Strength"</code> and x-axis label <code>"Strength"</code>.</li>
 </ol>
-<p><strong>Produce</strong>: * <strong>Code</strong>: The R commands to read the file and display the head. * <strong>Output</strong>: The standard R output showing the data frame structure.</p>
+<p><strong>Produce</strong>:</p>
+<ul>
+<li><strong>Code</strong>: The <code>read.csv()</code>, <code>head()</code>, and <code>hist()</code> commands.</li>
+<li><strong>Output</strong>: The first 6 rows of <code>coffee</code> and the histogram.</li>
+</ul>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -474,17 +453,17 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Forgotten how to read a CSV? Review <a href="../Lectures/getting-started-with-r.html#reading-data-from-csv-files">Importing Data</a>.</p>
+<p>Review <a href="../Lectures/getting-started-with-r.html#reading-data-from-csv-files">Reading Data from CSV Files</a> and <a href="../Lectures/graphing-your-data.html#histogram">Histogram</a>.</p>
 </div>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="question-6-research-scenarios" class="level1">
-<h1>Question 6: Research Scenarios</h1>
-<p><strong>Task</strong>: For each research scenario, identify the variables.</p>
-<p><strong>Produce</strong>: * <strong>Written Answer</strong>: Clearly state the Independent Variable (IV) and Dependent Variable (DV) for each case.</p>
+<section id="question-6-research-scenarios-identifying-iv-dv" class="level1">
+<h1>Question 6: Research Scenarios (Identifying IV &amp; DV)</h1>
+<p><strong>Task</strong>: For each research scenario below, identify the <strong>Independent Variable (IV)</strong> and the <strong>Dependent Variable (DV)</strong>.</p>
+<p><strong>Produce</strong>:</p>
+<ul>
+<li><strong>Written Answer</strong>: Clearly state the IV and DV for all three scenarios.</li>
+</ul>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -495,25 +474,13 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Need a refresher on Independent vs Dependent variables? Check the <a href="../Lectures/preliminaries.html">Preliminaries Lecture</a>.</p>
+<p>Review <a href="../Lectures/preliminaries.html#independent-vs.-dependent-variables">Independent vs.&nbsp;Dependent Variables</a> in the Preliminaries lecture.</p>
 </div>
 </div>
 <ol type="1">
-<li><strong>Scenario</strong>: A researcher wants to study if the type of music played in a waiting room (Classical, Jazz, or No Music) affects patient anxiety levels (measured on a scale of 1-10).
-<ul>
-<li><strong>IV</strong>: [Your Answer Here]</li>
-<li><strong>DV</strong>: [Your Answer Here]</li>
-</ul></li>
-<li><strong>Scenario</strong>: A study looks at whether the number of hours of sleep (continuous variable) predicts reaction time (milliseconds) in drivers.
-<ul>
-<li><strong>IV</strong>: [Your Answer Here]</li>
-<li><strong>DV</strong>: [Your Answer Here]</li>
-</ul></li>
-<li><strong>Scenario</strong>: Comparing the blood pressure of patients before and after an exercise intervention.
-<ul>
-<li><strong>IV</strong>: [Your Answer Here]</li>
-<li><strong>DV</strong>: [Your Answer Here]</li>
-</ul></li>
+<li><strong>Scenario</strong>: A researcher studies whether the type of music played in a waiting room (Classical, Jazz, or No Music) affects patient anxiety levels (measured on a 1–10 scale).</li>
+<li><strong>Scenario</strong>: A study examines whether hours of sleep (continuous) predicts reaction time (milliseconds) in drivers.</li>
+<li><strong>Scenario</strong>: A clinical study compares patients’ systolic blood pressure before versus after an 8-week exercise intervention (Time / Intervention Phase: Pre vs.&nbsp;Post).</li>
 </ol>
 
 

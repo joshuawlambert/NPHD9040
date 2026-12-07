@@ -1,149 +1,116 @@
 ---
 title: "NPHD 9040 Homework 2"
 subtitle: "One-Way ANOVA"
-format: 
+format:
   html:
     toc: true
-    css: ../styles.css
 ---
+
 ::: {.callout-tip icon=false}
 ## New to R Markdown?
-[**Click here for a guide on Getting Started with R Markdown**](../Other/working_with_rmd.qmd)
+[**Click here for a guide on Working with R Markdown**](../Other/working_with_rmd.qmd)
 :::
 
 ::: {.callout-note icon=false}
 ## Downloads
-[**Download Assignment Template**](hw_templates/hw2.Rmd){ .btn .btn-primary}
-
-[**Download Data: anova_ex1.csv**](../course_data/anova_ex1.csv){ .btn .btn-success }
-
+<a href="hw_templates/hw2.Rmd" download="hw2.Rmd" class="btn btn-primary">Download Assignment Template (hw2.Rmd)</a>
+<a href="../course_data/anova_ex1.csv" download="anova_ex1.csv" class="btn btn-success">Download Data (anova_ex1.csv)</a>
 :::
-
 
 # Instructions
 
-1.  **Download** the assignment template (right-click and "Save Link As..." on the button above).
-2.  **Open** the `.Rmd` file in RStudio.
-3.  **Complete** the assignment by adding your R code chunks and written answers where indicated.
-4.  **Submission**: Submit **BOTH** your completed R Markdown file (`.Rmd`) and the rendered output file (HTML, PDF, or Word) to Canvas.
+1. **Download** both the assignment template (`hw2.Rmd`) and the dataset (`anova_ex1.csv`) into the **same folder** on your computer.
+2. **Open** `hw2.Rmd` in RStudio and update `author` and `date` in the YAML header.
+3. **Complete** each question by adding your R code inside the chunks and your written interpretations below them.
+4. **Knit & Submit**: Click **Knit** in RStudio and submit **BOTH** your completed `.Rmd` file and the rendered output file (HTML, PDF, or Word) to Canvas.
 
-**Goal**: This assignment covers the One-Way Analysis of Variance (ANOVA), including assumptions, execution in R, and interpretation of results.
+**Goal**: Conduct a complete One-Way Analysis of Variance (ANOVA) in R — data exploration, fitting the model, verifying assumptions on residuals, interpreting the omnibus test, and performing Tukey's HSD post-hoc comparisons.
 
 # Question 1: Data Import and Exploration
 
-**Task**: Prepare the data for analysis.
+**Task**: Load and inspect `anova_ex1.csv` (30 participants across three stress-management groups: `Behavioral`, `Drug`, `Placebo`).
 
-1.  Load `anova_ex1.csv` into R.
-2.  Display the first few rows.
-3.  Check the structure of the dataframe.
+1. Load `anova_ex1.csv` into an R object named `anova_data`.
+2. Inspect the structure (`str()`) and summary (`summary()`) of `anova_data`.
+3. Convert `group` to a factor using `as.factor()` if needed.
 
 **Produce**:
-*   **Code**: R commands to load and inspect data.
-*   **Output**: The `head()` and `str()` (or `summary()`) of the dataset.
-*   **Interpretation**: Briefly confirm that your grouping variable is a factor (or character) and your outcome is numeric.
+
+- **Code**: `read.csv()`, `str()`, and `summary()`.
+- **Output**: The printed structure and summary.
 
 ::: {.callout-tip}
 ## Hint
-Review [Reading Data](../Lectures/getting-started-with-r.qmd#reading-data-from-csv-files) if needed.
+Review [Importing Data](../Lectures/getting-started-with-r.qmd#reading-data-from-csv-files) and [Working with Data](../Lectures/getting-started-with-r.qmd#working-with-data).
 :::
-
-```{r}
-#| label: load-data
-#| warning: false
-
-# Your code here
-```
 
 # Question 2: Descriptive Statistics and Visualization
 
-**Task**: Explore the data visually and numerically before testing.
+**Task**: Summarize and visualize `stress` across the three treatment groups.
 
-1.  Calculate determining summary statistics (Mean and SD) for each group.
-2.  Create a boxplot of `stress` by `group`.
+1. Calculate descriptive summary statistics (mean and standard deviation) of `stress` for each `group` (e.g., using `tapply()` or `aggregate()`).
+2. Create a **Boxplot** of `stress` by `group` with a clear title and axis labels.
 
 **Produce**:
-*   **Code**: R commands for summary stats and plotting.
-*   **Output**: A table (or printed output) of Means/SDs and the Boxplot image.
-*   **Interpretation**: Describe any apparent differences in the boxplots (e.g., "The Behavioral group appears to have higher stress...").
+
+- **Code**: Group means/SDs and `boxplot()`.
+- **Output**: Summary statistics and boxplot.
+- **Observation**: Based on the plot and summary statistics, which group appears to have the highest mean stress and which appears lowest?
 
 ::: {.callout-tip}
 ## Hint
-See [Visualizing Using Boxplots](../Lectures/introduction-to-anova.qmd#visualizing-using-boxplots) for code examples.
+Review [Box Plot](../Lectures/graphing-your-data.qmd#box-plot) and the [Comprehensive Example](../Lectures/introduction-to-anova.qmd#comprehensive-example-pain-management-study) in Introduction to ANOVA.
 :::
 
-```{r}
-#| label: descriptive-stats
+# Question 3: Fitting the One-Way ANOVA Model
 
-# Your code here
-```
+**Task**: Fit the One-Way ANOVA model testing whether mean `stress` differs across `group`.
 
-# Question 3: Assumptions of ANOVA
-
-**Task**: Verify that the data meets the requirements for ANOVA.
-
-1.  **Normality**: Test the normality of the residuals (Shapiro-Wilk) or visually inspect a histogram or Q-Q plot.
-2.  **Homogeneity of Variance**: Test if groups have equal variances (Levene's Test).
+1. State the Null ($H_0$) and Alternative ($H_1$) hypotheses in plain English.
+2. Fit the model using `anova_model <- aov(stress ~ group, data = anova_data)`.
+3. Display the ANOVA table using `summary(anova_model)`.
 
 **Produce**:
-*   **Code**: R commands for Shapiro-Wilk and Levene's tests.
-*   **Output**: Test statistics and p-values.
-*   **Interpretation**:
-    *   Normality: Is the p-value > 0.05? What does that mean?
-    *   Homogeneity: Is the p-value > 0.05? What does that mean?
+
+- **Written Hypotheses**: Clear statement of $H_0$ and $H_1$.
+- **Code & Output**: `aov()` and `summary(anova_model)`.
+- **Decision**: Report the $F$-statistic, degrees of freedom, and $p$-value, and state whether you reject or fail to reject $H_0$ at $\alpha = 0.05$.
 
 ::: {.callout-tip}
 ## Hint
-Check [Assumptions of ANOVA](../Lectures/introduction-to-anova.qmd#assumptions-of-anova) and how to test them in R.
+Review [ANOVA in R](../Lectures/introduction-to-anova.qmd#anova-in-r) and [Interpreting ANOVA Results](../Lectures/introduction-to-anova.qmd#interpreting-anova-results).
 :::
 
-```{r}
-#| label: check-assumptions
+# Question 4: Checking Assumptions
 
-# Your code here
-```
+**Task**: Verify the key assumptions of your fitted `anova_model`.
 
-# Question 4: One-Way ANOVA
-
-**Task**: Perform the omnibus One-Way ANOVA test.
-
-1.  Run the ANOVA model (`aov(outcome ~ group)`).
-2.  Print the summary table.
+1. **Normality of Residuals**: Run `shapiro.test(residuals(anova_model))` and visually inspect a Q-Q plot (`qqnorm(residuals(anova_model)); qqline(residuals(anova_model))`).
+2. **Homogeneity of Variances**: Run Levene's test (`car::leveneTest(stress ~ group, data = anova_data)` — make sure `library(car)` is loaded) or Bartlett's test (`bartlett.test(stress ~ group, data = anova_data)`).
 
 **Produce**:
-*   **Code**: R command to fit model and show summary.
-*   **Output**: The ANOVA table.
-*   **Interpretation**: Report the F-statistic, degrees of freedom, and p-value. State clearly whether the result is statistically significant and what that implies (ie. "At least one group differs...").
+
+- **Code & Output**: Normality test, Q-Q plot, and homogeneity of variance test.
+- **Interpretation**: State whether each assumption appears met (using $p > 0.05$ and visual inspection).
 
 ::: {.callout-tip}
 ## Hint
-Follow the steps in [Conducting ANOVA in R](../Lectures/introduction-to-anova.qmd#conducting-anova-in-r).
+Review [Assumptions of ANOVA](../Lectures/introduction-to-anova.qmd#assumptions-of-anova) and [Checking Assumptions in R](../Lectures/introduction-to-anova.qmd#checking-assumptions-in-r).
 :::
 
-```{r}
-#| label: run-anova
+# Question 5: Post-Hoc Analysis (Tukey's HSD)
 
-# Your code here
-```
+**Task**: Identify which specific pairs of groups differ significantly.
 
-# Question 5: Post-Hoc Analysis
-
-**Task**: Identifying specific group differences.
-
-1.  If the ANOVA in Q4 was significant, conduct a Tukey HSD post-hoc test.
-2.  If it was not significant, note that post-hoc tests are not needed (but run the code anyway for practice).
+1. Run `TukeyHSD(anova_model)`.
+2. Examine the adjusted $p$-values (`p adj`) and 95% confidence intervals for all three pairwise comparisons.
 
 **Produce**:
-*   **Code**: R command for TukeyHSD.
-*   **Output**: The table of pairwise comparisons.
-*   **Interpretation**: Identify which specific pairs of groups are significantly different from each other based on the adjusted p-values.
+
+- **Code & Output**: `TukeyHSD(anova_model)`.
+- **Conclusion**: Write 2–3 sentences summarizing which specific group pairs differ significantly (and which do not), including the direction of differences (e.g., which group had higher or lower stress).
 
 ::: {.callout-tip}
 ## Hint
-See [Post-hoc Analysis](../Lectures/introduction-to-anova.qmd#post-hoc-analysis) for using `TukeyHSD()`.
+Review [Post-hoc Analysis](../Lectures/introduction-to-anova.qmd#post-hoc-analysis) in Introduction to ANOVA.
 :::
-
-```{r}
-#| label: post-hoc
-
-# Your code here
-```

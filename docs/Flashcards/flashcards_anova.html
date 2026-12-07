@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>flashcards_anova – NPHD 9040</title>
+<title>Flashcards: One-Way ANOVA – NPHD 9040</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -40,7 +40,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f17caaac48426fa16e753065ab0207b0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-edea2f37dd155b60faf08ba51f9639de.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -69,11 +69,40 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../styles.css">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -143,25 +172,6 @@ ul.task-list li input[type="checkbox"] {
     <a class="dropdown-item" href="../Lectures/introduction-to-logistic-regression.html">
  <span class="dropdown-text">Introduction to Logistic Regression</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="../Lectures/QI_and_EBP.html">
- <span class="dropdown-text">Q&amp;A for EBP and QI Projects</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-flashcards" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Flashcards</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-flashcards">    
-        <li>
-    <a class="dropdown-item" href="../Flashcards/flashcards_anova.html">
- <span class="dropdown-text">ANOVA</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Flashcards/flashcards_2wanova.html">
- <span class="dropdown-text">2-Way ANOVA</span></a>
-  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -171,38 +181,63 @@ ul.task-list li input[type="checkbox"] {
     <ul class="dropdown-menu" aria-labelledby="nav-menu-assignments">    
         <li>
     <a class="dropdown-item" href="../Assignments/hw1.html">
- <span class="dropdown-text">HW1</span></a>
+ <span class="dropdown-text">HW 1: R &amp; Preliminaries</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Assignments/hw2.html">
- <span class="dropdown-text">HW2</span></a>
+ <span class="dropdown-text">HW 2: One-Way ANOVA</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Assignments/hw3.html">
- <span class="dropdown-text">HW3</span></a>
+ <span class="dropdown-text">HW 3: Two-Way ANOVA</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Assignments/hw4.html">
- <span class="dropdown-text">HW4</span></a>
+ <span class="dropdown-text">HW 4: Repeated-Measures ANOVA</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Assignments/hw5.html">
- <span class="dropdown-text">HW5</span></a>
+ <span class="dropdown-text">HW 5: Linear Regression</span></a>
   </li>  
+        <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="../Assignments/midterm.html">
- <span class="dropdown-text">Midterm Presentation</span></a>
+ <span class="dropdown-text">Midterm Project (ANOVA)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Assignments/final.html">
- <span class="dropdown-text">Final Project</span></a>
+ <span class="dropdown-text">Final Project (MLR)</span></a>
   </li>  
     </ul>
   </li>
-  <li class="nav-item">
-    <a class="nav-link" href="../Other/aboutDrL.html"> 
-<span class="menu-text">About Dr.&nbsp;L</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-resources" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Resources</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-resources">    
+        <li>
+    <a class="dropdown-item" href="../Other/working_with_rmd.html">
+ <span class="dropdown-text">Working with R Markdown</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../Flashcards/flashcards_anova.html">
+ <span class="dropdown-text">Flashcards: One-Way ANOVA</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Flashcards/flashcards_2wanova.html">
+ <span class="dropdown-text">Flashcards: Two-Way ANOVA</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Lectures/QI_and_EBP.html">
+ <span class="dropdown-text">Q&amp;A for EBP and QI Projects</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../Other/aboutDrL.html">
+ <span class="dropdown-text">About Dr.&nbsp;L</span></a>
+  </li>  
+    </ul>
+  </li>
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -214,308 +249,159 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
-   
-  <ul>
-  <li><a href="#flashcards-anova" id="toc-flashcards-anova" class="nav-link active" data-scroll-target="#flashcards-anova">Flashcards: ANOVA</a>
-  <ul class="collapse">
-  <li><a href="#understanding-hypothesis-testing" id="toc-understanding-hypothesis-testing" class="nav-link" data-scroll-target="#understanding-hypothesis-testing">Understanding Hypothesis Testing</a></li>
-  <li><a href="#constructing-hypotheses" id="toc-constructing-hypotheses" class="nav-link" data-scroll-target="#constructing-hypotheses">Constructing Hypotheses</a></li>
-  <li><a href="#type-1-error" id="toc-type-1-error" class="nav-link" data-scroll-target="#type-1-error">Type 1 Error</a></li>
-  <li><a href="#type-2-error" id="toc-type-2-error" class="nav-link" data-scroll-target="#type-2-error">Type 2 Error</a></li>
-  <li><a href="#assumptions-of-anova" id="toc-assumptions-of-anova" class="nav-link" data-scroll-target="#assumptions-of-anova">Assumptions of ANOVA</a></li>
-  <li><a href="#visualizing-data-distribution" id="toc-visualizing-data-distribution" class="nav-link" data-scroll-target="#visualizing-data-distribution">Visualizing Data Distribution</a></li>
-  <li><a href="#calculating-degrees-of-freedom" id="toc-calculating-degrees-of-freedom" class="nav-link" data-scroll-target="#calculating-degrees-of-freedom">Calculating Degrees of Freedom</a></li>
-  <li><a href="#understanding-the-f-statistic" id="toc-understanding-the-f-statistic" class="nav-link" data-scroll-target="#understanding-the-f-statistic">Understanding the F Statistic</a></li>
-  <li><a href="#post-hoc-analysis" id="toc-post-hoc-analysis" class="nav-link" data-scroll-target="#post-hoc-analysis">Post-hoc Analysis</a></li>
-  <li><a href="#homogeneity-of-variance" id="toc-homogeneity-of-variance" class="nav-link" data-scroll-target="#homogeneity-of-variance">Homogeneity of Variance</a></li>
-  <li><a href="#the-f-distribution" id="toc-the-f-distribution" class="nav-link" data-scroll-target="#the-f-distribution">The F Distribution</a></li>
-  <li><a href="#sum-of-squares" id="toc-sum-of-squares" class="nav-link" data-scroll-target="#sum-of-squares">Sum of Squares</a></li>
-  <li><a href="#anova-hypotheses" id="toc-anova-hypotheses" class="nav-link" data-scroll-target="#anova-hypotheses">ANOVA Hypotheses</a></li>
-  <li><a href="#anova-assumptions" id="toc-anova-assumptions" class="nav-link" data-scroll-target="#anova-assumptions">ANOVA Assumptions</a></li>
-  <li><a href="#comparing-anova-and-t-tests" id="toc-comparing-anova-and-t-tests" class="nav-link" data-scroll-target="#comparing-anova-and-t-tests">Comparing ANOVA and t-tests</a></li>
-  <li><a href="#understanding-degrees-of-freedom" id="toc-understanding-degrees-of-freedom" class="nav-link" data-scroll-target="#understanding-degrees-of-freedom">Understanding Degrees of Freedom</a></li>
-  <li><a href="#visualizing-anova-results" id="toc-visualizing-anova-results" class="nav-link" data-scroll-target="#visualizing-anova-results">Visualizing ANOVA Results</a></li>
-  <li><a href="#understanding-post-hoc-tests" id="toc-understanding-post-hoc-tests" class="nav-link" data-scroll-target="#understanding-post-hoc-tests">Understanding Post-hoc Tests</a></li>
-  <li><a href="#statistical-power-in-anova" id="toc-statistical-power-in-anova" class="nav-link" data-scroll-target="#statistical-power-in-anova">Statistical Power in ANOVA</a></li>
-  </ul></li>
-  </ul>
-</nav>
-    </div>
+    
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Flashcards: One-Way ANOVA</h1>
+</div>
 
 
 
+<div class="quarto-title-meta">
 
-<section id="flashcards-anova" class="level1">
-<h1>Flashcards: ANOVA</h1>
-<section id="understanding-hypothesis-testing" class="level2">
-<h2 class="anchored" data-anchor-id="understanding-hypothesis-testing">Understanding Hypothesis Testing</h2>
-<p>What is a null hypothesis?</p>
-<div class="flashcard" onclick="revealAnswer(this)">
-<div class="question">
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Click any card to reveal or hide the answer.</p>
+<p>
+  <button type="button" class="btn btn-outline-primary btn-sm" onclick="toggleAllCards(true)">Reveal All</button>
+  <button type="button" class="btn btn-outline-secondary btn-sm" onclick="toggleAllCards(false)">Reset All</button>
+</p>
+<div class="flashcard-grid">
+<div class="flashcard" tabindex="0" role="button" onclick="toggleCard(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCard(this);}">
+<div class="flashcard-question">
+<ol type="1">
+<li>What is the Null Hypothesis (<span class="math inline">\(H_0\)</span>) in One-Way ANOVA?</li>
+</ol>
+</div>
+<div class="flashcard-toggle-hint">
 <p>Click to reveal answer</p>
 </div>
-<div class="answer" style="display: none;">
-<p>The null hypothesis (H₀) in hypothesis testing states that there is no significant difference or relationship between variables.</p>
+<div class="flashcard-answer">
+<p>All population group means are equal: <span class="math inline">\(H_0: \mu_1 = \mu_2 = \dots = \mu_k\)</span>. (There is no true difference among the population means.)</p>
 </div>
 </div>
-</section>
-<section id="constructing-hypotheses" class="level2">
-<h2 class="anchored" data-anchor-id="constructing-hypotheses">Constructing Hypotheses</h2>
-<p>What is the purpose of formulating both written and mathematical hypotheses?</p>
-<div class="flashcard" onclick="revealAnswer(this)">
-<div class="question">
+<div class="flashcard" tabindex="0" role="button" onclick="toggleCard(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCard(this);}">
+<div class="flashcard-question">
+<ol start="2" type="1">
+<li>What is the Alternative Hypothesis (<span class="math inline">\(H_1\)</span>) in One-Way ANOVA?</li>
+</ol>
+</div>
+<div class="flashcard-toggle-hint">
 <p>Click to reveal answer</p>
 </div>
-<div class="answer" style="display: none;">
-<p>Formulating both written and mathematical hypotheses ensures clarity and precision in stating the research question and allows for statistical testing.</p>
+<div class="flashcard-answer">
+<p>At least one population group mean differs from the others. ANOVA is an omnibus test — it does not by itself tell you <em>which</em> specific pairs differ.</p>
 </div>
 </div>
-</section>
-<section id="type-1-error" class="level2">
-<h2 class="anchored" data-anchor-id="type-1-error">Type 1 Error</h2>
-<p>What is Type 1 Error?</p>
-<div class="flashcard" onclick="revealAnswer(this)">
-<div class="question">
+<div class="flashcard" tabindex="0" role="button" onclick="toggleCard(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCard(this);}">
+<div class="flashcard-question">
+<ol start="3" type="1">
+<li>What are the core assumptions of One-Way ANOVA?</li>
+</ol>
+</div>
+<div class="flashcard-toggle-hint">
 <p>Click to reveal answer</p>
 </div>
-<div class="answer" style="display: none;">
-<p>Type 1 Error occurs when the null hypothesis is incorrectly rejected, indicating a significant result when there is no true effect or relationship (false positive).</p>
+<div class="flashcard-answer">
+<ul>
+<li><strong>Independence</strong> of observations (within and across groups)</li>
+<li><strong>Normality of residuals</strong> (outcomes normally distributed within each group)</li>
+<li><strong>Homogeneity of variances</strong> (homoscedasticity — roughly equal variances across groups)</li>
+<li>Continuous dependent variable and categorical independent variable (factor)</li>
+</ul>
 </div>
 </div>
-</section>
-<section id="type-2-error" class="level2">
-<h2 class="anchored" data-anchor-id="type-2-error">Type 2 Error</h2>
-<p>What is Type 2 Error?</p>
-<div class="flashcard" onclick="revealAnswer(this)">
-<div class="question">
+<div class="flashcard" tabindex="0" role="button" onclick="toggleCard(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCard(this);}">
+<div class="flashcard-question">
+<ol start="4" type="1">
+<li>What does the F-statistic represent?</li>
+</ol>
+</div>
+<div class="flashcard-toggle-hint">
 <p>Click to reveal answer</p>
 </div>
-<div class="answer" style="display: none;">
-<p>Type 2 Error occurs when the null hypothesis is incorrectly retained, failing to detect a true effect or relationship (false negative).</p>
+<div class="flashcard-answer">
+<p><span class="math inline">\(F = \dfrac{MS_{\text{between}}}{MS_{\text{within}}}\)</span> — the ratio of variance <em>between</em> group means (signal) to variance <em>within</em> groups (noise). Larger <span class="math inline">\(F\)</span> values provide stronger evidence against <span class="math inline">\(H_0\)</span>.</p>
 </div>
 </div>
-</section>
-<section id="assumptions-of-anova" class="level2">
-<h2 class="anchored" data-anchor-id="assumptions-of-anova">Assumptions of ANOVA</h2>
-<p>What are the assumptions of ANOVA?</p>
-<div class="flashcard" onclick="revealAnswer(this)">
-<div class="question">
+<div class="flashcard" tabindex="0" role="button" onclick="toggleCard(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCard(this);}">
+<div class="flashcard-question">
+<ol start="5" type="1">
+<li>How are degrees of freedom calculated in One-Way ANOVA?</li>
+</ol>
+</div>
+<div class="flashcard-toggle-hint">
 <p>Click to reveal answer</p>
 </div>
-<div class="answer" style="display: none;">
-<p>Assumptions of ANOVA include: normal distribution of the residuals, homogeneity of variance, independence of observations, and categorical independent variables.</p>
+<div class="flashcard-answer">
+<ul>
+<li><strong>Between-groups:</strong> <span class="math inline">\(df_{\text{between}} = k - 1\)</span> (number of groups minus 1)</li>
+<li><strong>Within-groups (error):</strong> <span class="math inline">\(df_{\text{within}} = N - k\)</span> (total sample size minus number of groups)</li>
+<li><strong>Total:</strong> <span class="math inline">\(df_{\text{total}} = N - 1\)</span></li>
+</ul>
 </div>
 </div>
-</section>
-<section id="visualizing-data-distribution" class="level2">
-<h2 class="anchored" data-anchor-id="visualizing-data-distribution">Visualizing Data Distribution</h2>
-<p>How do boxplots help in visualizing data distribution?</p>
-<div class="flashcard" onclick="revealAnswer(this)">
-<div class="question">
+<div class="flashcard" tabindex="0" role="button" onclick="toggleCard(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCard(this);}">
+<div class="flashcard-question">
+<ol start="6" type="1">
+<li>How do you correctly interpret a p-value in ANOVA?</li>
+</ol>
+</div>
+<div class="flashcard-toggle-hint">
 <p>Click to reveal answer</p>
 </div>
-<div class="answer" style="display: none;">
-<p>Boxplots provide a graphical representation of the distribution of data, showing the median, quartiles, and outliers across different groups or categories.</p>
+<div class="flashcard-answer">
+<p>The probability of observing an <span class="math inline">\(F\)</span>-statistic <strong>as extreme or more extreme</strong> than the one calculated, assuming the null hypothesis (<span class="math inline">\(H_0\)</span>) is true. If <span class="math inline">\(p &lt; \alpha\)</span> (typically <span class="math inline">\(0.05\)</span>), we reject <span class="math inline">\(H_0\)</span>.</p>
 </div>
 </div>
-</section>
-<section id="calculating-degrees-of-freedom" class="level2">
-<h2 class="anchored" data-anchor-id="calculating-degrees-of-freedom">Calculating Degrees of Freedom</h2>
-<p>How are degrees of freedom calculated in ANOVA?</p>
-<div class="flashcard" onclick="revealAnswer(this)">
-<div class="question">
+<div class="flashcard" tabindex="0" role="button" onclick="toggleCard(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCard(this);}">
+<div class="flashcard-question">
+<ol start="7" type="1">
+<li>Why do we use post-hoc tests (e.g., Tukey’s HSD) instead of multiple unadjusted t-tests?</li>
+</ol>
+</div>
+<div class="flashcard-toggle-hint">
 <p>Click to reveal answer</p>
 </div>
-<div class="answer" style="display: none;">
-<p>Degrees of freedom in ANOVA are calculated as the number of independent observations minus the number of parameters estimated from the sample.</p>
+<div class="flashcard-answer">
+<p>Running multiple unadjusted pairwise t-tests inflates the <strong>family-wise Type I error rate</strong> (false positive risk). Post-hoc tests like Tukey’s HSD adjust for multiple comparisons to identify <em>which specific group pairs</em> differ while controlling the overall error rate.</p>
 </div>
 </div>
-</section>
-<section id="understanding-the-f-statistic" class="level2">
-<h2 class="anchored" data-anchor-id="understanding-the-f-statistic">Understanding the F Statistic</h2>
-<p>What does the F statistic represent in ANOVA?</p>
-<div class="flashcard" onclick="revealAnswer(this)">
-<div class="question">
+<div class="flashcard" tabindex="0" role="button" onclick="toggleCard(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCard(this);}">
+<div class="flashcard-question">
+<ol start="8" type="1">
+<li>What is the nonparametric alternative if normality is severely violated?</li>
+</ol>
+</div>
+<div class="flashcard-toggle-hint">
 <p>Click to reveal answer</p>
 </div>
-<div class="answer" style="display: none;">
-<p>The F statistic in ANOVA measures the ratio of variance between groups to variance within groups, indicating whether there are significant differences among group means.</p>
+<div class="flashcard-answer">
+<p>The <strong>Kruskal-Wallis test</strong> (<code>kruskal.test()</code> in R), which compares rank distributions across 3 or more independent groups without assuming normal residuals. (If variances are unequal but data are roughly normal, use <strong>Welch’s ANOVA</strong> via <code>oneway.test()</code>.)</p>
 </div>
-</div>
-</section>
-<section id="post-hoc-analysis" class="level2">
-<h2 class="anchored" data-anchor-id="post-hoc-analysis">Post-hoc Analysis</h2>
-<p>What is the purpose of post-hoc analysis in ANOVA?</p>
-<div class="flashcard" onclick="revealAnswer(this)">
-<div class="question">
-<p>Click to reveal answer</p>
-</div>
-<div class="answer" style="display: none;">
-<p>Post-hoc analysis in ANOVA is performed after finding a significant F-statistic to identify which specific groups differ from each other.</p>
-</div>
-</div>
-</section>
-<section id="homogeneity-of-variance" class="level2">
-<h2 class="anchored" data-anchor-id="homogeneity-of-variance">Homogeneity of Variance</h2>
-<p>Why is homogeneity of variance important in ANOVA?</p>
-<div class="flashcard" onclick="revealAnswer(this)">
-<div class="question">
-<p>Click to reveal answer</p>
-</div>
-<div class="answer" style="display: none;">
-<p>Homogeneity of variance ensures that the variability within each group is approximately equal across all groups, which is an assumption for valid ANOVA results.</p>
-</div>
-</div>
-</section>
-<section id="the-f-distribution" class="level2">
-<h2 class="anchored" data-anchor-id="the-f-distribution">The F Distribution</h2>
-<p>How is the p-value calculated from the F distribution?</p>
-<div class="flashcard" onclick="revealAnswer(this)">
-<div class="question">
-<p>Click to reveal answer</p>
-</div>
-<div class="answer" style="display: none;">
-<p>The p-value in ANOVA is calculated based on the F statistic and the degrees of freedom, representing the probability of obtaining the observed results under the null hypothesis.</p>
-</div>
-</div>
-</section>
-<section id="sum-of-squares" class="level2">
-<h2 class="anchored" data-anchor-id="sum-of-squares">Sum of Squares</h2>
-<p>What are Sum of Squares Between (SSB) and Sum of Squares Within (SSW) in ANOVA?</p>
-<div class="flashcard" onclick="revealAnswer(this)">
-<div class="question">
-<p>Click to reveal answer</p>
-</div>
-<div class="answer" style="display: none;">
-<p>SSB represents the variation between groups’ means, while SSW represents the variation within each group.</p>
-</div>
-</div>
-</section>
-<section id="anova-hypotheses" class="level2">
-<h2 class="anchored" data-anchor-id="anova-hypotheses">ANOVA Hypotheses</h2>
-<p>What are the null and alternative hypotheses in ANOVA?</p>
-<div class="flashcard" onclick="revealAnswer(this)">
-<div class="question">
-<p>Click to reveal answer</p>
-</div>
-<div class="answer" style="display: none;">
-<p>The null hypothesis (H₀) states that all group means are equal, while the alternative hypothesis (H₁) states that at least one group mean is different.</p>
-</div>
-</div>
-</section>
-<section id="anova-assumptions" class="level2">
-<h2 class="anchored" data-anchor-id="anova-assumptions">ANOVA Assumptions</h2>
-<p>What assumptions should be checked before performing ANOVA?</p>
-<div class="flashcard" onclick="revealAnswer(this)">
-<div class="question">
-<p>Click to reveal answer</p>
-</div>
-<div class="answer" style="display: none;">
-<p>Before performing ANOVA, it is essential to check assumptions such as normality of residuals, homogeneity of variance, independence of observations, and linearity of relationships.</p>
-</div>
-</div>
-</section>
-<section id="comparing-anova-and-t-tests" class="level2">
-<h2 class="anchored" data-anchor-id="comparing-anova-and-t-tests">Comparing ANOVA and t-tests</h2>
-<p>What is the difference between ANOVA and t-tests?</p>
-<div class="flashcard" onclick="revealAnswer(this)">
-<div class="question">
-<p>Click to reveal answer</p>
-</div>
-<div class="answer" style="display: none;">
-<p>While t-tests are used to compare means between two groups, ANOVA is used to compare means across multiple groups simultaneously.</p>
-</div>
-</div>
-</section>
-<section id="understanding-degrees-of-freedom" class="level2">
-<h2 class="anchored" data-anchor-id="understanding-degrees-of-freedom">Understanding Degrees of Freedom</h2>
-<p>Why are degrees of freedom important in statistical analysis?</p>
-<div class="flashcard" onclick="revealAnswer(this)">
-<div class="question">
-<p>Click to reveal answer</p>
-</div>
-<div class="answer" style="display: none;">
-<p>Degrees of freedom represent the number of independent pieces of information available for estimating statistical parameters, influencing the precision and reliability of statistical tests.</p>
-</div>
-</div>
-</section>
-<section id="visualizing-anova-results" class="level2">
-<h2 class="anchored" data-anchor-id="visualizing-anova-results">Visualizing ANOVA Results</h2>
-<p>How can ANOVA results be visually represented?</p>
-<div class="flashcard" onclick="revealAnswer(this)">
-<div class="question">
-<p>Click to reveal answer</p>
-</div>
-<div class="answer" style="display: none;">
-<p>ANOVA results can be visually represented using bar charts, boxplots, or interaction plots to illustrate group differences and statistical significance.</p>
-</div>
-</div>
-</section>
-<section id="understanding-post-hoc-tests" class="level2">
-<h2 class="anchored" data-anchor-id="understanding-post-hoc-tests">Understanding Post-hoc Tests</h2>
-<p>When should post-hoc tests be conducted in ANOVA?</p>
-<div class="flashcard" onclick="revealAnswer(this)">
-<div class="question">
-<p>Click to reveal answer</p>
-</div>
-<div class="answer" style="display: none;">
-<p>Post-hoc tests should be conducted after obtaining a significant ANOVA result to determine which specific group differences contribute to the overall significance.</p>
-</div>
-</div>
-</section>
-<section id="statistical-power-in-anova" class="level2">
-<h2 class="anchored" data-anchor-id="statistical-power-in-anova">Statistical Power in ANOVA</h2>
-<p>What is statistical power in ANOVA?</p>
-<div class="flashcard" onclick="revealAnswer(this)">
-<div class="question">
-<p>Click to reveal answer</p>
-</div>
-<div class="answer" style="display: none;">
-<p>Statistical power in ANOVA represents the probability of detecting a true effect or relationship when it exists, minimizing the risk of Type 2 Error.</p>
 </div>
 </div>
 <script>
-function revealAnswer(card) {
-  var question = card.querySelector('.question');
-  var answer = card.querySelector('.answer');
-  question.style.display = 'none';
-  answer.style.display = 'block';
+function toggleCard(card) {
+  card.classList.toggle('is-open');
+}
+function toggleAllCards(open) {
+  document.querySelectorAll('.flashcard').forEach(c => c.classList.toggle('is-open', open));
 }
 </script>
-<style>
-.flashcard {
-  width: 300px;
-  height: auto;
-  background-color: #f0f0f0;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  margin-bottom: 20px;
-  overflow: hidden;
-}
-
-.flashcard .question,
-.flashcard .answer {
-  padding: 10px;
-  text-align: center;
-}
-
-.flashcard .question {
-  cursor: pointer;
-}
-
-.flashcard .answer {
-  display: none;
-}
-</style>
 
 
-</section>
-</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

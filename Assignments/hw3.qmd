@@ -1,125 +1,101 @@
 ---
 title: "NPHD 9040 Homework 3"
 subtitle: "Two-Way ANOVA"
-format: 
+format:
   html:
     toc: true
-    css: ../styles.css
 ---
+
 ::: {.callout-tip icon=false}
 ## New to R Markdown?
-[**Click here for a guide on Getting Started with R Markdown**](../Other/working_with_rmd.qmd)
+[**Click here for a guide on Working with R Markdown**](../Other/working_with_rmd.qmd)
 :::
 
 ::: {.callout-note icon=false}
 ## Downloads
-[**Download Assignment Template**](hw_templates/hw3.Rmd){ .btn .btn-primary}
-
-[**Download Data: Coffee Data.csv**](../course_data/Coffee Data.csv){ .btn .btn-success }
-
+<a href="hw_templates/hw3.Rmd" download="hw3.Rmd" class="btn btn-primary">Download Assignment Template (hw3.Rmd)</a>
+<a href="../course_data/coffee_data.csv" download="coffee_data.csv" class="btn btn-success">Download Data (coffee_data.csv)</a>
 :::
-
 
 # Instructions
 
-1.  **Download** the assignment template (right-click and "Save Link As..." on the button above).
-2.  **Open** the `.Rmd` file in RStudio.
-3.  **Complete** the assignment by adding your R code chunks and written answers where indicated.
-4.  **Submission**: Submit **BOTH** your completed R Markdown file (`.Rmd`) and the rendered output file (HTML, PDF, or Word) to Canvas.
+1. **Download** both the assignment template (`hw3.Rmd`) and the dataset (`coffee_data.csv`) into the **same folder** on your computer.
+2. **Open** `hw3.Rmd` in RStudio and update `author` and `date` in the YAML header.
+3. **Complete** each question by adding your R code inside the chunks and your written answers below them.
+4. **Knit & Submit**: Click **Knit** in RStudio and submit **BOTH** your completed `.Rmd` file and the rendered output file (HTML, PDF, or Word) to Canvas.
 
-**Goal**: This assignment covers Two-Way ANOVA, allowing you to examine the main effects of two independent variables and their interaction on a continuous outcome.
+**Goal**: Conduct a complete Two-Way ANOVA (`Strength ~ Grind * Temperature`) to evaluate main effects, interaction effects, residual assumptions, and post-hoc pairwise comparisons.
 
-# Question 1: Data Import and Exploration
+# Question 1: Data Import and Preparation
 
-**Task**: Prepare the data.
+**Task**: Load and prepare `coffee_data.csv` (48 observations across `Grind`: `Coarse`, `Medium`, `Fine` and `Temperature`: `Cold`, `Hot`).
 
-1.  Load `Coffee Data.csv`.
-2.  Ensure `Grind` and `Temperature` are treated as factors.
+1. Load `coffee_data.csv` into an R object named `coffee`.
+2. Convert `Grind` and `Temperature` to factors using `as.factor()` (so R treats them as categorical factors).
+3. Inspect the structure (`str(coffee)`) and cell counts (`table(coffee$Grind, coffee$Temperature)`).
 
 **Produce**:
-*   **Code**: Loading and conversion code.
-*   **Output**: `str()` or `summary()` showing the variables are Factors.
+
+- **Code**: `read.csv()`, `as.factor()`, `str()`, and `table()`.
+- **Output**: The data structure and balanced cell counts.
 
 ::: {.callout-tip}
 ## Hint
-Remember to use `as.factor()` if variables aren't read correctly. See [Data Types](../Lectures/getting-started-with-r.qmd#data-types).
+Review [Worked Example in R](../Lectures/introduction-to-two-way-anova.qmd#worked-example-in-r) in Introduction to Two-Way ANOVA.
 :::
 
-```{r}
-#| label: load-data
-#| warning: false
+# Question 2: Cell Means and Interaction Plot
 
-# Your code here
-```
+**Task**: Visualize how `Grind` and `Temperature` combine to affect `Strength`.
 
-# Question 2: Descriptive Statistics
-
-**Task**: Visualize the interaction.
-
-1.  Calculate the Mean `Strength` for all combinations of Grind and Temperature (e.g., Fine/Hot, Fine/Cold, etc.).
-2.  Create an Interaction Plot (line plot with one variable on X and separate lines for the other).
+1. Calculate the mean `Strength` for every `Grind` × `Temperature` combination using `aggregate(Strength ~ Grind + Temperature, data = coffee, FUN = mean)`.
+2. Create an **Interaction Plot** using `interaction.plot(x.factor = coffee$Grind, trace.factor = coffee$Temperature, response = coffee$Strength, ...)` with clear labels and a title.
 
 **Produce**:
-*   **Code**: Commands for means (e.g., `tapply` or `group_by`) and plotting (e.g., `interaction.plot` or `ggplot`).
-*   **Output**: The table of means and the plot.
-*   **Interpretation**: Looking at the plot, do the lines cross? Does the effect of Temperature look different depending on Grind?
+
+- **Code & Output**: The table of cell means and the interaction plot.
+- **Visual Assessment**: Do the lines appear roughly parallel, or do they diverge/cross? What does that suggest about a possible interaction?
 
 ::: {.callout-tip}
 ## Hint
-See [Example 1 in Two-Way ANOVA](../Lectures/introduction-to-two-way-anova.qmd#examples-of-two-way-anova-in-nursing-research) for relevant code structures.
+Review [Interaction Plots and Cell Means](../Lectures/introduction-to-two-way-anova.qmd#worked-example-in-r) in Introduction to Two-Way ANOVA.
 :::
 
-```{r}
-#| label: interaction-plot
+# Question 3: Running the Two-Way ANOVA & Checking Assumptions
 
-# Your code here
-```
+**Task**: Fit the Two-Way ANOVA with interaction and check residual normality.
 
-# Question 3: Two-Way ANOVA Model
-
-**Task**: Test for significance.
-
-1.  Fit the Two-Way ANOVA model: `Strength ~ Grind * Temperature`.
-2.  Produce the ANOVA table.
+1. Fit the model: `model <- aov(Strength ~ Grind * Temperature, data = coffee)`.
+2. Print `summary(model)`.
+3. Check normality of residuals using `shapiro.test(residuals(model))` (and optionally a Q-Q plot).
 
 **Produce**:
-*   **Code**: `aov()` command and `summary()`.
-*   **Output**: The ANOVA table showing Main Effects and Interaction.
-*   **Interpretation**:
-    *   Is the Interaction effect significant?
-    *   Is the Main Effect of Grind significant?
-    *   Is the Main Effect of Temperature significant?
+
+- **Code & Output**: The Two-Way ANOVA table and Shapiro-Wilk test on residuals.
+- **Interpretation**: Report $F$, $df$, and $p$-value for:
+  - Main effect of `Grind`
+  - Main effect of `Temperature`
+  - Interaction (`Grind:Temperature`)
+  - State whether residual normality is met.
 
 ::: {.callout-tip}
 ## Hint
-Follow the syntax in [Examples of Two-Way ANOVA](../Lectures/introduction-to-two-way-anova.qmd#examples-of-two-way-anova-in-nursing-research). Note the use of `*` for interaction.
+Remember: always interpret the **interaction term first**. Review [Interpreting Two-Way ANOVA](../Lectures/introduction-to-two-way-anova.qmd#worked-example-in-r).
 :::
 
-```{r}
-#| label: run-2way-anova
+# Question 4: Post-Hoc Analysis (Tukey's HSD)
 
-# Your code here
-```
+**Task**: Because the interaction is significant, examine specific cell-to-cell comparisons.
 
-# Question 4: Post-Hoc Tests (Simple Main Effects)
-
-**Task**: Deconstruct the interaction (or main effects).
-
-1.  If the interaction was significant, finding *which* temperature differs at *which* grind level is important. Run a Tukey HSD test on the model.
-2.  (Optional challenge) Attempt to test "Simple Main Effects" (e.g., does Temperature matter specifically for "Fine" grind?).
+1. Run `TukeyHSD(model)`.
+2. Inspect the `Grind:Temperature` section of the output.
 
 **Produce**:
-*   **Code**: TukeyHSD command.
-*   **Output**: Pairwise comparison table.
-*   **Interpretation**: Select one significant comparison from the list and explain it in plain English (e.g., "Strength is significantly higher for Hot vs Cold, but only when Grind is Fine").
+
+- **Code & Output**: `TukeyHSD(model)`.
+- **Interpretation**: Select **two** meaningful significant pairwise comparisons from the `Grind:Temperature` section (for example, comparing `Fine:Hot` vs. `Fine:Cold` or `Fine:Hot` vs. `Coarse:Hot`) and explain in plain English how `Temperature` affects coffee `Strength` differently depending on `Grind`.
 
 ::: {.callout-tip}
 ## Hint
-For interactions, [Post-hoc Analysis](../Lectures/introduction-to-two-way-anova.qmd#post-hoc-analysis) explains how to interpret the complex pairwise comparisons.
+Review [Post-hoc Analysis](../Lectures/introduction-to-two-way-anova.qmd#post-hoc-analysis) in Introduction to Two-Way ANOVA.
 :::
-
-```{r}
-#| label: post-hoc-2way
-
-# Your code here
-```

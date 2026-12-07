@@ -7,225 +7,129 @@ format:
     toc-title: "Table of Contents"
     code-fold: false
     code-tools: true
-    css: ../styles.css
-editor: 
-  markdown: 
-    wrap: 72
 ---
 
 [**Download R Code for this Lecture**](code/introduction-to-multiple-linear-regression.R){ .btn .btn-primary }
-
-
 
 # Introduction to Multiple Linear Regression
 
 ## Objectives
 
--   Understand the fundamentals of Multiple Linear Regression
--   Learn the definition and purpose of Multiple Linear Regression
--   Identify key concepts and assumptions
--   Formulate the regression equation
--   Estimate the regression coefficients
--   Test the significance of the regression coefficients
--   Calculate confidence intervals for the coefficients
--   Understand the coefficient of determination (R-squared)
--   Adjust R-squared and interpret the F-statistic
--   Interpret the regression results
--   Identify and handle multicollinearity
--   Explore variable selection techniques
--   Check assumptions and perform diagnostics
--   Explore examples of Multiple Linear Regression in nursing research
+- Extend Simple Linear Regression to **two or more predictors** (continuous and/or categorical)
+- Interpret **adjusted regression coefficients** ("holding all other predictors constant")
+- Distinguish **Multiple $R^2$**, **Adjusted $R^2$**, and the overall model **$F$-test**
+- Assess **multicollinearity** using correlation matrices (`cor()`) and Variance Inflation Factors (`car::vif()`)
+- Perform residual diagnostics in R
 
-## Definition and Purpose of Multiple Linear Regression
+## Definition and Purpose
 
-Multiple Linear Regression (MLR) is a statistical technique that models
-the relationship between two or more independent variables (predictors)
-and a continuous dependent variable (outcome). It is used to predict the
-outcome variable based on the values of the independent variables and to
-understand the impact of each predictor on the outcome.
+Multiple Linear Regression (MLR) models a **continuous dependent variable** ($y$) as a linear function of **two or more independent variables** ($x_1, x_2, \dots, x_k$). It lets us evaluate the independent, adjusted effect of each predictor while statistically controlling for the others.
 
-### Key Concepts and Assumptions
+### Key Assumptions
 
-1.  **Linearity:** The relationship between the predictors and the
-    outcome is linear.
-2.  **Independence:** Observations are independent of each other.
-3.  **Homoscedasticity:** The variance of residuals (errors) is constant
-    across all levels of the independent variables.
-4.  **No multicollinearity:** Independent variables are not too highly
-    correlated.
-5.  **Normality:** Residuals should be normally distributed.
+1. **Linearity:** The mean of $y$ is linearly related to the predictors.
+2. **Independence:** Observations are independent.
+3. **Homoscedasticity:** Residual variance is constant across fitted values.
+4. **Normality of residuals:** Model errors ($\epsilon$) are approximately normally distributed.
+5. **No severe multicollinearity:** Predictors are not excessively redundant with each other.
 
-## Formulating the Regression Equation
+## The Multiple Linear Regression Equation
 
-The multiple linear regression equation is expressed as: $$
-y = \beta_0 + \beta_1x_1 + \beta_2x_2 + \dots + \beta_nx_n + \epsilon
-$$ where: - ( y ): Dependent variable - ( \beta\_0 ): Y-intercept - (
-\beta\_1, \beta\_2, \dots, \beta\_n ): Coefficients of predictors ( x_1,
-x_2, \dots, x_n ) - ( \epsilon ): Random error
+Population model with $k$ predictors and sample size $n$:
 
-## Estimating the Regression Coefficients
+$$y_i = \beta_0 + \beta_1 x_{i1} + \beta_2 x_{i2} + \dots + \beta_k x_{ik} + \epsilon_i$$
 
-Regression coefficients are estimated using the method of least squares,
-which minimizes the sum of the squared differences between observed and
-predicted values.
+where:
 
-### Formula
+- $y_i$: Continuous outcome for observation $i$
+- $\beta_0$: Intercept (expected $y$ when all predictors equal 0)
+- $\beta_1, \beta_2, \dots, \beta_k$: Partial (adjusted) regression slopes — expected change in $y$ for a 1-unit increase in $x_j$, **holding all other predictors constant**
+- $\epsilon_i$: Random error term
 
--   **Coefficient ((** \beta )): $$
-    \beta = (X^TX)^{-1}X^Ty
-    $$
+### OLS Matrix Estimation
 
-## Testing the Significance of the Regression Coefficients
+$$\hat{\boldsymbol{\beta}} = (\mathbf{X}^T \mathbf{X})^{-1} \mathbf{X}^T \mathbf{y}$$
 
-Statistical tests (typically t-tests) are used to determine whether each
-coefficient significantly differs from zero, indicating a significant
-relationship between the predictor and the outcome.
+## Inference, Confidence Intervals & Model Fit {#model-fit-and-diagnostics}
 
-### Formula
+- **Individual Predictor $t$-Test:** $t = \dfrac{\hat{\beta}_j}{SE(\hat{\beta}_j)}$ tests $H_0: \beta_j = 0$ (adjusted for the other predictors).
+- **95% Confidence Interval:** $\hat{\beta}_j \pm t^* \cdot SE(\hat{\beta}_j)$ (in R: `confint(model)`).
+- **Multiple $R^2$:** Proportion of total variance in $y$ explained by the model:
+  $$R^2 = \frac{\sum_{i=1}^{n} (\hat{y}_i - \bar{y})^2}{\sum_{i=1}^{n} (y_i - \bar{y})^2}$$
+- **Adjusted $R^2$ ($\bar{R}^2$):** Penalizes adding predictors that do not improve fit enough to offset lost degrees of freedom:
+  $$\bar{R}^2 = 1 - \frac{(1 - R^2)(n - 1)}{n - k - 1}$$
+  where $n$ is the sample size and $k$ is the number of predictors.
+- **Overall Model $F$-Statistic:** Tests $H_0: \beta_1 = \beta_2 = \dots = \beta_k = 0$:
+  $$F = \frac{SSR / k}{SSE / (n - k - 1)}$$
 
-$$
-t = \frac{\hat{\beta}}{SE(\hat{\beta})}
-$$
+### Multicollinearity & Variance Inflation Factor (VIF)
 
-## Confidence Intervals for the Coefficients
+$$\text{VIF}_j = \frac{1}{1 - R_j^2}$$
 
-Confidence intervals provide a range of values which are likely to
-contain the population coefficients.
+where $R_j^2$ is the $R^2$ from regressing predictor $j$ on all other predictors. As a common rule of thumb, $\text{VIF} > 5$ (or $> 10$) signals problematic multicollinearity. Check VIF in R with `car::vif(model)`.
 
-### Formula
+### Residual Diagnostics
 
-$$
-\hat{\beta} \pm t^* \cdot SE(\hat{\beta})
-$$
+Running `par(mfrow = c(2, 2)); plot(model); par(mfrow = c(1, 1))` produces four key diagnostic plots:
 
-## Coefficient of Determination (R-squared)
+1. **Residuals vs. Fitted:** Checks linearity and homoscedasticity (look for a flat red trend line and even vertical spread).
+2. **Normal Q-Q:** Checks normality of residuals (points should roughly follow the dashed line; verify with `shapiro.test(residuals(model))`).
+3. **Scale-Location:** Checks constant variance of standardized residuals.
+4. **Residuals vs. Leverage:** Identifies high-leverage or influential points using **Cook's distance**.
 
-R-squared measures the proportion of the variance in the dependent
-variable that is predictable from the independent variables.
+## Worked Example in R {#worked-example-in-r}
 
-### Formula
+### Example 1: Predictors of Post-Surgical Recovery Time (`mlr_ex1.csv`)
 
-$$
-R^2 = \frac{\sum (\hat{y} - \bar{y})^2}{\sum (y_i - \bar{y})^2}
-$$
+- **Predictors:** `Age` (years), `Medication_Adherence` (%), `Physiotherapy_Sessions` (count)
+- **Outcome:** `Recovery_Time` (days)
 
-## Adjusted R-squared and F-statistic
+<a href="../course_data/mlr_ex1.csv" download="mlr_ex1.csv" class="btn btn-success">Download Example 1 Data (mlr_ex1.csv)</a>
 
--   **Adjusted R-squared:** Adjusts the R-squared value based on the
-    number of predictors and the sample size to penalize excessive use
-    of predictors. $$
-    \bar{R}^2 = 1 - \frac{(1 - R^2)(n - 1)}{n - k - 1}
-    $$ where:
+```{r, message=FALSE, warning=FALSE}
+library(car)
 
--   ( n ): Sample size
+# 1. Load data and inspect correlations
+mlr_data <- read.csv("../course_data/mlr_ex1.csv")
+head(mlr_data)
+round(cor(mlr_data), 2)
 
--   ( k ): Number of predictors
-
--   **F-statistic:** Tests whether at least one predictor variable has a
-    non-zero coefficient. $$
-    F = \frac{\frac{SSR}{k}}{\frac{SSE}{n - k - 1}}
-    $$
-
-## Interpreting the Regression Results
-
-The coefficients tell you the expected change in the dependent variable
-for one unit of change in the predictor variable, holding all other
-predictors constant.
-
-## Identifying and Handling Multicollinearity
-
-### Variance Inflation Factor (VIF)
-
-Measures how much the variance of a regression coefficient is inflated
-due to multicollinearity.
-
-### Formula
-
-$$
-VIF = \frac{1}{1 - R_j^2}
-$$ where ( R_j\^2 ) is the R-squared value obtained by regressing the
-predictor ( j ) on all other predictors.
-
-### Handling Multicollinearity
-
--   Remove highly correlated predictors
--   Combine correlated predictors using techniques like PCA
--   Regularization methods (e.g., Ridge Regression)
-
-## Variable Selection Techniques
-
-### Stepwise Regression
-
-A method to select significant predictors by iteratively adding or
-removing variables based on their statistical significance.
-
-## Checking Assumptions and Diagnostics
-
-### Residual Analysis
-
--   **Residual vs. Fitted Plot:** Checks for homoscedasticity and
-    linearity.
--   **Normal Q-Q Plot:** Checks for normality of residuals.
--   **Residual vs. Leverage Plot:** Identifies influential observations.
-
-### Influence Measures
-
--   **Cook's Distance:** Identifies influential data points that affect
-    the regression model.
-
-## Examples of Multiple Linear Regression in Nursing Research
-
-### Example 1: Impact of Various Factors on Patient Recovery Time
-
--   **Predictors:** Age, Medication adherence, Physiotherapy sessions
--   **Outcome:** Recovery time
-
-<a href="mlr_ex1.csv" download>download example data (CSV)</a>
-
-```{r, eval=FALSE}
-# Example in R
-# Simulated data
-set.seed(456)
-data <- data.frame(
-  Age = rnorm(100, mean = 50, sd = 10),
-  Medication_Adherence = rnorm(100, mean = 75, sd = 10),
-  Physiotherapy_Sessions = rnorm(100, mean = 20, sd = 5),
-  Recovery_Time = rnorm(100, mean = 30, sd = 5)
-)
-
-# Multiple Linear Regression
-fit <- lm(Recovery_Time ~ Age + Medication_Adherence + Physiotherapy_Sessions, data = data)
+# 2. Fit Multiple Linear Regression
+fit <- lm(Recovery_Time ~ Age + Medication_Adherence + Physiotherapy_Sessions,
+          data = mlr_data)
 summary(fit)
+confint(fit)
 
-# Residual Plots
+# 3. Check multicollinearity (VIF) and residual normality
+vif(fit)
+shapiro.test(residuals(fit))
+
+# 4. Residual diagnostic plots
 par(mfrow = c(2, 2))
 plot(fit)
+par(mfrow = c(1, 1))
 ```
 
-### Example 2: Evaluating the Effects of Lifestyle Factors on Heart Health
+**Interpretation:** Together, `Age`, `Medication_Adherence`, and `Physiotherapy_Sessions` explain $63.0\%$ of the variance in `Recovery_Time` ($R^2 = 0.630$, Adjusted $R^2 = 0.619$, $F(3, 96) = 54.59, p < 0.001$). Holding `Age` and `Medication_Adherence` constant, each additional physiotherapy session is associated with a $0.42$-day reduction in predicted recovery time ($95\%$ CI: $-0.56$ to $-0.27$, $p < 0.001$). All VIF values are close to 1 (no multicollinearity) and residual diagnostics look clean.
 
--   **Predictors:** Exercise frequency, Diet quality, Sleep duration
--   **Outcome:** Heart Health Index
+### Example 2: Lifestyle Factors & Heart Health (`mlr_ex2.csv`)
 
-<a href="mlr_ex2.csv" download>download example data (CSV)</a>
+- **Predictors:** `Exercise_Frequency` (days/week), `Diet_Quality` (1–10), `Sleep_Duration` (hours/night)
+- **Outcome:** `Heart_Health_Index` (0–100)
+
+<a href="../course_data/mlr_ex2.csv" download="mlr_ex2.csv" class="btn btn-success">Download Example 2 Data (mlr_ex2.csv)</a>
 
 ```{r, eval=FALSE}
-# Example in R
-# Simulated data
-set.seed(789)
-data2 <- data.frame(
-  Exercise_Frequency = rnorm(100, mean = 3, sd = 1),
-  Diet_Quality = rnorm(100, mean = 7, sd = 2),
-  Sleep_Duration = rnorm(100, mean = 8, sd = 1),
-  Heart_Health_Index = rnorm(100, mean = 75, sd = 10)
-)
+mlr_data2 <- read.csv("../course_data/mlr_ex2.csv")
+round(cor(mlr_data2), 2)
 
-# Multiple Linear Regression
-fit2 <- lm(Heart_Health_Index ~ Exercise_Frequency + Diet_Quality + Sleep_Duration, data = data2)
+fit2 <- lm(Heart_Health_Index ~ Exercise_Frequency + Diet_Quality + Sleep_Duration,
+           data = mlr_data2)
 summary(fit2)
+confint(fit2)
+car::vif(fit2)
 
-# Residual Plots
 par(mfrow = c(2, 2))
 plot(fit2)
+par(mfrow = c(1, 1))
 ```
-

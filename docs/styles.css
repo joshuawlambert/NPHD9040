@@ -1,71 +1,63 @@
-/* Custom styles for <details> */
+/* Minimal polish layered cleanly on Quarto's journal theme */
 
-details {
-  margin: 15px 0;
-  border: 2px solid #ff0000; /* Red border */
-  border-radius: 8px;
-  background-color: #f0f0f0; /* Light grey background */
-  padding: 15px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Soft shadow */
-  transition: all 0.3s ease;
+.btn {
+  margin-right: 0.4rem;
+  margin-bottom: 0.4rem;
 }
 
-details summary {
+.syllabus-embed {
+  width: 100%;
+  height: 768px;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+}
+
+/* Interactive flashcards */
+.flashcard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.flashcard {
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  padding: 1rem 1.15rem;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
   cursor: pointer;
-  font-weight: bold;
-  color: #ff0000; /* Red text */
-  background-color: #ffffff; /* White background */
-  padding: 10px;
-  border-radius: 8px;
-  border: 1px solid #ff0000; /* Red border */
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Soft shadow */
-  transition: all 0.3s ease;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
 }
 
-details summary:hover {
-  background-color: #ffe5e5; /* Light red background */
+.flashcard:hover,
+.flashcard:focus-visible {
+  border-color: #eb6864;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  outline: none;
 }
 
-details ul {
-  list-style-type: none;
-  padding: 0;
-  margin: 10px 0 0 0;
+.flashcard-question {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
 }
 
-details ul li {
-  background-color: #d3d3d3; /* Light grey background */
-  margin: 5px 0;
-  padding: 10px;
-  border-radius: 5px;
-  border-left: 4px solid #ff0000; /* Red accent */
-  color: #000000; /* Black text */
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Soft shadow */
+.flashcard-toggle-hint {
+  font-size: 0.85rem;
+  color: #6c757d;
 }
 
-details ul li pre {
-  background-color: #d3d3d3; /* Light grey background */
-  padding: 10px;
-  border-radius: 5px;
-  color: #000000; /* Black text */
-  border-left: 4px solid #ff0000; /* Red accent */
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Soft shadow */
+.flashcard-answer {
+  display: none;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #e9ecef;
 }
 
-/* Additional Elements for Visual Appeal */
-details[open] {
-  background-color: #ffe5e5; /* Light red background */
-  border-color: #ff0000;
+.flashcard.is-open .flashcard-answer {
+  display: block;
 }
 
-details[open] summary {
-  background-color: #ffcccc; /* Light red background */
-  border-color: #ff0000;
-}
-
-details ul li:hover {
-  background-color: #cccccc; /* Slightly darker grey */
-}
-
-details ul li pre:hover {
-  background-color: #cccccc; /* Slightly darker grey */
+.flashcard.is-open .flashcard-toggle-hint {
+  display: none;
 }

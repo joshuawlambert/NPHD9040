@@ -1,142 +1,105 @@
 ---
 title: "NPHD 9040 Homework 5"
-subtitle: "Linear and Multiple Linear Regression"
-author: "Your Name Here"
-date: "Due Date"
-format: 
-  html:
+subtitle: "Simple & Multiple Linear Regression"
+author: "Your Name"
+date: "2027-04-06"
+output:
+  html_document:
     toc: true
 ---
 
 # Instructions
 
-1.  **Download** the assignment template (right-click and "Save Link As..." on the button above).
-2.  **Open** the `.Rmd` file in RStudio.
-3.  **Complete** the assignment by adding your R code chunks and written answers where indicated.
-4.  **Submission**: Submit **BOTH** your completed R Markdown file (`.Rmd`) and the rendered output file (HTML, PDF, or Word) to Canvas.
+1. Make sure **both** `slr_ex1.csv` and `mlr_ex1.csv` are saved in the **same folder** as this `hw5.Rmd` file.
+2. Update `author` and `date` in the YAML header above.
+3. Add your R code inside each chunk and type your written interpretations below each chunk.
+4. Click **Knit** in RStudio and submit **BOTH** your completed `.Rmd` file and the rendered output file (HTML, PDF, or Word) to Canvas.
 
-**Goal**: This assignment covers Simple Linear Regression (one predictor) and Multiple Linear Regression (multiple predictors).
+---
 
-# Part 1: Simple Linear Regression
+# Part 1: Simple Linear Regression (`slr_ex1.csv`)
 
-## Question 1: Data and Relationship
+## Question 1: Data Exploration & Scatterplot
 
-**Task**: Explore two variables.
+**Task**: Load `slr_ex1.csv` into `slr_data`, compute `cor(slr_data$BMI, slr_data$BP)`, and create a scatterplot of `BMI` vs. `BP`.
 
-1.  Load `slr_ex1.csv`.
-2.  Create a scatterplot of `BP` (y) vs `BMI` (x).
+> **Hint:** Review [Worked Example in R](https://joshuawlambert.github.io/NPHD9040/Lectures/introduction-to-simple-linear-regression.html#worked-example-in-r) and [Scatter Plot](https://joshuawlambert.github.io/NPHD9040/Lectures/graphing-your-data.html#scatter-plot).
 
-**Produce**:
-*   **Code**: Loading and plotting code.
-*   **Output**: Scatterplot.
-*   **Interpretation**: Describe the direction (positive/negative) and strength (strong/weak) of the relationship visible in the plot.
-
-::: {.callout-tip}
-## Hint
-Review [Visualizing the Relationship](../Lectures/introduction-to-simple-linear-regression.qmd#visualizing-the-relationship-between-variables) for visualizing the relationship.
-:::
-
-```{r}
-#| label: load-slr
-
+```{r slr-plot, warning=FALSE}
 # Your code here
+
 ```
 
-## Question 2: Model Fitting
+**Observation:** [Describe the direction and strength of the relationship between BMI and BP.]
 
-**Task**: Quantify the relationship.
+---
 
-1.  Fit the linear model: `lm(BP ~ BMI)`.
-2.  View the summary.
+## Question 2: Fitting and Interpreting the SLR Model
 
-**Produce**:
-*   **Code**: `lm()` and `summary()` commands.
-*   **Output**: Model coefficients table.
-*   **Interpretation**:
-    *   Write the regression equation: $BP = \beta_0 + \beta_1(BMI)$
-    *   Interpret the *slope*: For every 1 unit increase in BMI, BP increases by...
-    *   State the statistical significance of the slope.
+**Task**: Fit `slr_model <- lm(BP ~ BMI, data = slr_data)`, display `summary(slr_model)` and `confint(slr_model)`, and plot the scatterplot with the fitted line (`abline(slr_model, col = "red", lwd = 2)`).
 
-::: {.callout-tip}
-## Hint
-See [Examples of Simple Linear Regression](../Lectures/introduction-to-simple-linear-regression.qmd#examples-of-simple-linear-regression-in-nursing-research) and [Interpretation of Regression Coefficients](../Lectures/introduction-to-simple-linear-regression.qmd#interpretation-of-regression-coefficients).
-:::
+> **Hint:** Review [Worked Example in R](https://joshuawlambert.github.io/NPHD9040/Lectures/introduction-to-simple-linear-regression.html#worked-example-in-r).
 
-```{r}
-#| label: fit-slr
-
+```{r slr-fit}
 # Your code here
+
 ```
 
-# Part 2: Multiple Linear Regression
+**Written Interpretation:**
 
-## Question 3: Data Import
+- **Fitted Equation:** [Write BP_hat = b0 + b1 * BMI]
+- **Slope Interpretation (with 95% CI):** [Interpret the slope in plain English.]
+- **Model $R^2$:** [State the percentage of variance in BP explained by BMI.]
 
-**Task**: Prepare for multiple predictors.
+---
 
-1.  Load `mlr_ex1.csv`.
-2.  Use `cor()` to check correlations between `Recovery_Time` and potential predictors (`Age`, `Medication_Adherence`, `Physiotherapy_Sessions`).
+# Part 2: Multiple Linear Regression (`mlr_ex1.csv`)
 
-**Produce**:
-*   **Code**: Loading and correlation commands.
-*   **Output**: Correlation matrix or list of correlation values.
-*   **Interpretation**: Which predictor has the strongest individual correlation with Recovery Time?
+## Question 3: Data Import and Correlation Matrix
 
-::: {.callout-tip}
-## Hint
-Check [Introduction to Multiple Linear Regression](../Lectures/introduction-to-multiple-linear-regression.qmd).
-:::
+**Task**: Load `mlr_ex1.csv` into `mlr_data`, inspect `head()` and `summary()`, and display `round(cor(mlr_data), 2)`.
 
-```{r}
-#| label: load-mlr
+> **Hint:** Review [Worked Example in R](https://joshuawlambert.github.io/NPHD9040/Lectures/introduction-to-multiple-linear-regression.html#worked-example-in-r).
 
+```{r mlr-explore, warning=FALSE}
 # Your code here
+
 ```
 
-## Question 4: Model Fitting
+**Observation:** [Which predictor correlates most strongly with Recovery_Time, and does its direction make clinical sense?]
 
-**Task**: Fit the full model.
+---
 
-1.  Fit the model: `lm(Recovery_Time ~ Age + Medication_Adherence + Physiotherapy_Sessions)`.
-2.  View the summary.
+## Question 4: Fitting and Interpreting the MLR Model
 
-**Produce**:
-*   **Code**: `lm()` and `summary()` commands.
-*   **Output**: Regression summary table.
-*   **Interpretation**: Interpret the coefficient for `Medication_Adherence`. (Hint: "Holding Age and Physio constant, a 1 unit increase in Adherence...")
+**Task**: Fit `mlr_model <- lm(Recovery_Time ~ Age + Medication_Adherence + Physiotherapy_Sessions, data = mlr_data)` and print `summary(mlr_model)` and `confint(mlr_model)`.
 
-::: {.callout-tip}
-## Hint
-Follow the [Introduction to Multiple Linear Regression](../Lectures/introduction-to-multiple-linear-regression.qmd) steps.
-:::
+> **Hint:** Review [Worked Example in R](https://joshuawlambert.github.io/NPHD9040/Lectures/introduction-to-multiple-linear-regression.html#worked-example-in-r).
 
-```{r}
-#| label: fit-mlr
-
+```{r mlr-fit}
 # Your code here
+
 ```
 
-## Question 5: Model Evaluation
+**Written Interpretation:**
 
-**Task**: Assess fit and assumptions.
+- **Significant Predictors ($\alpha = 0.05$):** [List which predictors are significant with their p-values.]
+- **Interpretation of `Physiotherapy_Sessions`:** [Interpret the slope while explicitly holding Age and Medication_Adherence constant.]
 
-1.  Identify the **Adjusted R-squared**.
-2.  Produce diagnostic plots (`plot(model)`).
+---
 
-**Produce**:
-*   **Code**: Diagnostic plot command.
-*   **Output**: Numeric R-squared value and the 4 diagnostic plots.
-*   **Interpretation**:
-    *   What percent of variance does the model explain (R-squared)?
-    *   Do the residuals look normally distributed (Q-Q plot) and homoscedastic (Residuals vs Fitted)?
+## Question 5: Model Fit & Residual Diagnostics
 
-::: {.callout-tip}
-## Hint
-See [Introduction to Multiple Linear Regression](../Lectures/introduction-to-multiple-linear-regression.qmd) for interpreting these plots.
-:::
+**Task**: Report Multiple $R^2$, Adjusted $R^2$, and the overall $F$-test; generate the 4 diagnostic plots (`par(mfrow = c(2, 2)); plot(mlr_model); par(mfrow = c(1, 1))`); optionally check `car::vif(mlr_model)` and `shapiro.test(residuals(mlr_model))`.
 
-```{r}
-#| label: diagnostics-mlr
+> **Hint:** Review [Model Fit and Diagnostics](https://joshuawlambert.github.io/NPHD9040/Lectures/introduction-to-multiple-linear-regression.html#model-fit-and-diagnostics).
 
+```{r mlr-diagnostics, message=FALSE, warning=FALSE}
 # Your code here
+
 ```
+
+**Assessment:**
+
+- **Model Fit:** [Report Multiple R-squared (% variance explained), Adjusted R-squared, and overall F-test.]
+- **Diagnostics:** [Evaluate linearity, homoscedasticity, and normality of residuals from the plots/tests.]

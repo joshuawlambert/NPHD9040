@@ -7,229 +7,114 @@ format:
     toc-title: "Table of Contents"
     code-fold: false
     code-tools: true
-    css: ../styles.css
-editor: 
-  markdown: 
-    wrap: 72
 ---
 
 [**Download R Code for this Lecture**](code/introduction-to-simple-linear-regression.R){ .btn .btn-primary }
-
-
 
 # Introduction to Simple Linear Regression
 
 ## Objectives
 
--   Understand the fundamentals of Simple Linear Regression
--   Learn the definition and purpose of Simple Linear Regression
--   Identify key concepts and assumptions of Simple Linear Regression
--   Visualize the relationship between variables
--   Calculate and interpret correlation coefficients
--   Formulate the regression equation
--   Estimate the regression coefficients
--   Test the significance of the regression coefficients
--   Calculate confidence intervals for the coefficients
--   Understand the coefficient of determination (R-squared)
--   Perform residual analysis and diagnostic plots
--   Interpret regression coefficients
--   Check assumptions
--   Explore examples of Simple Linear Regression in nursing research
+- Understand the purpose and assumptions of Simple Linear Regression (SLR)
+- Visualize bivariate relationships and calculate Pearson correlation ($r$) using `cor()`
+- Formulate, estimate, and interpret the OLS regression equation ($\hat{y} = \hat{\beta}_0 + \hat{\beta}_1 x$)
+- Test coefficient significance, calculate 95% confidence intervals (`confint()`), and interpret $R^2$
+- Evaluate model assumptions using residual diagnostic plots
 
-## Definition and Purpose of Simple Linear Regression
+## Definition and Purpose
 
-Simple Linear Regression is a statistical method used to model the
-relationship between a single independent variable (predictor) and a
-continuous dependent variable (outcome). It aims to predict the
-dependent variable based on the values of the independent variable.
+Simple Linear Regression models the linear relationship between **one predictor variable** ($x$) and **one continuous outcome variable** ($y$).
 
-### Key Concepts and Assumptions of Simple Linear Regression
+### Key Assumptions
 
-1.  **Linearity:** The relationship between the predictor and outcome is
-    linear.
-2.  **Independence:** Observations are independent.
-3.  **Homoscedasticity:** The variance of residuals is constant.
-4.  **Normality:** Residuals are normally distributed.
+1. **Linearity:** The mean of $y$ is a linear function of $x$.
+2. **Independence:** Observations (and errors) are independent.
+3. **Homoscedasticity:** Residual variance is roughly constant across all fitted values.
+4. **Normality of residuals:** Model errors ($\epsilon$) are approximately normally distributed.
 
-## Visualizing the Relationship Between Variables
+## Visualizing the Relationship & Correlation ($r$)
 
-Use scatter plots to visualize the relationship between the predictor
-and outcome variables. For more on creating these visualizations in R, see the [Graphing Your Data](graphing-your-data.qmd) lecture.
+Use scatter plots (see [Graphing Your Data](graphing-your-data.qmd#scatter-plot)) and Pearson's correlation coefficient ($r$) to quantify the strength and direction of a linear relationship:
 
-### Example Visualization in R
+$$r = \frac{\sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum_{i=1}^{n} (x_i - \bar{x})^2 \sum_{i=1}^{n} (y_i - \bar{y})^2}}$$
 
-```{r, eval=FALSE}
-# Scatter plot in R
-set.seed(123)
-x <- rnorm(100)
-y <- 3 * x + rnorm(100)
+- **$r = +1$:** Perfect positive linear correlation
+- **$r = -1$:** Perfect negative linear correlation
+- **$r = 0$:** No linear correlation
 
-plot(x, y, main = "Scatter Plot of Predictor vs. Outcome", xlab = "Predictor (x)", ylab = "Outcome (y)", col = "blue")
-```
+In R, compute Pearson correlation with `cor(x, y)`.
 
-## Calculating and Interpreting Correlation Coefficients
+## The Regression Equation & OLS Estimation
 
-### Pearson Correlation Coefficient (( r ))
+Population model:
+$$y_i = \beta_0 + \beta_1 x_i + \epsilon_i$$
 
-Measures the strength and direction of the linear relationship between
-two continuous variables.
+Fitted regression line:
+$$\hat{y}_i = \hat{\beta}_0 + \hat{\beta}_1 x_i$$
 
-### Formula
+where:
 
-$$
-r = \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum (x_i - \bar{x})^2 \sum (y_i - \bar{y})^2}}
-$$
+- **Intercept ($\hat{\beta}_0$):** Predicted value of $y$ when $x = 0$.
+- **Slope ($\hat{\beta}_1$):** Expected change in $y$ for a 1-unit increase in $x$.
 
-### Interpretation
+Ordinary Least Squares (OLS) estimates minimize the sum of squared residuals $\sum (y_i - \hat{y}_i)^2$:
 
--   **( r = +1 ):** Perfect positive correlation
--   **( r = -1 ):** Perfect negative correlation
--   **( r = 0 ):** No correlation
+$$\hat{\beta}_1 = \frac{\sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=1}^{n} (x_i - \bar{x})^2}, \qquad \hat{\beta}_0 = \bar{y} - \hat{\beta}_1 \bar{x}$$
 
-## Formulating the Regression Equation
+## Hypothesis Testing, Confidence Intervals & $R^2$
 
-The regression equation represents the linear relationship between the
-predictor (( x )) and outcome (( y )).
-
-### Equation
-
-$$
-y = \beta_0 + \beta_1 x
-$$ where: - ( \beta\_0 ): Intercept (constant) - ( \beta\_1 ): Slope
-(coefficient)
-
-## Estimating the Regression Coefficients
-
-The coefficients are estimated using the method of least squares, which
-minimizes the sum of squared residuals.
-
-### Formula
-
--   **Slope (Coefficient):** $$
-    \beta_1 = \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{\sum (x_i - \bar{x})^2}
-    $$
-
--   **Intercept (Constant):** $$
-    \beta_0 = \bar{y} - \beta_1 \bar{x}
-    $$
-
-## Testing the Significance of the Regression Coefficients
-
-### Hypothesis Testing
-
--   **Null Hypothesis (( H_0 )):** The coefficient is not significantly
-    different from zero (( \beta\_1 = 0 )).
--   **Alternative Hypothesis (( H_1 )):** The coefficient is
-    significantly different from zero (( \beta\_1 \neq 0 )).
-
-### t-Test
-
-The significance of the coefficients is tested using a t-test.
-
-### Formula
-
-$$
-t = \frac{\hat{\beta}}{SE(\hat{\beta})}
-$$ where: - ( \hat{\beta} ): Estimated coefficient - ( SE(\hat{\beta})
-): Standard error of the coefficient
-
-## Confidence Intervals for the Coefficients
-
-A confidence interval provides a range within which the true coefficient
-is likely to fall.
-
-### Formula
-
-$$
-\hat{\beta} \pm t^* \cdot SE(\hat{\beta})
-$$ where: - ( t\^\* ): Critical value from the t-distribution
-
-## Coefficient of Determination (R-squared)
-
-Measures the proportion of the variance in the outcome variable
-explained by the predictor.
-
-### Formula
-
-$$
-R^2 = \frac{\sum (\hat{y} - \bar{y})^2}{\sum (y_i - \bar{y})^2}
-$$
+- **Hypotheses for the Slope:**
+  - $H_0: \beta_1 = 0$ (no linear relationship between $x$ and $y$)
+  - $H_1: \beta_1 \neq 0$ (there is a linear relationship between $x$ and $y$)
+- **$t$-Test:**
+  $$t = \frac{\hat{\beta}_1}{SE(\hat{\beta}_1)}$$
+- **95% Confidence Interval:**
+  $$\hat{\beta}_1 \pm t^* \cdot SE(\hat{\beta}_1)$$
+  where $t^*$ is the critical value from the $t$-distribution with $df = n - 2$. Across repeated samples, 95% of intervals constructed this way capture the true population slope $\beta_1$.
+- **Coefficient of Determination ($R^2$):** Proportion of variance in $y$ explained by $x$:
+  $$R^2 = \frac{\sum_{i=1}^{n} (\hat{y}_i - \bar{y})^2}{\sum_{i=1}^{n} (y_i - \bar{y})^2}$$
 
 ## Residual Analysis and Diagnostic Plots
 
-### Residual Plots
+Check assumptions after fitting `fit <- lm(y ~ x, data = ...)`:
 
-Plot residuals against the predicted values to check for
-homoscedasticity and non-linearity.
+- **Residuals vs. Fitted (`which = 1`):** Points should scatter randomly around 0 with constant vertical spread (linearity & homoscedasticity).
+- **Normal Q-Q (`which = 2`):** Standardized residuals should roughly follow the diagonal reference line (normality).
 
-### Q-Q Plot
+## Worked Example in R {#worked-example-in-r}
 
-Check the normality of residuals by plotting them against a normal
-distribution.
+### Evaluating the Relationship Between BMI and Systolic Blood Pressure (`slr_ex1.csv`)
 
-### Example in R
+- **Research Question:** How does BMI relate to systolic blood pressure (`BP`, mmHg) in 100 adults?
+- **Predictor ($x$):** `BMI`
+- **Outcome ($y$):** `BP`
 
-```{r, eval=FALSE}
-# Residual plots and Q-Q plot in R
-fit <- lm(y ~ x)
+<a href="../course_data/slr_ex1.csv" download="slr_ex1.csv" class="btn btn-success">Download Example Data (slr_ex1.csv)</a>
 
-# Residual vs. Fitted plot
-plot(fit, which = 1, main = "Residuals vs. Fitted")
+```{r, message=FALSE, warning=FALSE}
+# 1. Load data and calculate Pearson correlation
+slr_data <- read.csv("../course_data/slr_ex1.csv")
+head(slr_data)
+cor(slr_data$BMI, slr_data$BP)
 
-# Q-Q plot
-plot(fit, which = 2, main = "Q-Q Plot")
-```
-
-## Interpretation of Regression Coefficients
-
--   \*\*Intercept (( \beta\_0 )):\*\* The expected value of the outcome
-    when the predictor is zero.
--   \*\*Slope (( \beta\_1 )):\*\* The expected change in the outcome for
-    a one-unit increase in the predictor.
-
-## Checking Assumptions
-
--   **Linearity:** Residual vs. Fitted plot should show a random
-    pattern.
--   **Independence:** Observations should be independent.
--   **Homoscedasticity:** Residual vs. Fitted plot should show constant
-    variance.
--   **Normality:** Q-Q plot should show residuals roughly following a
-    straight line.
-
-## Examples of Simple Linear Regression in Nursing Research
-
-### Example 1: Evaluating the Relationship Between BMI and Blood Pressure
-
--   **Research Question:** How does BMI affect blood pressure in adults?
--   **Predictor (x):** BMI
--   **Outcome (y):** Blood Pressure
-
-<a href="../course_data/slr_ex1.csv" download>download example data (CSV)</a>
-
-```{r, eval=FALSE}
-# Example in R
-# Simulated data
-set.seed(123)
-BMI <- rnorm(100, mean = 25, sd = 3)
-BP <- 2 * BMI + rnorm(100, sd = 5)
-
-# Simple Linear Regression
-fit1 <- lm(BP ~ BMI)
+# 2. Fit Simple Linear Regression
+fit1 <- lm(BP ~ BMI, data = slr_data)
 summary(fit1)
+confint(fit1)
 
-# Plot
-plot(BMI, BP, main = "BMI vs. Blood Pressure", xlab = "BMI", ylab = "Blood Pressure")
-abline(fit1, col = "red")
+# 3. Scatterplot with fitted regression line
+plot(slr_data$BMI, slr_data$BP,
+     main = "BMI vs. Systolic Blood Pressure",
+     xlab = "BMI (kg/m^2)",
+     ylab = "Systolic BP (mmHg)",
+     pch = 19, col = "steelblue")
+abline(fit1, col = "firebrick", lwd = 2)
+
+# 4. Diagnostic plots (Residuals vs. Fitted and Normal Q-Q)
+par(mfrow = c(1, 2))
+plot(fit1, which = 1, caption = "", main = "Residuals vs. Fitted")
+plot(fit1, which = 2, caption = "", main = "Normal Q-Q")
+par(mfrow = c(1, 1))
 ```
 
-```{=html}
-<script>
-function revealAnswer(card) {
-  var question = card.querySelector('.question');
-  var answer = card.querySelector('.answer');
-  question.style.display = 'none';
-  answer.style.display = 'block';
-}
-</script>
-```
+**Interpretation:** For every 1-unit increase in BMI, predicted systolic blood pressure increases by $\hat{\beta}_1 \approx 1.61$ mmHg (95% CI: 1.29 to 1.94, $p < 0.001$). BMI explains approximately $49.8\%$ of the variance in systolic blood pressure ($R^2 = 0.498$).

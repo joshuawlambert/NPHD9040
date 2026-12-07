@@ -76,7 +76,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-f17caaac48426fa16e753065ab0207b0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-edea2f37dd155b60faf08ba51f9639de.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -208,25 +208,6 @@ window.Quarto = {
     <a class="dropdown-item" href="../Lectures/introduction-to-logistic-regression.html">
  <span class="dropdown-text">Introduction to Logistic Regression</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="../Lectures/QI_and_EBP.html">
- <span class="dropdown-text">Q&amp;A for EBP and QI Projects</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-flashcards" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Flashcards</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-flashcards">    
-        <li>
-    <a class="dropdown-item" href="../Flashcards/flashcards_anova.html">
- <span class="dropdown-text">ANOVA</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../Flashcards/flashcards_2wanova.html">
- <span class="dropdown-text">2-Way ANOVA</span></a>
-  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -236,38 +217,63 @@ window.Quarto = {
     <ul class="dropdown-menu" aria-labelledby="nav-menu-assignments">    
         <li>
     <a class="dropdown-item" href="../Assignments/hw1.html">
- <span class="dropdown-text">HW1</span></a>
+ <span class="dropdown-text">HW 1: R &amp; Preliminaries</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Assignments/hw2.html">
- <span class="dropdown-text">HW2</span></a>
+ <span class="dropdown-text">HW 2: One-Way ANOVA</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Assignments/hw3.html">
- <span class="dropdown-text">HW3</span></a>
+ <span class="dropdown-text">HW 3: Two-Way ANOVA</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Assignments/hw4.html">
- <span class="dropdown-text">HW4</span></a>
+ <span class="dropdown-text">HW 4: Repeated-Measures ANOVA</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Assignments/hw5.html">
- <span class="dropdown-text">HW5</span></a>
+ <span class="dropdown-text">HW 5: Linear Regression</span></a>
   </li>  
+        <li><hr class="dropdown-divider"></li>
         <li>
     <a class="dropdown-item" href="../Assignments/midterm.html">
- <span class="dropdown-text">Midterm Presentation</span></a>
+ <span class="dropdown-text">Midterm Project (ANOVA)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../Assignments/final.html">
- <span class="dropdown-text">Final Project</span></a>
+ <span class="dropdown-text">Final Project (MLR)</span></a>
   </li>  
     </ul>
   </li>
-  <li class="nav-item">
-    <a class="nav-link" href="../Other/aboutDrL.html"> 
-<span class="menu-text">About Dr.&nbsp;L</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-resources" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Resources</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-resources">    
+        <li>
+    <a class="dropdown-item" href="../Other/working_with_rmd.html">
+ <span class="dropdown-text">Working with R Markdown</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../Flashcards/flashcards_anova.html">
+ <span class="dropdown-text">Flashcards: One-Way ANOVA</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Flashcards/flashcards_2wanova.html">
+ <span class="dropdown-text">Flashcards: Two-Way ANOVA</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../Lectures/QI_and_EBP.html">
+ <span class="dropdown-text">Q&amp;A for EBP and QI Projects</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../Other/aboutDrL.html">
+ <span class="dropdown-text">About Dr.&nbsp;L</span></a>
+  </li>  
+    </ul>
+  </li>
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -287,47 +293,25 @@ window.Quarto = {
   <li><a href="#introduction-to-repeated-measures-anova" id="toc-introduction-to-repeated-measures-anova" class="nav-link active" data-scroll-target="#introduction-to-repeated-measures-anova">Introduction to Repeated Measures ANOVA</a>
   <ul class="collapse">
   <li><a href="#objectives" id="toc-objectives" class="nav-link" data-scroll-target="#objectives">Objectives</a></li>
-  <li><a href="#definition-and-purpose-of-repeated-measures-anova" id="toc-definition-and-purpose-of-repeated-measures-anova" class="nav-link" data-scroll-target="#definition-and-purpose-of-repeated-measures-anova">Definition and Purpose of Repeated Measures ANOVA</a>
+  <li><a href="#definition-and-purpose" id="toc-definition-and-purpose" class="nav-link" data-scroll-target="#definition-and-purpose">Definition and Purpose</a>
   <ul class="collapse">
-  <li><a href="#key-differences-between-repeated-measures-anova-and-one-way-anova" id="toc-key-differences-between-repeated-measures-anova-and-one-way-anova" class="nav-link" data-scroll-target="#key-differences-between-repeated-measures-anova-and-one-way-anova">Key Differences Between Repeated Measures ANOVA and One-Way ANOVA</a></li>
+  <li><a href="#structure-of-a-repeated-measures-design" id="toc-structure-of-a-repeated-measures-design" class="nav-link" data-scroll-target="#structure-of-a-repeated-measures-design">Structure of a Repeated-Measures Design</a></li>
   </ul></li>
-  <li><a href="#understanding-the-structure-of-a-repeated-measures-design" id="toc-understanding-the-structure-of-a-repeated-measures-design" class="nav-link" data-scroll-target="#understanding-the-structure-of-a-repeated-measures-design">Understanding the Structure of a Repeated Measures Design</a>
+  <li><a href="#assumptions-and-sphericity" id="toc-assumptions-and-sphericity" class="nav-link" data-scroll-target="#assumptions-and-sphericity">Assumptions and Sphericity</a>
   <ul class="collapse">
-  <li><a href="#example-structure" id="toc-example-structure" class="nav-link" data-scroll-target="#example-structure">Example Structure</a></li>
+  <li><a href="#mauchlys-test-greenhouse-geisser-correction" id="toc-mauchlys-test-greenhouse-geisser-correction" class="nav-link" data-scroll-target="#mauchlys-test-greenhouse-geisser-correction">Mauchly’s Test &amp; Greenhouse-Geisser Correction</a></li>
   </ul></li>
-  <li><a href="#sphericity-assumption" id="toc-sphericity-assumption" class="nav-link" data-scroll-target="#sphericity-assumption">Sphericity Assumption</a>
+  <li><a href="#partitioning-sums-of-squares-f-ratio" id="toc-partitioning-sums-of-squares-f-ratio" class="nav-link" data-scroll-target="#partitioning-sums-of-squares-f-ratio">Partitioning Sums of Squares &amp; <span class="math inline">\(F\)</span>-Ratio</a>
   <ul class="collapse">
-  <li><a href="#greenhouse-geisser-correction" id="toc-greenhouse-geisser-correction" class="nav-link" data-scroll-target="#greenhouse-geisser-correction">Greenhouse-Geisser Correction</a></li>
+  <li><a href="#mean-squares-and-f-ratio" id="toc-mean-squares-and-f-ratio" class="nav-link" data-scroll-target="#mean-squares-and-f-ratio">Mean Squares and <span class="math inline">\(F\)</span>-Ratio</a></li>
+  <li><a href="#hypotheses-effect-size" id="toc-hypotheses-effect-size" class="nav-link" data-scroll-target="#hypotheses-effect-size">Hypotheses &amp; Effect Size</a></li>
   </ul></li>
-  <li><a href="#calculation-of-ss-sum-of-squares-and-ms-mean-squares" id="toc-calculation-of-ss-sum-of-squares-and-ms-mean-squares" class="nav-link" data-scroll-target="#calculation-of-ss-sum-of-squares-and-ms-mean-squares">Calculation of SS (Sum of Squares) and MS (Mean Squares)</a>
+  <li><a href="#post-hoc-analysis" id="toc-post-hoc-analysis" class="nav-link" data-scroll-target="#post-hoc-analysis">Post-Hoc Analysis</a></li>
+  <li><a href="#worked-example-in-r" id="toc-worked-example-in-r" class="nav-link" data-scroll-target="#worked-example-in-r">Worked Example in R</a>
   <ul class="collapse">
-  <li><a href="#sum-of-squares" id="toc-sum-of-squares" class="nav-link" data-scroll-target="#sum-of-squares">Sum of Squares</a></li>
-  <li><a href="#mean-squares" id="toc-mean-squares" class="nav-link" data-scroll-target="#mean-squares">Mean Squares</a></li>
-  </ul></li>
-  <li><a href="#hypothesis-testing-for-main-effects-and-interaction" id="toc-hypothesis-testing-for-main-effects-and-interaction" class="nav-link" data-scroll-target="#hypothesis-testing-for-main-effects-and-interaction">Hypothesis Testing for Main Effects and Interaction</a>
-  <ul class="collapse">
-  <li><a href="#hypotheses" id="toc-hypotheses" class="nav-link" data-scroll-target="#hypotheses">Hypotheses</a></li>
-  <li><a href="#f-ratio-calculations" id="toc-f-ratio-calculations" class="nav-link" data-scroll-target="#f-ratio-calculations">F-Ratio Calculations</a></li>
-  <li><a href="#interpretation" id="toc-interpretation" class="nav-link" data-scroll-target="#interpretation">Interpretation</a></li>
-  </ul></li>
-  <li><a href="#effect-sizes-and-significance" id="toc-effect-sizes-and-significance" class="nav-link" data-scroll-target="#effect-sizes-and-significance">Effect Sizes and Significance</a>
-  <ul class="collapse">
-  <li><a href="#eta-squared-2" id="toc-eta-squared-2" class="nav-link" data-scroll-target="#eta-squared-2">Eta Squared (( ^2 ))</a></li>
-  </ul></li>
-  <li><a href="#bonferroni-correction" id="toc-bonferroni-correction" class="nav-link" data-scroll-target="#bonferroni-correction">Bonferroni Correction</a>
-  <ul class="collapse">
-  <li><a href="#formula" id="toc-formula" class="nav-link" data-scroll-target="#formula">Formula</a></li>
-  </ul></li>
-  <li><a href="#checking-assumptions-of-repeated-measures-anova" id="toc-checking-assumptions-of-repeated-measures-anova" class="nav-link" data-scroll-target="#checking-assumptions-of-repeated-measures-anova">Checking Assumptions of Repeated Measures ANOVA</a>
-  <ul class="collapse">
-  <li><a href="#sphericity" id="toc-sphericity" class="nav-link" data-scroll-target="#sphericity">Sphericity</a></li>
-  <li><a href="#normality" id="toc-normality" class="nav-link" data-scroll-target="#normality">Normality</a></li>
-  <li><a href="#homogeneity-of-variances" id="toc-homogeneity-of-variances" class="nav-link" data-scroll-target="#homogeneity-of-variances">Homogeneity of Variances</a></li>
-  </ul></li>
-  <li><a href="#examples-of-repeated-measures-anova-in-nursing-research" id="toc-examples-of-repeated-measures-anova-in-nursing-research" class="nav-link" data-scroll-target="#examples-of-repeated-measures-anova-in-nursing-research">Examples of Repeated Measures ANOVA in Nursing Research</a>
-  <ul class="collapse">
-  <li><a href="#example-1-evaluating-blood-pressure-changes-over-time" id="toc-example-1-evaluating-blood-pressure-changes-over-time" class="nav-link" data-scroll-target="#example-1-evaluating-blood-pressure-changes-over-time">Example 1: Evaluating Blood Pressure Changes Over Time</a></li>
-  <li><a href="#example-2-evaluating-cognitive-function-changes-over-multiple-sessions" id="toc-example-2-evaluating-cognitive-function-changes-over-multiple-sessions" class="nav-link" data-scroll-target="#example-2-evaluating-cognitive-function-changes-over-multiple-sessions">Example 2: Evaluating Cognitive Function Changes Over Multiple Sessions</a></li>
+  <li><a href="#example-1-blood-pressure-changes-over-a-3-week-intervention-rm_ex.csv" id="toc-example-1-blood-pressure-changes-over-a-3-week-intervention-rm_ex.csv" class="nav-link" data-scroll-target="#example-1-blood-pressure-changes-over-a-3-week-intervention-rm_ex.csv">Example 1: Blood Pressure Changes Over a 3-Week Intervention (<code>rm_ex.csv</code>)</a></li>
+  <li><a href="#checking-sphericity-with-ezezanova" id="toc-checking-sphericity-with-ezezanova" class="nav-link" data-scroll-target="#checking-sphericity-with-ezezanova">Checking Sphericity with <code>ez::ezANOVA()</code></a></li>
+  <li><a href="#example-2-cognitive-scores-across-four-training-sessions-rm_ex2.csv" id="toc-example-2-cognitive-scores-across-four-training-sessions-rm_ex2.csv" class="nav-link" data-scroll-target="#example-2-cognitive-scores-across-four-training-sessions-rm_ex2.csv">Example 2: Cognitive Scores Across Four Training Sessions (<code>rm_ex2.csv</code>)</a></li>
   </ul></li>
   </ul></li>
   </ul>
@@ -367,217 +351,185 @@ window.Quarto = {
 <section id="objectives" class="level2">
 <h2 class="anchored" data-anchor-id="objectives">Objectives</h2>
 <ul>
-<li>Understand the fundamentals of Repeated Measures ANOVA</li>
-<li>Learn the definition and purpose of Repeated Measures ANOVA</li>
-<li>Identify the key differences between Repeated Measures ANOVA and One-Way ANOVA</li>
-<li>Understand the structure of a Repeated Measures design</li>
-<li>Recognize within-subjects factors and levels</li>
-<li>Comprehend the sphericity assumption</li>
-<li>Understand the Greenhouse-Geisser correction</li>
-<li>Calculate Sum of Squares (SS) and Mean Squares (MS)</li>
-<li>Conduct hypothesis testing for main effects and interaction</li>
-<li>Measure effect sizes and significance</li>
-<li>Interpret main effects and interaction</li>
-<li>Apply the Bonferroni correction</li>
-<li>Check the assumptions of Repeated Measures ANOVA</li>
-<li>Explore examples of Repeated Measures ANOVA in nursing research</li>
+<li>Understand when to use Repeated-Measures ANOVA instead of independent-groups One-Way ANOVA</li>
+<li>Structure long-format repeated-measures data properly in R (converting <code>Subject</code> to a factor!)</li>
+<li>Understand <strong>sphericity</strong>, Mauchly’s test, and the Greenhouse-Geisser correction</li>
+<li>Partition sums of squares accurately (<span class="math inline">\(SST = SS_{\text{subjects}} + SS_{\text{time}} + SS_{\text{error}}\)</span>)</li>
+<li>Visualize repeated-measures data (boxplots &amp; spaghetti plots), fit models using <code>aov(... + Error(Subject/Time))</code> and <code>ez::ezANOVA()</code>, and conduct Bonferroni-adjusted paired post-hoc tests</li>
 </ul>
 </section>
-<section id="definition-and-purpose-of-repeated-measures-anova" class="level2">
-<h2 class="anchored" data-anchor-id="definition-and-purpose-of-repeated-measures-anova">Definition and Purpose of Repeated Measures ANOVA</h2>
-<p>Repeated Measures ANOVA is a statistical test used to examine the changes in a continuous dependent variable across multiple measurements over time or under different conditions. It is an extension of <a href="../Lectures/introduction-to-anova.html">One-Way ANOVA</a> but accounts for the correlation between repeated measures on the same subjects.</p>
-<section id="key-differences-between-repeated-measures-anova-and-one-way-anova" class="level3">
-<h3 class="anchored" data-anchor-id="key-differences-between-repeated-measures-anova-and-one-way-anova">Key Differences Between Repeated Measures ANOVA and One-Way ANOVA</h3>
+<section id="definition-and-purpose" class="level2">
+<h2 class="anchored" data-anchor-id="definition-and-purpose">Definition and Purpose</h2>
+<p>Repeated-Measures ANOVA examines changes in a <strong>continuous dependent variable</strong> measured repeatedly on the <strong>same subjects</strong> across multiple time points or conditions. Unlike <a href="../Lectures/introduction-to-anova.html">One-Way ANOVA</a>, it separates out subject-to-subject baseline variability, accounting for the correlation among measurements from the same individual and increasing statistical power.</p>
+<section id="structure-of-a-repeated-measures-design" class="level3">
+<h3 class="anchored" data-anchor-id="structure-of-a-repeated-measures-design">Structure of a Repeated-Measures Design</h3>
 <ul>
-<li><strong>One-Way ANOVA:</strong> Evaluates the effect of a single independent variable on a continuous outcome.</li>
-<li><strong>Repeated Measures ANOVA:</strong> Evaluates the effect of a single or multiple within-subject factors over time, accounting for the correlation between repeated measurements.</li>
+<li><strong>Within-Subjects Factor:</strong> The variable representing repeated time points or conditions (e.g., <code>Time</code>: <code>Baseline</code>, <code>Week1</code>, <code>Week3</code>).</li>
+<li><strong>Subject Identifier (<code>Subject</code>):</strong> A categorical ID (<code>as.factor(Subject)</code>) telling R which rows belong to the same person. <strong>Never leave <code>Subject</code> as numeric</strong> — if numeric, R treats ID numbers as a continuous predictor rather than a grouping factor!</li>
 </ul>
 </section>
 </section>
-<section id="understanding-the-structure-of-a-repeated-measures-design" class="level2">
-<h2 class="anchored" data-anchor-id="understanding-the-structure-of-a-repeated-measures-design">Understanding the Structure of a Repeated Measures Design</h2>
-<p>In a Repeated Measures design, each participant is measured multiple times under different conditions or over time. The design includes: - <strong>Within-Subjects Factors:</strong> Variables measured repeatedly on the same subjects. - <strong>Levels:</strong> The different conditions or time points for each within-subjects factor.</p>
-<section id="example-structure" class="level3">
-<h3 class="anchored" data-anchor-id="example-structure">Example Structure</h3>
+<section id="assumptions-and-sphericity" class="level2">
+<h2 class="anchored" data-anchor-id="assumptions-and-sphericity">Assumptions and Sphericity</h2>
+<ol type="1">
+<li><strong>Normality of residuals</strong> at each time point / within-subject differences (checked via Q-Q plots or Shapiro-Wilk tests).</li>
+<li><strong>No extreme outliers</strong> in within-subject differences.</li>
+<li><strong>Sphericity:</strong> The variances of the pairwise differences between all combinations of time points/conditions are equal (e.g., <span class="math inline">\(\text{Var}(Y_{\text{Week1}} - Y_{\text{Baseline}}) = \text{Var}(Y_{\text{Week3}} - Y_{\text{Baseline}}) = \text{Var}(Y_{\text{Week3}} - Y_{\text{Week1}})\)</span>). Note: sphericity is automatically satisfied when there are only 2 time points (which reduces to a paired t-test).</li>
+</ol>
+<section id="mauchlys-test-greenhouse-geisser-correction" class="level3">
+<h3 class="anchored" data-anchor-id="mauchlys-test-greenhouse-geisser-correction">Mauchly’s Test &amp; Greenhouse-Geisser Correction</h3>
 <ul>
-<li><strong>Within-Subjects Factor:</strong> Time</li>
-<li><strong>Levels:</strong> Baseline, Week 1, Week 2, Week 3</li>
+<li><strong>Mauchly’s Test of Sphericity</strong> (reported automatically by <code>ez::ezANOVA()</code>) tests whether sphericity holds.</li>
+<li>If Mauchly’s test is <strong>significant (<span class="math inline">\(p &lt; 0.05\)</span>)</strong>, sphericity is violated, which inflates Type I error. Apply the <strong>Greenhouse-Geisser</strong> (or Huynh-Feldt) correction, which scales down the degrees of freedom using <span class="math inline">\(\epsilon\)</span> to produce a more conservative, accurate <span class="math inline">\(p\)</span>-value.</li>
 </ul>
 </section>
 </section>
-<section id="sphericity-assumption" class="level2">
-<h2 class="anchored" data-anchor-id="sphericity-assumption">Sphericity Assumption</h2>
-<p>Sphericity refers to the assumption that the variances of the differences between all combinations of related groups are equal. If violated, it can lead to biased F-statistics and increased Type I errors.</p>
-<section id="greenhouse-geisser-correction" class="level3">
-<h3 class="anchored" data-anchor-id="greenhouse-geisser-correction">Greenhouse-Geisser Correction</h3>
-<p>The Greenhouse-Geisser correction adjusts the degrees of freedom to correct for violations of sphericity, providing a more conservative estimate.</p>
-</section>
-</section>
-<section id="calculation-of-ss-sum-of-squares-and-ms-mean-squares" class="level2">
-<h2 class="anchored" data-anchor-id="calculation-of-ss-sum-of-squares-and-ms-mean-squares">Calculation of SS (Sum of Squares) and MS (Mean Squares)</h2>
-<section id="sum-of-squares" class="level3">
-<h3 class="anchored" data-anchor-id="sum-of-squares">Sum of Squares</h3>
+<section id="partitioning-sums-of-squares-f-ratio" class="level2">
+<h2 class="anchored" data-anchor-id="partitioning-sums-of-squares-f-ratio">Partitioning Sums of Squares &amp; <span class="math inline">\(F\)</span>-Ratio</h2>
+<p>For <span class="math inline">\(n\)</span> subjects measured across <span class="math inline">\(t\)</span> time points/conditions (<span class="math inline">\(N = n \times t\)</span> total observations):</p>
+<p><span class="math display">\[SST = SS_{\text{subjects}} + SS_{\text{within}}, \qquad SS_{\text{within}} = SS_{\text{time}} + SS_{\text{error}}\]</span></p>
 <ul>
-<li><p><strong>Total Sum of Squares (SST):</strong> <span class="math display">\[
-SST = \sum_{i=1}^{n} \sum_{j=1}^{t} (Y_{ij} - \bar{Y})^2
-\]</span> where ( Y_{ij} ) is each individual observation, and ( {Y} ) is the overall mean.</p></li>
-<li><p><strong>Sum of Squares Within (SSW):</strong> <span class="math display">\[
-SSW = \sum_{i=1}^{n} \sum_{j=1}^{t} (Y_{ij} - \bar{Y}_{i\cdot})^2
-\]</span> where ( {Y}_{i} ) is the mean of all measurements for subject ( i ).</p></li>
-<li><p><strong>Sum of Squares Between (SSB):</strong> <span class="math display">\[
-SSB = \sum_{j=1}^{t} n_j (\bar{Y}_{\cdot j} - \bar{Y})^2
-\]</span> where ( {Y}_{j} ) is the mean for level ( j ), and ( n_j ) is the number of observations at level ( j ).</p></li>
+<li><strong>Total Sum of Squares (<span class="math inline">\(SST\)</span>):</strong> <span class="math display">\[SST = \sum_{i=1}^{n} \sum_{j=1}^{t} (Y_{ij} - \bar{Y})^2\]</span></li>
+<li><strong>Within-Subjects Total (<span class="math inline">\(SS_{\text{within}}\)</span>):</strong> <span class="math display">\[SS_{\text{within}} = \sum_{i=1}^{n} \sum_{j=1}^{t} (Y_{ij} - \bar{Y}_{i\cdot})^2\]</span> where <span class="math inline">\(\bar{Y}_{i\cdot}\)</span> is the mean across all measurements for subject <span class="math inline">\(i\)</span>.</li>
+<li><strong>Time / Condition Effect (<span class="math inline">\(SS_{\text{time}}\)</span>):</strong> <span class="math display">\[SS_{\text{time}} = \sum_{j=1}^{t} n (\bar{Y}_{\cdot j} - \bar{Y})^2\]</span> where <span class="math inline">\(\bar{Y}_{\cdot j}\)</span> is the mean at time point <span class="math inline">\(j\)</span>.</li>
+<li><strong>Residual Error (<span class="math inline">\(SS_{\text{error}}\)</span>):</strong> <span class="math display">\[SS_{\text{error}} = SS_{\text{within}} - SS_{\text{time}} = \sum_{i=1}^{n} \sum_{j=1}^{t} (Y_{ij} - \bar{Y}_{i\cdot} - \bar{Y}_{\cdot j} + \bar{Y})^2\]</span></li>
 </ul>
+<section id="mean-squares-and-f-ratio" class="level3">
+<h3 class="anchored" data-anchor-id="mean-squares-and-f-ratio">Mean Squares and <span class="math inline">\(F\)</span>-Ratio</h3>
+<p><span class="math display">\[MS_{\text{time}} = \frac{SS_{\text{time}}}{t - 1}, \qquad MS_{\text{error}} = \frac{SS_{\text{error}}}{(n - 1)(t - 1)}, \qquad F = \frac{MS_{\text{time}}}{MS_{\text{error}}}\]</span></p>
 </section>
-<section id="mean-squares" class="level3">
-<h3 class="anchored" data-anchor-id="mean-squares">Mean Squares</h3>
+<section id="hypotheses-effect-size" class="level3">
+<h3 class="anchored" data-anchor-id="hypotheses-effect-size">Hypotheses &amp; Effect Size</h3>
 <ul>
-<li><p><strong>Mean Square Within (MSW):</strong> <span class="math display">\[
-MSW = \frac{SSW}{(n - 1)(t - 1)}
-\]</span></p></li>
-<li><p><strong>Mean Square Between (MSB):</strong> <span class="math display">\[
-MSB = \frac{SSB}{t - 1}
-\]</span></p></li>
+<li><span class="math inline">\(H_0\)</span>: Mean outcomes are equal across all time points (<span class="math inline">\(\mu_1 = \mu_2 = \dots = \mu_t\)</span>).</li>
+<li><span class="math inline">\(H_1\)</span>: At least one time point mean differs from the others.</li>
+<li><strong>Partial Eta-Squared (<span class="math inline">\(\eta_p^2\)</span>):</strong> <span class="math inline">\(\eta_p^2 = \dfrac{SS_{\text{time}}}{SS_{\text{time}} + SS_{\text{error}}}\)</span> (note: <code>ez::ezANOVA()</code> reports <strong>generalized eta-squared</strong>, <code>ges</code>, which includes subject variability in the denominator for comparability across designs).</li>
 </ul>
 </section>
 </section>
-<section id="hypothesis-testing-for-main-effects-and-interaction" class="level2">
-<h2 class="anchored" data-anchor-id="hypothesis-testing-for-main-effects-and-interaction">Hypothesis Testing for Main Effects and Interaction</h2>
-<section id="hypotheses" class="level3">
-<h3 class="anchored" data-anchor-id="hypotheses">Hypotheses</h3>
-<ul>
-<li><strong>Main Effect of Within-Subjects Factor:</strong>
-<ul>
-<li>Null Hypothesis (( H_0 )): No difference in the means across levels.</li>
-<li>Alternative Hypothesis (( H_1 )): At least one level has a different mean.</li>
-</ul></li>
-<li><strong>Interaction Effect:</strong>
-<ul>
-<li>Null Hypothesis (( H_0 )): No interaction between within-subjects factors.</li>
-<li>Alternative Hypothesis (( H_1 )): An interaction exists between factors.</li>
-</ul></li>
-</ul>
-</section>
-<section id="f-ratio-calculations" class="level3">
-<h3 class="anchored" data-anchor-id="f-ratio-calculations">F-Ratio Calculations</h3>
-<ul>
-<li><strong>Main Effect of Within-Subjects Factor:</strong> <span class="math display">\[
-F = \frac{MSB}{MSW}
-\]</span></li>
-</ul>
-</section>
-<section id="interpretation" class="level3">
-<h3 class="anchored" data-anchor-id="interpretation">Interpretation</h3>
-<ul>
-<li>Compare the F-ratio to the critical value from the F-distribution.</li>
-<li>If the calculated F-ratio is greater than the critical value, reject the null hypothesis.</li>
-</ul>
-</section>
-</section>
-<section id="effect-sizes-and-significance" class="level2">
-<h2 class="anchored" data-anchor-id="effect-sizes-and-significance">Effect Sizes and Significance</h2>
-<section id="eta-squared-2" class="level3">
-<h3 class="anchored" data-anchor-id="eta-squared-2">Eta Squared (( ^2 ))</h3>
-<p>Represents the proportion of the total variance explained by the within-subjects factor.</p>
-<ul>
-<li><strong>Within-Subjects Factor:</strong> <span class="math display">\[
-\eta^2 = \frac{SSB}{SST}
-\]</span></li>
-</ul>
-</section>
-</section>
-<section id="bonferroni-correction" class="level2">
-<h2 class="anchored" data-anchor-id="bonferroni-correction">Bonferroni Correction</h2>
-<p>A post-hoc correction used to reduce Type I errors when multiple comparisons are made. When conducting multiple tests, the risk of a false positive (Type I error) increases significantly. For a detailed explanation of why this happens, see the section on <a href="../Lectures/introduction-to-anova.html#the-problem-of-multiple-comparisons">The Problem of Multiple Comparisons</a> in the ANOVA lecture.</p>
-<section id="formula" class="level3">
-<h3 class="anchored" data-anchor-id="formula">Formula</h3>
-<p><span class="math display">\[
-\alpha_{\text{corrected}} = \frac{\alpha}{m}
-\]</span> where ( m ) is the number of comparisons.</p>
-</section>
-</section>
-<section id="checking-assumptions-of-repeated-measures-anova" class="level2">
-<h2 class="anchored" data-anchor-id="checking-assumptions-of-repeated-measures-anova">Checking Assumptions of Repeated Measures ANOVA</h2>
-<section id="sphericity" class="level3">
-<h3 class="anchored" data-anchor-id="sphericity">Sphericity</h3>
-<ul>
-<li>Use Mauchly’s test to check the assumption of sphericity.</li>
-</ul>
-</section>
-<section id="normality" class="level3">
-<h3 class="anchored" data-anchor-id="normality">Normality</h3>
-<ul>
-<li>Use Q-Q plots to check the normality of residuals.</li>
-</ul>
-</section>
-<section id="homogeneity-of-variances" class="level3">
-<h3 class="anchored" data-anchor-id="homogeneity-of-variances">Homogeneity of Variances</h3>
-<ul>
-<li>Ensure variances are approximately equal across conditions.</li>
-</ul>
-</section>
-</section>
-<section id="examples-of-repeated-measures-anova-in-nursing-research" class="level2">
-<h2 class="anchored" data-anchor-id="examples-of-repeated-measures-anova-in-nursing-research">Examples of Repeated Measures ANOVA in Nursing Research</h2>
-<section id="example-1-evaluating-blood-pressure-changes-over-time" class="level3">
-<h3 class="anchored" data-anchor-id="example-1-evaluating-blood-pressure-changes-over-time">Example 1: Evaluating Blood Pressure Changes Over Time</h3>
-<ul>
-<li><strong>Research Question:</strong> How does blood pressure change over a 3-week intervention period?</li>
-<li><strong>Within-Subjects Factor:</strong> Time</li>
-<li><strong>Levels:</strong> Baseline, Week 1, Week 3</li>
-<li><strong>Response Variable:</strong> Blood Pressure</li>
-</ul>
-<p><a href="rm_ex.csv" download="">download example data (CSV)</a></p>
+<section id="post-hoc-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="post-hoc-analysis">Post-Hoc Analysis</h2>
+<p>When the omnibus Repeated-Measures <span class="math inline">\(F\)</span>-test is significant, run <strong>paired pairwise t-tests</strong> with a <strong>Bonferroni adjustment</strong> to control the family-wise Type I error rate (see <a href="../Lectures/introduction-to-anova.html#the-problem-of-multiple-comparisons">The Problem of Multiple Comparisons</a>):</p>
+<p><span class="math display">\[\alpha_{\text{corrected}} = \frac{\alpha}{m}\]</span></p>
+<p>where <span class="math inline">\(m\)</span> is the number of pairwise comparisons (e.g., for 3 time points, <span class="math inline">\(m = 3\)</span>). In R:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example in R</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulated data</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">Subject =</span> <span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">20</span>, <span class="at">each =</span> <span class="dv">3</span>),</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">Time =</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Baseline"</span>, <span class="st">"Week1"</span>, <span class="st">"Week3"</span>), <span class="at">times =</span> <span class="dv">20</span>)),</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">BP =</span> <span class="fu">rnorm</span>(<span class="dv">60</span>, <span class="at">mean =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="dv">120</span>, <span class="dv">115</span>, <span class="dv">110</span>), <span class="at">each =</span> <span class="dv">20</span>), <span class="at">sd =</span> <span class="dv">10</span>)</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Repeated Measures ANOVA</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"ez"</span>)</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ez)</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>anova_results <span class="ot">&lt;-</span> <span class="fu">ezANOVA</span>(</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> data,</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">dv =</span> BP,</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">wid =</span> Subject,</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">within =</span> Time</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(anova_results)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">pairwise.t.test</span>(rm_data<span class="sc">$</span>BP, rm_data<span class="sc">$</span>Time, <span class="at">paired =</span> <span class="cn">TRUE</span>, <span class="at">p.adjust.method =</span> <span class="st">"bonferroni"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<blockquote class="blockquote">
+<p><strong>💡 R Tip:</strong> Always include <code>paired = TRUE</code> for repeated-measures post-hoc tests (and ensure rows are ordered consistently by <code>Subject</code> within each <code>Time</code> level).</p>
+</blockquote>
+</section>
+<section id="worked-example-in-r" class="level2">
+<h2 class="anchored" data-anchor-id="worked-example-in-r">Worked Example in R</h2>
+<section id="example-1-blood-pressure-changes-over-a-3-week-intervention-rm_ex.csv" class="level3">
+<h3 class="anchored" data-anchor-id="example-1-blood-pressure-changes-over-a-3-week-intervention-rm_ex.csv">Example 1: Blood Pressure Changes Over a 3-Week Intervention (<code>rm_ex.csv</code>)</h3>
+<p>20 hypertensive patients have systolic blood pressure (<code>BP</code>) measured at <code>Baseline</code>, <code>Week1</code>, and <code>Week3</code>.</p>
+<p><a href="../course_data/rm_ex.csv" download="rm_ex.csv" class="btn btn-success">Download Example 1 Data (rm_ex.csv)</a></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Load data and set factors properly</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>rm_data <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"../course_data/rm_ex.csv"</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>rm_data<span class="sc">$</span>Subject <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(rm_data<span class="sc">$</span>Subject)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>rm_data<span class="sc">$</span>Time <span class="ot">&lt;-</span> <span class="fu">factor</span>(rm_data<span class="sc">$</span>Time, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Baseline"</span>, <span class="st">"Week1"</span>, <span class="st">"Week3"</span>))</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(rm_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>'data.frame':   60 obs. of  3 variables:
+ $ Subject: Factor w/ 20 levels "1","2","3","4",..: 1 1 1 2 2 2 3 3 3 4 ...
+ $ Time   : Factor w/ 3 levels "Baseline","Week1",..: 1 2 3 1 2 3 1 2 3 1 ...
+ $ BP     : num  138 125 117 129 131 ...</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">aggregate</span>(BP <span class="sc">~</span> Time, <span class="at">data =</span> rm_data, <span class="at">FUN =</span> <span class="cf">function</span>(x) <span class="fu">c</span>(<span class="at">Mean =</span> <span class="fu">round</span>(<span class="fu">mean</span>(x), <span class="dv">1</span>), <span class="at">SD =</span> <span class="fu">round</span>(<span class="fu">sd</span>(x), <span class="dv">1</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>      Time BP.Mean BP.SD
+1 Baseline   139.2  10.2
+2    Week1   130.7  11.0
+3    Week3   124.3   8.0</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Visualize: Boxplot + Spaghetti Plot (individual patient trajectories)</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(BP <span class="sc">~</span> Time, <span class="at">data =</span> rm_data,</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">main =</span> <span class="st">"Systolic BP Across Time"</span>,</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">"Time Point"</span>, <span class="at">ylab =</span> <span class="st">"Systolic BP (mmHg)"</span>,</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"lightcoral"</span>, <span class="st">"khaki"</span>, <span class="st">"lightgreen"</span>))</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="fu">interaction.plot</span>(</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">x.factor =</span> rm_data<span class="sc">$</span>Time,</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">trace.factor =</span> rm_data<span class="sc">$</span>Subject,</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">response =</span> rm_data<span class="sc">$</span>BP,</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">legend =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">col =</span> <span class="fu">rgb</span>(<span class="fl">0.2</span>, <span class="fl">0.4</span>, <span class="fl">0.7</span>, <span class="fl">0.45</span>),</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">lty =</span> <span class="dv">1</span>,</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlab =</span> <span class="st">"Time Point"</span>, <span class="at">ylab =</span> <span class="st">"Systolic BP (mmHg)"</span>,</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">main =</span> <span class="st">"Spaghetti Plot (Individual Patients)"</span></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="introduction-to-repeated-measures-anova_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Fit Repeated-Measures ANOVA in base R using Error(Subject/Time)</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>rm_model <span class="ot">&lt;-</span> <span class="fu">aov</span>(BP <span class="sc">~</span> Time <span class="sc">+</span> <span class="fu">Error</span>(Subject<span class="sc">/</span>Time), <span class="at">data =</span> rm_data)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(rm_model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Error: Subject
+          Df Sum Sq Mean Sq F value Pr(&gt;F)
+Residuals 19   4861   255.8               
+
+Error: Subject:Time
+          Df Sum Sq Mean Sq F value   Pr(&gt;F)    
+Time       2 2232.3  1116.1   66.49 3.89e-13 ***
+Residuals 38  637.9    16.8                     
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Post-hoc paired comparisons with Bonferroni correction</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pairwise.t.test</span>(rm_data<span class="sc">$</span>BP, rm_data<span class="sc">$</span>Time, <span class="at">paired =</span> <span class="cn">TRUE</span>, <span class="at">p.adjust.method =</span> <span class="st">"bonferroni"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Pairwise comparisons using paired t tests 
+
+data:  rm_data$BP and rm_data$Time 
+
+      Baseline Week1  
+Week1 2.4e-05  -      
+Week3 3.3e-09  4.4e-05
+
+P value adjustment method: bonferroni </code></pre>
+</div>
 </div>
 </section>
-<section id="example-2-evaluating-cognitive-function-changes-over-multiple-sessions" class="level3">
-<h3 class="anchored" data-anchor-id="example-2-evaluating-cognitive-function-changes-over-multiple-sessions">Example 2: Evaluating Cognitive Function Changes Over Multiple Sessions</h3>
-<ul>
-<li><strong>Research Question:</strong> How does cognitive function change across four training sessions?</li>
-<li><strong>Within-Subjects Factor:</strong> Session</li>
-<li><strong>Levels:</strong> Session 1, Session 2, Session 3, Session 4</li>
-<li><strong>Response Variable:</strong> Cognitive Function Score</li>
-</ul>
-<p><a href="rm_ex2.csv" download="">download example 2 data (CSV)</a></p>
+<section id="checking-sphericity-with-ezezanova" class="level3">
+<h3 class="anchored" data-anchor-id="checking-sphericity-with-ezezanova">Checking Sphericity with <code>ez::ezANOVA()</code></h3>
+<p>If you have the <code>ez</code> package installed (run <code>install.packages("ez")</code> once in your Console), <code>ezANOVA()</code> returns the ANOVA table, <strong>Mauchly’s Test for Sphericity</strong>, and <strong>Greenhouse-Geisser / Huynh-Feldt corrected <span class="math inline">\(p\)</span>-values</strong> in one call:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example in R</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulated data</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">456</span>)</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>data2 <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">Subject =</span> <span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">15</span>, <span class="at">each =</span> <span class="dv">4</span>),</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">Session =</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Session1"</span>, <span class="st">"Session2"</span>, <span class="st">"Session3"</span>, <span class="st">"Session4"</span>), <span class="at">times =</span> <span class="dv">15</span>)),</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">Score =</span> <span class="fu">rnorm</span>(<span class="dv">60</span>, <span class="at">mean =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="dv">80</span>, <span class="dv">85</span>, <span class="dv">90</span>, <span class="dv">95</span>), <span class="at">each =</span> <span class="dv">15</span>), <span class="at">sd =</span> <span class="dv">5</span>)</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Repeated Measures ANOVA</span></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ez)</span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>anova_results2 <span class="ot">&lt;-</span> <span class="fu">ezANOVA</span>(</span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> data2,</span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">dv =</span> Score,</span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">wid =</span> Subject,</span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">within =</span> Session</span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(anova_results2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ez)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>ez_results <span class="ot">&lt;-</span> <span class="fu">ezANOVA</span>(</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> rm_data,</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">dv =</span> BP,</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">wid =</span> Subject,</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">within =</span> Time</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(ez_results)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="example-2-cognitive-scores-across-four-training-sessions-rm_ex2.csv" class="level3">
+<h3 class="anchored" data-anchor-id="example-2-cognitive-scores-across-four-training-sessions-rm_ex2.csv">Example 2: Cognitive Scores Across Four Training Sessions (<code>rm_ex2.csv</code>)</h3>
+<p>15 participants complete a cognitive assessment across <code>Session1</code>, <code>Session2</code>, <code>Session3</code>, and <code>Session4</code>.</p>
+<p><a href="../course_data/rm_ex2.csv" download="rm_ex2.csv" class="btn btn-success">Download Example 2 Data (rm_ex2.csv)</a></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>rm_data2 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"../course_data/rm_ex2.csv"</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>rm_data2<span class="sc">$</span>Subject <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(rm_data2<span class="sc">$</span>Subject)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>rm_data2<span class="sc">$</span>Session <span class="ot">&lt;-</span> <span class="fu">factor</span>(rm_data2<span class="sc">$</span>Session,</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>                           <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Session1"</span>, <span class="st">"Session2"</span>, <span class="st">"Session3"</span>, <span class="st">"Session4"</span>))</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>rm_model2 <span class="ot">&lt;-</span> <span class="fu">aov</span>(Score <span class="sc">~</span> Session <span class="sc">+</span> <span class="fu">Error</span>(Subject<span class="sc">/</span>Session), <span class="at">data =</span> rm_data2)</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(rm_model2)</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="fu">pairwise.t.test</span>(rm_data2<span class="sc">$</span>Score, rm_data2<span class="sc">$</span>Session, <span class="at">paired =</span> <span class="cn">TRUE</span>, <span class="at">p.adjust.method =</span> <span class="st">"bonferroni"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 
 
@@ -1039,243 +991,165 @@ F = \frac{MSB}{MSW}
     }
   });
   </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Introduction to Repeated Measures ANOVA"</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "Dr. Joshua Lambert"</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co">  html:</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co">    toc: true</span></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co">    toc-title: "Table of Contents"</span></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co">    code-fold: false</span></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co">    code-tools: true</span></span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co">    css: ../styles.css</span></span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="an">editor:</span><span class="co"> </span></span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co">  markdown: </span></span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co">    wrap: 72</span></span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">**Download R Code for this Lecture**</span><span class="co">](code/introduction-to-repeated-measures-anova.R)</span>{ .btn .btn-primary }</span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="fu"># Introduction to Repeated Measures ANOVA</span></span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="fu">## Objectives</span></span>
-<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>Understand the fundamentals of Repeated Measures ANOVA</span>
-<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>Learn the definition and purpose of Repeated Measures ANOVA</span>
-<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>Identify the key differences between Repeated Measures ANOVA and</span>
-<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>    One-Way ANOVA</span>
-<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>Understand the structure of a Repeated Measures design</span>
-<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>Recognize within-subjects factors and levels</span>
-<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>Comprehend the sphericity assumption</span>
-<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>Understand the Greenhouse-Geisser correction</span>
-<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>Calculate Sum of Squares (SS) and Mean Squares (MS)</span>
-<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>Conduct hypothesis testing for main effects and interaction</span>
-<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>Measure effect sizes and significance</span>
-<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>Interpret main effects and interaction</span>
-<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>Apply the Bonferroni correction</span>
-<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>Check the assumptions of Repeated Measures ANOVA</span>
-<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>Explore examples of Repeated Measures ANOVA in nursing research</span>
-<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a><span class="fu">## Definition and Purpose of Repeated Measures ANOVA</span></span>
-<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>Repeated Measures ANOVA is a statistical test used to examine the</span>
-<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>changes in a continuous dependent variable across multiple measurements</span>
-<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>over time or under different conditions. It is an extension of [One-Way</span>
-<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>ANOVA](introduction-to-anova.qmd) but accounts for the correlation between repeated measures on the</span>
-<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>same subjects.</span>
-<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a><span class="fu">### Key Differences Between Repeated Measures ANOVA and One-Way ANOVA</span></span>
-<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**One-Way ANOVA:** Evaluates the effect of a single independent</span>
-<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>    variable on a continuous outcome.</span>
-<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**Repeated Measures ANOVA:** Evaluates the effect of a single or</span>
-<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>    multiple within-subject factors over time, accounting for the</span>
-<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>    correlation between repeated measurements.</span>
-<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a><span class="fu">## Understanding the Structure of a Repeated Measures Design</span></span>
-<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>In a Repeated Measures design, each participant is measured multiple</span>
-<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>times under different conditions or over time. The design includes: -</span>
-<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>**Within-Subjects Factors:** Variables measured repeatedly on the same</span>
-<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>subjects. - **Levels:** The different conditions or time points for each</span>
-<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>within-subjects factor.</span>
-<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a><span class="fu">### Example Structure</span></span>
-<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**Within-Subjects Factor:** Time</span>
-<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**Levels:** Baseline, Week 1, Week 2, Week 3</span>
-<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a><span class="fu">## Sphericity Assumption</span></span>
-<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>Sphericity refers to the assumption that the variances of the</span>
-<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>differences between all combinations of related groups are equal. If</span>
-<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>violated, it can lead to biased F-statistics and increased Type I</span>
-<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>errors.</span>
-<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a><span class="fu">### Greenhouse-Geisser Correction</span></span>
-<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a>The Greenhouse-Geisser correction adjusts the degrees of freedom to</span>
-<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a>correct for violations of sphericity, providing a more conservative</span>
-<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a>estimate.</span>
-<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a><span class="fu">## Calculation of SS (Sum of Squares) and MS (Mean Squares)</span></span>
-<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a><span class="fu">### Sum of Squares</span></span>
-<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**Total Sum of Squares (SST):** $$</span>
-<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a>    SST = \sum_{i=1}^{n} \sum_{j=1}^{t} (Y_{ij} - \bar{Y})^2</span>
-<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a>    $$ where ( Y<span class="sc">\_</span>{ij} ) is each individual observation, and ( \bar{Y} )</span>
-<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a>    is the overall mean.</span>
-<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**Sum of Squares Within (SSW):** $$</span>
-<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a>    SSW = \sum_{i=1}^{n} \sum_{j=1}^{t} (Y_{ij} - \bar{Y}_{i\cdot})^2</span>
-<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a>    $$ where ( \bar{Y}<span class="sc">\_</span>{i\cdot} ) is the mean of all measurements for</span>
-<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a>    subject ( i ).</span>
-<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**Sum of Squares Between (SSB):** $$</span>
-<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a>    SSB = \sum_{j=1}^{t} n_j (\bar{Y}_{\cdot j} - \bar{Y})^2</span>
-<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a>    $$ where ( \bar{Y}<span class="sc">\_</span>{\cdot j} ) is the mean for level ( j ), and (</span>
-<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a>    n_j ) is the number of observations at level ( j ).</span>
-<span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-101"><a href="#cb3-101" aria-hidden="true" tabindex="-1"></a><span class="fu">### Mean Squares</span></span>
-<span id="cb3-102"><a href="#cb3-102" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-103"><a href="#cb3-103" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**Mean Square Within (MSW):** $$</span>
-<span id="cb3-104"><a href="#cb3-104" aria-hidden="true" tabindex="-1"></a>    MSW = \frac{SSW}{(n - 1)(t - 1)}</span>
-<span id="cb3-105"><a href="#cb3-105" aria-hidden="true" tabindex="-1"></a>    $$</span>
-<span id="cb3-106"><a href="#cb3-106" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-107"><a href="#cb3-107" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**Mean Square Between (MSB):** $$</span>
-<span id="cb3-108"><a href="#cb3-108" aria-hidden="true" tabindex="-1"></a>    MSB = \frac{SSB}{t - 1}</span>
-<span id="cb3-109"><a href="#cb3-109" aria-hidden="true" tabindex="-1"></a>    $$</span>
-<span id="cb3-110"><a href="#cb3-110" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-111"><a href="#cb3-111" aria-hidden="true" tabindex="-1"></a><span class="fu">## Hypothesis Testing for Main Effects and Interaction</span></span>
-<span id="cb3-112"><a href="#cb3-112" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-113"><a href="#cb3-113" aria-hidden="true" tabindex="-1"></a><span class="fu">### Hypotheses</span></span>
-<span id="cb3-114"><a href="#cb3-114" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-115"><a href="#cb3-115" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**Main Effect of Within-Subjects Factor:**</span>
-<span id="cb3-116"><a href="#cb3-116" aria-hidden="true" tabindex="-1"></a><span class="ss">    -   </span>Null Hypothesis (( H_0 )): No difference in the means across</span>
-<span id="cb3-117"><a href="#cb3-117" aria-hidden="true" tabindex="-1"></a>        levels.</span>
-<span id="cb3-118"><a href="#cb3-118" aria-hidden="true" tabindex="-1"></a><span class="ss">    -   </span>Alternative Hypothesis (( H_1 )): At least one level has a</span>
-<span id="cb3-119"><a href="#cb3-119" aria-hidden="true" tabindex="-1"></a>        different mean.</span>
-<span id="cb3-120"><a href="#cb3-120" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**Interaction Effect:**</span>
-<span id="cb3-121"><a href="#cb3-121" aria-hidden="true" tabindex="-1"></a><span class="ss">    -   </span>Null Hypothesis (( H_0 )): No interaction between</span>
-<span id="cb3-122"><a href="#cb3-122" aria-hidden="true" tabindex="-1"></a>        within-subjects factors.</span>
-<span id="cb3-123"><a href="#cb3-123" aria-hidden="true" tabindex="-1"></a><span class="ss">    -   </span>Alternative Hypothesis (( H_1 )): An interaction exists between</span>
-<span id="cb3-124"><a href="#cb3-124" aria-hidden="true" tabindex="-1"></a>        factors.</span>
-<span id="cb3-125"><a href="#cb3-125" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-126"><a href="#cb3-126" aria-hidden="true" tabindex="-1"></a><span class="fu">### F-Ratio Calculations</span></span>
-<span id="cb3-127"><a href="#cb3-127" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-128"><a href="#cb3-128" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**Main Effect of Within-Subjects Factor:** $$</span>
-<span id="cb3-129"><a href="#cb3-129" aria-hidden="true" tabindex="-1"></a>    F = \frac{MSB}{MSW}</span>
-<span id="cb3-130"><a href="#cb3-130" aria-hidden="true" tabindex="-1"></a>    $$</span>
-<span id="cb3-131"><a href="#cb3-131" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-132"><a href="#cb3-132" aria-hidden="true" tabindex="-1"></a><span class="fu">### Interpretation</span></span>
-<span id="cb3-133"><a href="#cb3-133" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-134"><a href="#cb3-134" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>Compare the F-ratio to the critical value from the F-distribution.</span>
-<span id="cb3-135"><a href="#cb3-135" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>If the calculated F-ratio is greater than the critical value, reject</span>
-<span id="cb3-136"><a href="#cb3-136" aria-hidden="true" tabindex="-1"></a>    the null hypothesis.</span>
-<span id="cb3-137"><a href="#cb3-137" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-138"><a href="#cb3-138" aria-hidden="true" tabindex="-1"></a><span class="fu">## Effect Sizes and Significance</span></span>
-<span id="cb3-139"><a href="#cb3-139" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-140"><a href="#cb3-140" aria-hidden="true" tabindex="-1"></a><span class="fu">### Eta Squared (( \eta\^2 ))</span></span>
-<span id="cb3-141"><a href="#cb3-141" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-142"><a href="#cb3-142" aria-hidden="true" tabindex="-1"></a>Represents the proportion of the total variance explained by the</span>
-<span id="cb3-143"><a href="#cb3-143" aria-hidden="true" tabindex="-1"></a>within-subjects factor.</span>
-<span id="cb3-144"><a href="#cb3-144" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-145"><a href="#cb3-145" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**Within-Subjects Factor:** $$</span>
-<span id="cb3-146"><a href="#cb3-146" aria-hidden="true" tabindex="-1"></a>    \eta^2 = \frac{SSB}{SST}</span>
-<span id="cb3-147"><a href="#cb3-147" aria-hidden="true" tabindex="-1"></a>    $$</span>
-<span id="cb3-148"><a href="#cb3-148" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-149"><a href="#cb3-149" aria-hidden="true" tabindex="-1"></a><span class="fu">## Bonferroni Correction</span></span>
-<span id="cb3-150"><a href="#cb3-150" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-151"><a href="#cb3-151" aria-hidden="true" tabindex="-1"></a>A post-hoc correction used to reduce Type I errors when multiple</span>
-<span id="cb3-152"><a href="#cb3-152" aria-hidden="true" tabindex="-1"></a>comparisons are made. When conducting multiple tests, the risk of a false positive (Type I error) increases significantly. For a detailed explanation of why this happens, see the section on <span class="co">[</span><span class="ot">The Problem of Multiple Comparisons</span><span class="co">](introduction-to-anova.qmd#the-problem-of-multiple-comparisons)</span> in the ANOVA lecture.</span>
-<span id="cb3-153"><a href="#cb3-153" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-154"><a href="#cb3-154" aria-hidden="true" tabindex="-1"></a><span class="fu">### Formula</span></span>
-<span id="cb3-155"><a href="#cb3-155" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-156"><a href="#cb3-156" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb3-157"><a href="#cb3-157" aria-hidden="true" tabindex="-1"></a>\alpha_{\text{corrected}} = \frac{\alpha}{m}</span>
-<span id="cb3-158"><a href="#cb3-158" aria-hidden="true" tabindex="-1"></a>$$ where ( m ) is the number of comparisons.</span>
-<span id="cb3-159"><a href="#cb3-159" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-160"><a href="#cb3-160" aria-hidden="true" tabindex="-1"></a><span class="fu">## Checking Assumptions of Repeated Measures ANOVA</span></span>
-<span id="cb3-161"><a href="#cb3-161" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-162"><a href="#cb3-162" aria-hidden="true" tabindex="-1"></a><span class="fu">### Sphericity</span></span>
-<span id="cb3-163"><a href="#cb3-163" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-164"><a href="#cb3-164" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>Use Mauchly's test to check the assumption of sphericity.</span>
-<span id="cb3-165"><a href="#cb3-165" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-166"><a href="#cb3-166" aria-hidden="true" tabindex="-1"></a><span class="fu">### Normality</span></span>
-<span id="cb3-167"><a href="#cb3-167" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-168"><a href="#cb3-168" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>Use Q-Q plots to check the normality of residuals.</span>
-<span id="cb3-169"><a href="#cb3-169" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-170"><a href="#cb3-170" aria-hidden="true" tabindex="-1"></a><span class="fu">### Homogeneity of Variances</span></span>
-<span id="cb3-171"><a href="#cb3-171" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-172"><a href="#cb3-172" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>Ensure variances are approximately equal across conditions.</span>
-<span id="cb3-173"><a href="#cb3-173" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-174"><a href="#cb3-174" aria-hidden="true" tabindex="-1"></a><span class="fu">## Examples of Repeated Measures ANOVA in Nursing Research</span></span>
-<span id="cb3-175"><a href="#cb3-175" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-176"><a href="#cb3-176" aria-hidden="true" tabindex="-1"></a><span class="fu">### Example 1: Evaluating Blood Pressure Changes Over Time</span></span>
-<span id="cb3-177"><a href="#cb3-177" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-178"><a href="#cb3-178" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**Research Question:** How does blood pressure change over a 3-week</span>
-<span id="cb3-179"><a href="#cb3-179" aria-hidden="true" tabindex="-1"></a>    intervention period?</span>
-<span id="cb3-180"><a href="#cb3-180" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**Within-Subjects Factor:** Time</span>
-<span id="cb3-181"><a href="#cb3-181" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**Levels:** Baseline, Week 1, Week 3</span>
-<span id="cb3-182"><a href="#cb3-182" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**Response Variable:** Blood Pressure</span>
-<span id="cb3-183"><a href="#cb3-183" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-184"><a href="#cb3-184" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">a</span><span class="ot"> href</span><span class="op">=</span><span class="st">"rm_ex.csv"</span><span class="ot"> download</span><span class="dt">&gt;</span>download example data (CSV)<span class="dt">&lt;/</span><span class="kw">a</span><span class="dt">&gt;</span></span>
-<span id="cb3-185"><a href="#cb3-185" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-186"><a href="#cb3-186" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, eval=FALSE}</span></span>
-<span id="cb3-187"><a href="#cb3-187" aria-hidden="true" tabindex="-1"></a><span class="co"># Example in R</span></span>
-<span id="cb3-188"><a href="#cb3-188" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulated data</span></span>
-<span id="cb3-189"><a href="#cb3-189" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
-<span id="cb3-190"><a href="#cb3-190" aria-hidden="true" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb3-191"><a href="#cb3-191" aria-hidden="true" tabindex="-1"></a>  <span class="at">Subject =</span> <span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">20</span>, <span class="at">each =</span> <span class="dv">3</span>),</span>
-<span id="cb3-192"><a href="#cb3-192" aria-hidden="true" tabindex="-1"></a>  <span class="at">Time =</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Baseline"</span>, <span class="st">"Week1"</span>, <span class="st">"Week3"</span>), <span class="at">times =</span> <span class="dv">20</span>)),</span>
-<span id="cb3-193"><a href="#cb3-193" aria-hidden="true" tabindex="-1"></a>  <span class="at">BP =</span> <span class="fu">rnorm</span>(<span class="dv">60</span>, <span class="at">mean =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="dv">120</span>, <span class="dv">115</span>, <span class="dv">110</span>), <span class="at">each =</span> <span class="dv">20</span>), <span class="at">sd =</span> <span class="dv">10</span>)</span>
-<span id="cb3-194"><a href="#cb3-194" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb3-195"><a href="#cb3-195" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-196"><a href="#cb3-196" aria-hidden="true" tabindex="-1"></a><span class="co"># Repeated Measures ANOVA</span></span>
-<span id="cb3-197"><a href="#cb3-197" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"ez"</span>)</span>
-<span id="cb3-198"><a href="#cb3-198" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ez)</span>
-<span id="cb3-199"><a href="#cb3-199" aria-hidden="true" tabindex="-1"></a>anova_results <span class="ot">&lt;-</span> <span class="fu">ezANOVA</span>(</span>
-<span id="cb3-200"><a href="#cb3-200" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> data,</span>
-<span id="cb3-201"><a href="#cb3-201" aria-hidden="true" tabindex="-1"></a>  <span class="at">dv =</span> BP,</span>
-<span id="cb3-202"><a href="#cb3-202" aria-hidden="true" tabindex="-1"></a>  <span class="at">wid =</span> Subject,</span>
-<span id="cb3-203"><a href="#cb3-203" aria-hidden="true" tabindex="-1"></a>  <span class="at">within =</span> Time</span>
-<span id="cb3-204"><a href="#cb3-204" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb3-205"><a href="#cb3-205" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(anova_results)</span>
-<span id="cb3-206"><a href="#cb3-206" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb3-207"><a href="#cb3-207" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-208"><a href="#cb3-208" aria-hidden="true" tabindex="-1"></a><span class="fu">### Example 2: Evaluating Cognitive Function Changes Over Multiple Sessions</span></span>
-<span id="cb3-209"><a href="#cb3-209" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-210"><a href="#cb3-210" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**Research Question:** How does cognitive function change across</span>
-<span id="cb3-211"><a href="#cb3-211" aria-hidden="true" tabindex="-1"></a>    four training sessions?</span>
-<span id="cb3-212"><a href="#cb3-212" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**Within-Subjects Factor:** Session</span>
-<span id="cb3-213"><a href="#cb3-213" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**Levels:** Session 1, Session 2, Session 3, Session 4</span>
-<span id="cb3-214"><a href="#cb3-214" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**Response Variable:** Cognitive Function Score</span>
-<span id="cb3-215"><a href="#cb3-215" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-216"><a href="#cb3-216" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">a</span><span class="ot"> href</span><span class="op">=</span><span class="st">"rm_ex2.csv"</span><span class="ot"> download</span><span class="dt">&gt;</span>download example 2 data (CSV)<span class="dt">&lt;/</span><span class="kw">a</span><span class="dt">&gt;</span></span>
-<span id="cb3-217"><a href="#cb3-217" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-218"><a href="#cb3-218" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, eval=FALSE}</span></span>
-<span id="cb3-219"><a href="#cb3-219" aria-hidden="true" tabindex="-1"></a><span class="co"># Example in R</span></span>
-<span id="cb3-220"><a href="#cb3-220" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulated data</span></span>
-<span id="cb3-221"><a href="#cb3-221" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">456</span>)</span>
-<span id="cb3-222"><a href="#cb3-222" aria-hidden="true" tabindex="-1"></a>data2 <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb3-223"><a href="#cb3-223" aria-hidden="true" tabindex="-1"></a>  <span class="at">Subject =</span> <span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">15</span>, <span class="at">each =</span> <span class="dv">4</span>),</span>
-<span id="cb3-224"><a href="#cb3-224" aria-hidden="true" tabindex="-1"></a>  <span class="at">Session =</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Session1"</span>, <span class="st">"Session2"</span>, <span class="st">"Session3"</span>, <span class="st">"Session4"</span>), <span class="at">times =</span> <span class="dv">15</span>)),</span>
-<span id="cb3-225"><a href="#cb3-225" aria-hidden="true" tabindex="-1"></a>  <span class="at">Score =</span> <span class="fu">rnorm</span>(<span class="dv">60</span>, <span class="at">mean =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="dv">80</span>, <span class="dv">85</span>, <span class="dv">90</span>, <span class="dv">95</span>), <span class="at">each =</span> <span class="dv">15</span>), <span class="at">sd =</span> <span class="dv">5</span>)</span>
-<span id="cb3-226"><a href="#cb3-226" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb3-227"><a href="#cb3-227" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-228"><a href="#cb3-228" aria-hidden="true" tabindex="-1"></a><span class="co"># Repeated Measures ANOVA</span></span>
-<span id="cb3-229"><a href="#cb3-229" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ez)</span>
-<span id="cb3-230"><a href="#cb3-230" aria-hidden="true" tabindex="-1"></a>anova_results2 <span class="ot">&lt;-</span> <span class="fu">ezANOVA</span>(</span>
-<span id="cb3-231"><a href="#cb3-231" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> data2,</span>
-<span id="cb3-232"><a href="#cb3-232" aria-hidden="true" tabindex="-1"></a>  <span class="at">dv =</span> Score,</span>
-<span id="cb3-233"><a href="#cb3-233" aria-hidden="true" tabindex="-1"></a>  <span class="at">wid =</span> Subject,</span>
-<span id="cb3-234"><a href="#cb3-234" aria-hidden="true" tabindex="-1"></a>  <span class="at">within =</span> Session</span>
-<span id="cb3-235"><a href="#cb3-235" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb3-236"><a href="#cb3-236" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(anova_results2)</span>
-<span id="cb3-237"><a href="#cb3-237" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Introduction to Repeated Measures ANOVA"</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "Dr. Joshua Lambert"</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="co">  html:</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="co">    toc: true</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="co">    toc-title: "Table of Contents"</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="co">    code-fold: false</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="co">    code-tools: true</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">**Download R Code for this Lecture**</span><span class="co">](code/introduction-to-repeated-measures-anova.R)</span>{ .btn .btn-primary }</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a><span class="fu"># Introduction to Repeated Measures ANOVA</span></span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a><span class="fu">## Objectives</span></span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Understand when to use Repeated-Measures ANOVA instead of independent-groups One-Way ANOVA</span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Structure long-format repeated-measures data properly in R (converting <span class="in">`Subject`</span> to a factor!)</span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Understand **sphericity**, Mauchly's test, and the Greenhouse-Geisser correction</span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Partition sums of squares accurately ($SST = SS_{\text{subjects}} + SS_{\text{time}} + SS_{\text{error}}$)</span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Visualize repeated-measures data (boxplots &amp; spaghetti plots), fit models using <span class="in">`aov(... + Error(Subject/Time))`</span> and <span class="in">`ez::ezANOVA()`</span>, and conduct Bonferroni-adjusted paired post-hoc tests</span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a><span class="fu">## Definition and Purpose</span></span>
+<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a>Repeated-Measures ANOVA examines changes in a **continuous dependent variable** measured repeatedly on the **same subjects** across multiple time points or conditions. Unlike <span class="co">[</span><span class="ot">One-Way ANOVA</span><span class="co">](introduction-to-anova.qmd)</span>, it separates out subject-to-subject baseline variability, accounting for the correlation among measurements from the same individual and increasing statistical power.</span>
+<span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a><span class="fu">### Structure of a Repeated-Measures Design</span></span>
+<span id="cb13-29"><a href="#cb13-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Within-Subjects Factor:** The variable representing repeated time points or conditions (e.g., <span class="in">`Time`</span>: <span class="in">`Baseline`</span>, <span class="in">`Week1`</span>, <span class="in">`Week3`</span>).</span>
+<span id="cb13-31"><a href="#cb13-31" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Subject Identifier (`Subject`):** A categorical ID (`as.factor(Subject)`) telling R which rows belong to the same person. **Never leave `Subject` as numeric** — if numeric, R treats ID numbers as a continuous predictor rather than a grouping factor!</span>
+<span id="cb13-32"><a href="#cb13-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-33"><a href="#cb13-33" aria-hidden="true" tabindex="-1"></a><span class="fu">## Assumptions and Sphericity {#assumptions-and-sphericity}</span></span>
+<span id="cb13-34"><a href="#cb13-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-35"><a href="#cb13-35" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Normality of residuals** at each time point / within-subject differences (checked via Q-Q plots or Shapiro-Wilk tests).</span>
+<span id="cb13-36"><a href="#cb13-36" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**No extreme outliers** in within-subject differences.</span>
+<span id="cb13-37"><a href="#cb13-37" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Sphericity:** The variances of the pairwise differences between all combinations of time points/conditions are equal (e.g., $\text{Var}(Y_{\text{Week1}} - Y_{\text{Baseline}}) = \text{Var}(Y_{\text{Week3}} - Y_{\text{Baseline}}) = \text{Var}(Y_{\text{Week3}} - Y_{\text{Week1}})$). Note: sphericity is automatically satisfied when there are only 2 time points (which reduces to a paired t-test).</span>
+<span id="cb13-38"><a href="#cb13-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-39"><a href="#cb13-39" aria-hidden="true" tabindex="-1"></a><span class="fu">### Mauchly's Test &amp; Greenhouse-Geisser Correction</span></span>
+<span id="cb13-40"><a href="#cb13-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-41"><a href="#cb13-41" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Mauchly's Test of Sphericity** (reported automatically by <span class="in">`ez::ezANOVA()`</span>) tests whether sphericity holds.</span>
+<span id="cb13-42"><a href="#cb13-42" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>If Mauchly's test is **significant ($p &lt; 0.05$)**, sphericity is violated, which inflates Type I error. Apply the **Greenhouse-Geisser** (or Huynh-Feldt) correction, which scales down the degrees of freedom using $\epsilon$ to produce a more conservative, accurate $p$-value.</span>
+<span id="cb13-43"><a href="#cb13-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-44"><a href="#cb13-44" aria-hidden="true" tabindex="-1"></a><span class="fu">## Partitioning Sums of Squares &amp; $F$-Ratio</span></span>
+<span id="cb13-45"><a href="#cb13-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-46"><a href="#cb13-46" aria-hidden="true" tabindex="-1"></a>For $n$ subjects measured across $t$ time points/conditions ($N = n \times t$ total observations):</span>
+<span id="cb13-47"><a href="#cb13-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-48"><a href="#cb13-48" aria-hidden="true" tabindex="-1"></a>$$SST = SS_{\text{subjects}} + SS_{\text{within}}, \qquad SS_{\text{within}} = SS_{\text{time}} + SS_{\text{error}}$$</span>
+<span id="cb13-49"><a href="#cb13-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-50"><a href="#cb13-50" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Total Sum of Squares ($SST$):**</span>
+<span id="cb13-51"><a href="#cb13-51" aria-hidden="true" tabindex="-1"></a>  $$SST = \sum_{i=1}^{n} \sum_{j=1}^{t} (Y_{ij} - \bar{Y})^2$$</span>
+<span id="cb13-52"><a href="#cb13-52" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Within-Subjects Total ($SS_{\text{within}}$):**</span>
+<span id="cb13-53"><a href="#cb13-53" aria-hidden="true" tabindex="-1"></a>  $$SS_{\text{within}} = \sum_{i=1}^{n} \sum_{j=1}^{t} (Y_{ij} - \bar{Y}_{i\cdot})^2$$</span>
+<span id="cb13-54"><a href="#cb13-54" aria-hidden="true" tabindex="-1"></a>  where $\bar{Y}_{i\cdot}$ is the mean across all measurements for subject $i$.</span>
+<span id="cb13-55"><a href="#cb13-55" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Time / Condition Effect ($SS_{\text{time}}$):**</span>
+<span id="cb13-56"><a href="#cb13-56" aria-hidden="true" tabindex="-1"></a>  $$SS_{\text{time}} = \sum_{j=1}^{t} n (\bar{Y}_{\cdot j} - \bar{Y})^2$$</span>
+<span id="cb13-57"><a href="#cb13-57" aria-hidden="true" tabindex="-1"></a>  where $\bar{Y}_{\cdot j}$ is the mean at time point $j$.</span>
+<span id="cb13-58"><a href="#cb13-58" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Residual Error ($SS_{\text{error}}$):**</span>
+<span id="cb13-59"><a href="#cb13-59" aria-hidden="true" tabindex="-1"></a>  $$SS_{\text{error}} = SS_{\text{within}} - SS_{\text{time}} = \sum_{i=1}^{n} \sum_{j=1}^{t} (Y_{ij} - \bar{Y}_{i\cdot} - \bar{Y}_{\cdot j} + \bar{Y})^2$$</span>
+<span id="cb13-60"><a href="#cb13-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-61"><a href="#cb13-61" aria-hidden="true" tabindex="-1"></a><span class="fu">### Mean Squares and $F$-Ratio</span></span>
+<span id="cb13-62"><a href="#cb13-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-63"><a href="#cb13-63" aria-hidden="true" tabindex="-1"></a>$$MS_{\text{time}} = \frac{SS_{\text{time}}}{t - 1}, \qquad MS_{\text{error}} = \frac{SS_{\text{error}}}{(n - 1)(t - 1)}, \qquad F = \frac{MS_{\text{time}}}{MS_{\text{error}}}$$</span>
+<span id="cb13-64"><a href="#cb13-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-65"><a href="#cb13-65" aria-hidden="true" tabindex="-1"></a><span class="fu">### Hypotheses &amp; Effect Size</span></span>
+<span id="cb13-66"><a href="#cb13-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-67"><a href="#cb13-67" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$H_0$: Mean outcomes are equal across all time points ($\mu_1 = \mu_2 = \dots = \mu_t$).</span>
+<span id="cb13-68"><a href="#cb13-68" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$H_1$: At least one time point mean differs from the others.</span>
+<span id="cb13-69"><a href="#cb13-69" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Partial Eta-Squared ($\eta_p^2$):** $\eta_p^2 = \dfrac{SS_{\text{time}}}{SS_{\text{time}} + SS_{\text{error}}}$ (note: `ez::ezANOVA()` reports **generalized eta-squared**, <span class="in">`ges`</span>, which includes subject variability in the denominator for comparability across designs).</span>
+<span id="cb13-70"><a href="#cb13-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-71"><a href="#cb13-71" aria-hidden="true" tabindex="-1"></a><span class="fu">## Post-Hoc Analysis {#post-hoc-analysis}</span></span>
+<span id="cb13-72"><a href="#cb13-72" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-73"><a href="#cb13-73" aria-hidden="true" tabindex="-1"></a>When the omnibus Repeated-Measures $F$-test is significant, run **paired pairwise t-tests** with a **Bonferroni adjustment** to control the family-wise Type I error rate (see <span class="co">[</span><span class="ot">The Problem of Multiple Comparisons</span><span class="co">](introduction-to-anova.qmd#the-problem-of-multiple-comparisons)</span>):</span>
+<span id="cb13-74"><a href="#cb13-74" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-75"><a href="#cb13-75" aria-hidden="true" tabindex="-1"></a>$$\alpha_{\text{corrected}} = \frac{\alpha}{m}$$</span>
+<span id="cb13-76"><a href="#cb13-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-77"><a href="#cb13-77" aria-hidden="true" tabindex="-1"></a>where $m$ is the number of pairwise comparisons (e.g., for 3 time points, $m = 3$). In R:</span>
+<span id="cb13-78"><a href="#cb13-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-79"><a href="#cb13-79" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, eval=FALSE}</span></span>
+<span id="cb13-80"><a href="#cb13-80" aria-hidden="true" tabindex="-1"></a><span class="fu">pairwise.t.test</span>(rm_data<span class="sc">$</span>BP, rm_data<span class="sc">$</span>Time, <span class="at">paired =</span> <span class="cn">TRUE</span>, <span class="at">p.adjust.method =</span> <span class="st">"bonferroni"</span>)</span>
+<span id="cb13-81"><a href="#cb13-81" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-82"><a href="#cb13-82" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-83"><a href="#cb13-83" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; **💡 R Tip:** Always include </span><span class="in">`paired = TRUE`</span><span class="at"> for repeated-measures post-hoc tests (and ensure rows are ordered consistently by </span><span class="in">`Subject`</span><span class="at"> within each </span><span class="in">`Time`</span><span class="at"> level).</span></span>
+<span id="cb13-84"><a href="#cb13-84" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-85"><a href="#cb13-85" aria-hidden="true" tabindex="-1"></a><span class="fu">## Worked Example in R {#worked-example-in-r}</span></span>
+<span id="cb13-86"><a href="#cb13-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-87"><a href="#cb13-87" aria-hidden="true" tabindex="-1"></a><span class="fu">### Example 1: Blood Pressure Changes Over a 3-Week Intervention (`rm_ex.csv`)</span></span>
+<span id="cb13-88"><a href="#cb13-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-89"><a href="#cb13-89" aria-hidden="true" tabindex="-1"></a>20 hypertensive patients have systolic blood pressure (<span class="in">`BP`</span>) measured at <span class="in">`Baseline`</span>, <span class="in">`Week1`</span>, and <span class="in">`Week3`</span>.</span>
+<span id="cb13-90"><a href="#cb13-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-91"><a href="#cb13-91" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">a</span><span class="ot"> href</span><span class="op">=</span><span class="st">"../course_data/rm_ex.csv"</span><span class="ot"> download</span><span class="op">=</span><span class="st">"rm_ex.csv"</span><span class="ot"> class</span><span class="op">=</span><span class="st">"btn btn-success"</span><span class="dt">&gt;</span>Download Example 1 Data (rm_ex.csv)<span class="dt">&lt;/</span><span class="kw">a</span><span class="dt">&gt;</span></span>
+<span id="cb13-92"><a href="#cb13-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-93"><a href="#cb13-93" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, message=FALSE, warning=FALSE}</span></span>
+<span id="cb13-94"><a href="#cb13-94" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Load data and set factors properly</span></span>
+<span id="cb13-95"><a href="#cb13-95" aria-hidden="true" tabindex="-1"></a>rm_data <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"../course_data/rm_ex.csv"</span>)</span>
+<span id="cb13-96"><a href="#cb13-96" aria-hidden="true" tabindex="-1"></a>rm_data<span class="sc">$</span>Subject <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(rm_data<span class="sc">$</span>Subject)</span>
+<span id="cb13-97"><a href="#cb13-97" aria-hidden="true" tabindex="-1"></a>rm_data<span class="sc">$</span>Time <span class="ot">&lt;-</span> <span class="fu">factor</span>(rm_data<span class="sc">$</span>Time, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Baseline"</span>, <span class="st">"Week1"</span>, <span class="st">"Week3"</span>))</span>
+<span id="cb13-98"><a href="#cb13-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-99"><a href="#cb13-99" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(rm_data)</span>
+<span id="cb13-100"><a href="#cb13-100" aria-hidden="true" tabindex="-1"></a><span class="fu">aggregate</span>(BP <span class="sc">~</span> Time, <span class="at">data =</span> rm_data, <span class="at">FUN =</span> <span class="cf">function</span>(x) <span class="fu">c</span>(<span class="at">Mean =</span> <span class="fu">round</span>(<span class="fu">mean</span>(x), <span class="dv">1</span>), <span class="at">SD =</span> <span class="fu">round</span>(<span class="fu">sd</span>(x), <span class="dv">1</span>)))</span>
+<span id="cb13-101"><a href="#cb13-101" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-102"><a href="#cb13-102" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Visualize: Boxplot + Spaghetti Plot (individual patient trajectories)</span></span>
+<span id="cb13-103"><a href="#cb13-103" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
+<span id="cb13-104"><a href="#cb13-104" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(BP <span class="sc">~</span> Time, <span class="at">data =</span> rm_data,</span>
+<span id="cb13-105"><a href="#cb13-105" aria-hidden="true" tabindex="-1"></a>        <span class="at">main =</span> <span class="st">"Systolic BP Across Time"</span>,</span>
+<span id="cb13-106"><a href="#cb13-106" aria-hidden="true" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">"Time Point"</span>, <span class="at">ylab =</span> <span class="st">"Systolic BP (mmHg)"</span>,</span>
+<span id="cb13-107"><a href="#cb13-107" aria-hidden="true" tabindex="-1"></a>        <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"lightcoral"</span>, <span class="st">"khaki"</span>, <span class="st">"lightgreen"</span>))</span>
+<span id="cb13-108"><a href="#cb13-108" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-109"><a href="#cb13-109" aria-hidden="true" tabindex="-1"></a><span class="fu">interaction.plot</span>(</span>
+<span id="cb13-110"><a href="#cb13-110" aria-hidden="true" tabindex="-1"></a>  <span class="at">x.factor =</span> rm_data<span class="sc">$</span>Time,</span>
+<span id="cb13-111"><a href="#cb13-111" aria-hidden="true" tabindex="-1"></a>  <span class="at">trace.factor =</span> rm_data<span class="sc">$</span>Subject,</span>
+<span id="cb13-112"><a href="#cb13-112" aria-hidden="true" tabindex="-1"></a>  <span class="at">response =</span> rm_data<span class="sc">$</span>BP,</span>
+<span id="cb13-113"><a href="#cb13-113" aria-hidden="true" tabindex="-1"></a>  <span class="at">legend =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb13-114"><a href="#cb13-114" aria-hidden="true" tabindex="-1"></a>  <span class="at">col =</span> <span class="fu">rgb</span>(<span class="fl">0.2</span>, <span class="fl">0.4</span>, <span class="fl">0.7</span>, <span class="fl">0.45</span>),</span>
+<span id="cb13-115"><a href="#cb13-115" aria-hidden="true" tabindex="-1"></a>  <span class="at">lty =</span> <span class="dv">1</span>,</span>
+<span id="cb13-116"><a href="#cb13-116" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlab =</span> <span class="st">"Time Point"</span>, <span class="at">ylab =</span> <span class="st">"Systolic BP (mmHg)"</span>,</span>
+<span id="cb13-117"><a href="#cb13-117" aria-hidden="true" tabindex="-1"></a>  <span class="at">main =</span> <span class="st">"Spaghetti Plot (Individual Patients)"</span></span>
+<span id="cb13-118"><a href="#cb13-118" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-119"><a href="#cb13-119" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb13-120"><a href="#cb13-120" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-121"><a href="#cb13-121" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Fit Repeated-Measures ANOVA in base R using Error(Subject/Time)</span></span>
+<span id="cb13-122"><a href="#cb13-122" aria-hidden="true" tabindex="-1"></a>rm_model <span class="ot">&lt;-</span> <span class="fu">aov</span>(BP <span class="sc">~</span> Time <span class="sc">+</span> <span class="fu">Error</span>(Subject<span class="sc">/</span>Time), <span class="at">data =</span> rm_data)</span>
+<span id="cb13-123"><a href="#cb13-123" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(rm_model)</span>
+<span id="cb13-124"><a href="#cb13-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-125"><a href="#cb13-125" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Post-hoc paired comparisons with Bonferroni correction</span></span>
+<span id="cb13-126"><a href="#cb13-126" aria-hidden="true" tabindex="-1"></a><span class="fu">pairwise.t.test</span>(rm_data<span class="sc">$</span>BP, rm_data<span class="sc">$</span>Time, <span class="at">paired =</span> <span class="cn">TRUE</span>, <span class="at">p.adjust.method =</span> <span class="st">"bonferroni"</span>)</span>
+<span id="cb13-127"><a href="#cb13-127" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-128"><a href="#cb13-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-129"><a href="#cb13-129" aria-hidden="true" tabindex="-1"></a><span class="fu">### Checking Sphericity with `ez::ezANOVA()`</span></span>
+<span id="cb13-130"><a href="#cb13-130" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-131"><a href="#cb13-131" aria-hidden="true" tabindex="-1"></a>If you have the <span class="in">`ez`</span> package installed (run <span class="in">`install.packages("ez")`</span> once in your Console), <span class="in">`ezANOVA()`</span> returns the ANOVA table, **Mauchly's Test for Sphericity**, and **Greenhouse-Geisser / Huynh-Feldt corrected $p$-values** in one call:</span>
+<span id="cb13-132"><a href="#cb13-132" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-133"><a href="#cb13-133" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, eval=FALSE}</span></span>
+<span id="cb13-134"><a href="#cb13-134" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ez)</span>
+<span id="cb13-135"><a href="#cb13-135" aria-hidden="true" tabindex="-1"></a>ez_results <span class="ot">&lt;-</span> <span class="fu">ezANOVA</span>(</span>
+<span id="cb13-136"><a href="#cb13-136" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> rm_data,</span>
+<span id="cb13-137"><a href="#cb13-137" aria-hidden="true" tabindex="-1"></a>  <span class="at">dv =</span> BP,</span>
+<span id="cb13-138"><a href="#cb13-138" aria-hidden="true" tabindex="-1"></a>  <span class="at">wid =</span> Subject,</span>
+<span id="cb13-139"><a href="#cb13-139" aria-hidden="true" tabindex="-1"></a>  <span class="at">within =</span> Time</span>
+<span id="cb13-140"><a href="#cb13-140" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-141"><a href="#cb13-141" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(ez_results)</span>
+<span id="cb13-142"><a href="#cb13-142" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb13-143"><a href="#cb13-143" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-144"><a href="#cb13-144" aria-hidden="true" tabindex="-1"></a><span class="fu">### Example 2: Cognitive Scores Across Four Training Sessions (`rm_ex2.csv`)</span></span>
+<span id="cb13-145"><a href="#cb13-145" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-146"><a href="#cb13-146" aria-hidden="true" tabindex="-1"></a>15 participants complete a cognitive assessment across <span class="in">`Session1`</span>, <span class="in">`Session2`</span>, <span class="in">`Session3`</span>, and <span class="in">`Session4`</span>.</span>
+<span id="cb13-147"><a href="#cb13-147" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-148"><a href="#cb13-148" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">a</span><span class="ot"> href</span><span class="op">=</span><span class="st">"../course_data/rm_ex2.csv"</span><span class="ot"> download</span><span class="op">=</span><span class="st">"rm_ex2.csv"</span><span class="ot"> class</span><span class="op">=</span><span class="st">"btn btn-success"</span><span class="dt">&gt;</span>Download Example 2 Data (rm_ex2.csv)<span class="dt">&lt;/</span><span class="kw">a</span><span class="dt">&gt;</span></span>
+<span id="cb13-149"><a href="#cb13-149" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-150"><a href="#cb13-150" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, eval=FALSE}</span></span>
+<span id="cb13-151"><a href="#cb13-151" aria-hidden="true" tabindex="-1"></a>rm_data2 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"../course_data/rm_ex2.csv"</span>)</span>
+<span id="cb13-152"><a href="#cb13-152" aria-hidden="true" tabindex="-1"></a>rm_data2<span class="sc">$</span>Subject <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(rm_data2<span class="sc">$</span>Subject)</span>
+<span id="cb13-153"><a href="#cb13-153" aria-hidden="true" tabindex="-1"></a>rm_data2<span class="sc">$</span>Session <span class="ot">&lt;-</span> <span class="fu">factor</span>(rm_data2<span class="sc">$</span>Session,</span>
+<span id="cb13-154"><a href="#cb13-154" aria-hidden="true" tabindex="-1"></a>                           <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Session1"</span>, <span class="st">"Session2"</span>, <span class="st">"Session3"</span>, <span class="st">"Session4"</span>))</span>
+<span id="cb13-155"><a href="#cb13-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-156"><a href="#cb13-156" aria-hidden="true" tabindex="-1"></a>rm_model2 <span class="ot">&lt;-</span> <span class="fu">aov</span>(Score <span class="sc">~</span> Session <span class="sc">+</span> <span class="fu">Error</span>(Subject<span class="sc">/</span>Session), <span class="at">data =</span> rm_data2)</span>
+<span id="cb13-157"><a href="#cb13-157" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(rm_model2)</span>
+<span id="cb13-158"><a href="#cb13-158" aria-hidden="true" tabindex="-1"></a><span class="fu">pairwise.t.test</span>(rm_data2<span class="sc">$</span>Score, rm_data2<span class="sc">$</span>Session, <span class="at">paired =</span> <span class="cn">TRUE</span>, <span class="at">p.adjust.method =</span> <span class="st">"bonferroni"</span>)</span>
+<span id="cb13-159"><a href="#cb13-159" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 
