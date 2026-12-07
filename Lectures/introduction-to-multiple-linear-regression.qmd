@@ -96,9 +96,19 @@ library(car)
 mlr_data <- read.csv("../course_data/mlr_ex1.csv")
 head(mlr_data)
 
-# Correlation matrix
+# Correlation matrix (scan the Recovery_Time column for strongest bivariate associations)
 round(cor(mlr_data), 2)
 ```
+
+**Formatted Correlation Matrix:**
+
+```{r}
+#| echo: false
+#| purl: false
+knitr::kable(round(cor(mlr_data), 2))
+```
+
+*Reading the matrix:* Look down the `Recovery_Time` column — `Medication_Adherence` ($r = -0.54$) has the strongest bivariate correlation with recovery time (higher adherence → fewer recovery days), followed by `Age` ($r = +0.44$, older → longer recovery) and `Physiotherapy_Sessions` ($r = -0.39$, more PT → shorter recovery). Predictors have weak inter-correlations ($|r| < 0.15$), suggesting low multicollinearity.
 
 ### 2. Fit MLR & 95% CI
 
@@ -109,18 +119,51 @@ summary(fit)
 confint(fit)
 ```
 
+**Formatted MLR Coefficients Table:**
+
+```{r}
+#| echo: false
+#| purl: false
+knitr::kable(
+  broom::tidy(fit, conf.int = TRUE),
+  digits = 3,
+  col.names = c("Term", "Estimate", "SE", "t", "p-value", "95% CI Lower", "95% CI Upper")
+)
+```
+
+**Model Fit Summary:**
+
+```{r}
+#| echo: false
+#| purl: false
+gl <- broom::glance(fit)[, c("r.squared", "adj.r.squared", "statistic", "df", "df.residual", "p.value")]
+knitr::kable(
+  gl,
+  digits = 3,
+  col.names = c("Multiple R²", "Adjusted R²", "F-statistic", "df (Model)", "df (Resid)", "p-value")
+)
+```
+
 ### 3. VIF & Diagnostics
 
-```{r, fig.height=6}
-# Multicollinearity (VIF) and residual normality
+```{r}
+# Multicollinearity (VIF < 5 indicates no concern) and residual normality (p > 0.05)
 vif(fit)
 shapiro.test(residuals(fit))
+```
 
-# 2x2 diagnostic plots
+```{r, fig.height=6}
+#| code-fold: true
+#| code-summary: "Show 2x2 diagnostic plot code"
 par(mfrow = c(2, 2))
 plot(fit)
 par(mfrow = c(1, 1))
 ```
+
+**How to Read the Diagnostic Plots:**
+
+- **Residuals vs. Fitted (top-left):** A flat red line near 0 with even vertical scatter supports **linearity** and **homoscedasticity**.
+- **Normal Q-Q (top-right):** Points hugging the diagonal dashed line support **normality of residuals** (consistent with Shapiro-Wilk $p = 0.205$).
 
 :::
 

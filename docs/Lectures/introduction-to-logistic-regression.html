@@ -347,7 +347,7 @@ window.Quarto = {
   <li><a href="#assumptions-of-logistic-regression" id="toc-assumptions-of-logistic-regression" class="nav-link" data-scroll-target="#assumptions-of-logistic-regression">Assumptions of Logistic Regression</a></li>
   <li><a href="#worked-example-in-r-titanic-survival" id="toc-worked-example-in-r-titanic-survival" class="nav-link" data-scroll-target="#worked-example-in-r-titanic-survival">Worked Example in R: Titanic Survival</a>
   <ul class="collapse">
-  <li><a href="#interpreting-the-adjusted-odds-ratios" id="toc-interpreting-the-adjusted-odds-ratios" class="nav-link" data-scroll-target="#interpreting-the-adjusted-odds-ratios">Interpreting the Adjusted Odds Ratios</a></li>
+  <li><a href="#summary-table-of-adjusted-odds-ratios-titanic-example" id="toc-summary-table-of-adjusted-odds-ratios-titanic-example" class="nav-link" data-scroll-target="#summary-table-of-adjusted-odds-ratios-titanic-example">Summary Table of Adjusted Odds Ratios (Titanic Example)</a></li>
   </ul></li>
   <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
   </ul>
@@ -482,15 +482,49 @@ window.Quarto = {
 <span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="co"># 6. Check multicollinearity</span></span>
 <span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>car<span class="sc">::</span><span class="fu">vif</span>(fit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<section id="interpreting-the-adjusted-odds-ratios" class="level3">
-<h3 class="anchored" data-anchor-id="interpreting-the-adjusted-odds-ratios">Interpreting the Adjusted Odds Ratios</h3>
-<ul>
-<li><strong>2nd Class vs.&nbsp;1st Class (<code>Pclass2</code>, <span class="math inline">\(\text{OR} \approx 0.27\)</span>):</strong> Adjusting for <code>Sex</code> and <code>Age</code>, passengers in 2nd class had approximately <strong>73% lower odds</strong> of surviving compared to 1st-class passengers (<span class="math inline">\(1 - 0.27 = 0.73\)</span>).</li>
-<li><strong>3rd Class vs.&nbsp;1st Class (<code>Pclass3</code>, <span class="math inline">\(\text{OR} \approx 0.08\)</span>):</strong> Adjusting for <code>Sex</code> and <code>Age</code>, passengers in 3rd class had approximately <strong>92% lower odds</strong> of surviving compared to 1st-class passengers (<span class="math inline">\(1 - 0.08 = 0.92\)</span>).</li>
-<li><strong>Male vs.&nbsp;Female (<code>Sexmale</code>, <span class="math inline">\(\text{OR} \approx 0.08\)</span>):</strong> Adjusting for <code>Pclass</code> and <code>Age</code>, male passengers had approximately <strong>92% lower odds</strong> of surviving compared to female passengers.</li>
-<li><strong>Age (1-year increase, <span class="math inline">\(\text{OR} \approx 0.964\)</span>):</strong> Adjusting for <code>Pclass</code> and <code>Sex</code>, each 1-year increase in age was associated with about <strong>3.6% lower odds</strong> of survival (<span class="math inline">\(1 - 0.964 = 0.036\)</span>).</li>
-<li><strong>Age (10-year increase, <span class="math inline">\(\text{OR}_{10} = \exp(10 \times \hat{\beta}_{\text{Age}}) \approx 0.691\)</span>):</strong> Adjusting for <code>Pclass</code> and <code>Sex</code>, a passenger 10 years older had approximately <strong>31% lower odds</strong> of survival (<span class="math inline">\(1 - 0.691 = 0.309\)</span>).</li>
-</ul>
+<section id="summary-table-of-adjusted-odds-ratios-titanic-example" class="level3">
+<h3 class="anchored" data-anchor-id="summary-table-of-adjusted-odds-ratios-titanic-example">Summary Table of Adjusted Odds Ratios (Titanic Example)</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 40%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Predictor (vs.&nbsp;Reference)</th>
+<th style="text-align: right;">Adjusted OR</th>
+<th>Direction &amp; Plain-English Interpretation (Holding Other Predictors Constant)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Pclass2</code> (vs.&nbsp;1st Class)</td>
+<td style="text-align: right;"><strong>0.27</strong></td>
+<td>~73% lower odds of survival than 1st-class passengers (<span class="math inline">\(1 - 0.27 = 0.73\)</span>)</td>
+</tr>
+<tr class="even">
+<td><code>Pclass3</code> (vs.&nbsp;1st Class)</td>
+<td style="text-align: right;"><strong>0.08</strong></td>
+<td>~92% lower odds of survival than 1st-class passengers (<span class="math inline">\(1 - 0.08 = 0.92\)</span>)</td>
+</tr>
+<tr class="odd">
+<td><code>Sexmale</code> (vs.&nbsp;Female)</td>
+<td style="text-align: right;"><strong>0.08</strong></td>
+<td>~92% lower odds of survival for male vs.&nbsp;female passengers</td>
+</tr>
+<tr class="even">
+<td><code>Age</code> (per 1-year increase)</td>
+<td style="text-align: right;"><strong>0.964</strong></td>
+<td>~3.6% lower odds of survival per additional year of age (<span class="math inline">\(1 - 0.964 = 0.036\)</span>)</td>
+</tr>
+<tr class="odd">
+<td><code>Age</code> (per 10-year increase)</td>
+<td style="text-align: right;"><strong>0.691</strong></td>
+<td>~31% lower odds of survival for a passenger 10 years older (<span class="math inline">\(\exp(10 \hat{\beta}_{\text{Age}}) \approx 0.691\)</span>)</td>
+</tr>
+</tbody>
+</table>
 </section>
 </section>
 <section id="conclusion" class="level2">
@@ -1080,17 +1114,19 @@ window.Quarto = {
 <span id="cb2-124"><a href="#cb2-124" aria-hidden="true" tabindex="-1"></a>car<span class="sc">::</span><span class="fu">vif</span>(fit)</span>
 <span id="cb2-125"><a href="#cb2-125" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb2-126"><a href="#cb2-126" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-127"><a href="#cb2-127" aria-hidden="true" tabindex="-1"></a><span class="fu">### Interpreting the Adjusted Odds Ratios</span></span>
+<span id="cb2-127"><a href="#cb2-127" aria-hidden="true" tabindex="-1"></a><span class="fu">### Summary Table of Adjusted Odds Ratios (Titanic Example)</span></span>
 <span id="cb2-128"><a href="#cb2-128" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-129"><a href="#cb2-129" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**2nd Class vs. 1st Class (`Pclass2`, $\text{OR} \approx 0.27$):** Adjusting for `Sex` and `Age`, passengers in 2nd class had approximately **73% lower odds** of surviving compared to 1st-class passengers ($1 - 0.27 = 0.73$).</span>
-<span id="cb2-130"><a href="#cb2-130" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**3rd Class vs. 1st Class (`Pclass3`, $\text{OR} \approx 0.08$):** Adjusting for `Sex` and `Age`, passengers in 3rd class had approximately **92% lower odds** of surviving compared to 1st-class passengers ($1 - 0.08 = 0.92$).</span>
-<span id="cb2-131"><a href="#cb2-131" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Male vs. Female (`Sexmale`, $\text{OR} \approx 0.08$):** Adjusting for `Pclass` and `Age`, male passengers had approximately **92% lower odds** of surviving compared to female passengers.</span>
-<span id="cb2-132"><a href="#cb2-132" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Age (1-year increase, $\text{OR} \approx 0.964$):** Adjusting for `Pclass` and `Sex`, each 1-year increase in age was associated with about **3.6% lower odds** of survival ($1 - 0.964 = 0.036$).</span>
-<span id="cb2-133"><a href="#cb2-133" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Age (10-year increase, $\text{OR}_{10} = \exp(10 \times \hat{\beta}_{\text{Age}}) \approx 0.691$):** Adjusting for `Pclass` and `Sex`, a passenger 10 years older had approximately **31% lower odds** of survival ($1 - 0.691 = 0.309$).</span>
-<span id="cb2-134"><a href="#cb2-134" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-135"><a href="#cb2-135" aria-hidden="true" tabindex="-1"></a><span class="fu">## Conclusion</span></span>
+<span id="cb2-129"><a href="#cb2-129" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Predictor (vs. Reference) <span class="pp">|</span> Adjusted OR <span class="pp">|</span> Direction &amp; Plain-English Interpretation (Holding Other Predictors Constant) <span class="pp">|</span></span>
+<span id="cb2-130"><a href="#cb2-130" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---:|---|</span></span>
+<span id="cb2-131"><a href="#cb2-131" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`Pclass2`</span> (vs. 1st Class) <span class="pp">|</span> **0.27** <span class="pp">|</span> ~73% lower odds of survival than 1st-class passengers ($1 - 0.27 = 0.73$) <span class="pp">|</span></span>
+<span id="cb2-132"><a href="#cb2-132" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`Pclass3`</span> (vs. 1st Class) <span class="pp">|</span> **0.08** <span class="pp">|</span> ~92% lower odds of survival than 1st-class passengers ($1 - 0.08 = 0.92$) <span class="pp">|</span></span>
+<span id="cb2-133"><a href="#cb2-133" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`Sexmale`</span> (vs. Female) <span class="pp">|</span> **0.08** <span class="pp">|</span> ~92% lower odds of survival for male vs. female passengers <span class="pp">|</span></span>
+<span id="cb2-134"><a href="#cb2-134" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`Age`</span> (per 1-year increase) <span class="pp">|</span> **0.964** <span class="pp">|</span> ~3.6% lower odds of survival per additional year of age ($1 - 0.964 = 0.036$) <span class="pp">|</span></span>
+<span id="cb2-135"><a href="#cb2-135" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`Age`</span> (per 10-year increase) <span class="pp">|</span> **0.691** <span class="pp">|</span> ~31% lower odds of survival for a passenger 10 years older ($\exp(10 \hat{\beta}_{\text{Age}}) \approx 0.691$) <span class="pp">|</span></span>
 <span id="cb2-136"><a href="#cb2-136" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-137"><a href="#cb2-137" aria-hidden="true" tabindex="-1"></a>Logistic regression is a cornerstone method for binary clinical outcomes in nursing research. Always interpret coefficients on the **odds ratio** scale with **95% confidence intervals**, specify reference groups clearly, and remember that multi-unit changes in continuous predictors scale **multiplicatively** ($\exp(c \cdot \hat{\beta})$).</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb2-137"><a href="#cb2-137" aria-hidden="true" tabindex="-1"></a><span class="fu">## Conclusion</span></span>
+<span id="cb2-138"><a href="#cb2-138" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-139"><a href="#cb2-139" aria-hidden="true" tabindex="-1"></a>Logistic regression is a cornerstone method for binary clinical outcomes in nursing research. Always interpret coefficients on the **odds ratio** scale with **95% confidence intervals**, specify reference groups clearly, and remember that multi-unit changes in continuous predictors scale **multiplicatively** ($\exp(c \cdot \hat{\beta})$).</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 

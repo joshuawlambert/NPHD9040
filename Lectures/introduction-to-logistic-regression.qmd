@@ -124,13 +124,15 @@ round(or_age_10, 3)
 car::vif(fit)
 ```
 
-### Interpreting the Adjusted Odds Ratios
+### Summary Table of Adjusted Odds Ratios (Titanic Example)
 
-- **2nd Class vs. 1st Class (`Pclass2`, $\text{OR} \approx 0.27$):** Adjusting for `Sex` and `Age`, passengers in 2nd class had approximately **73% lower odds** of surviving compared to 1st-class passengers ($1 - 0.27 = 0.73$).
-- **3rd Class vs. 1st Class (`Pclass3`, $\text{OR} \approx 0.08$):** Adjusting for `Sex` and `Age`, passengers in 3rd class had approximately **92% lower odds** of surviving compared to 1st-class passengers ($1 - 0.08 = 0.92$).
-- **Male vs. Female (`Sexmale`, $\text{OR} \approx 0.08$):** Adjusting for `Pclass` and `Age`, male passengers had approximately **92% lower odds** of surviving compared to female passengers.
-- **Age (1-year increase, $\text{OR} \approx 0.964$):** Adjusting for `Pclass` and `Sex`, each 1-year increase in age was associated with about **3.6% lower odds** of survival ($1 - 0.964 = 0.036$).
-- **Age (10-year increase, $\text{OR}_{10} = \exp(10 \times \hat{\beta}_{\text{Age}}) \approx 0.691$):** Adjusting for `Pclass` and `Sex`, a passenger 10 years older had approximately **31% lower odds** of survival ($1 - 0.691 = 0.309$).
+| Predictor (vs. Reference) | Adjusted OR | Direction & Plain-English Interpretation (Holding Other Predictors Constant) |
+|---|---:|---|
+| `Pclass2` (vs. 1st Class) | **0.27** | ~73% lower odds of survival than 1st-class passengers ($1 - 0.27 = 0.73$) |
+| `Pclass3` (vs. 1st Class) | **0.08** | ~92% lower odds of survival than 1st-class passengers ($1 - 0.08 = 0.92$) |
+| `Sexmale` (vs. Female) | **0.08** | ~92% lower odds of survival for male vs. female passengers |
+| `Age` (per 1-year increase) | **0.964** | ~3.6% lower odds of survival per additional year of age ($1 - 0.964 = 0.036$) |
+| `Age` (per 10-year increase) | **0.691** | ~31% lower odds of survival for a passenger 10 years older ($\exp(10 \hat{\beta}_{\text{Age}}) \approx 0.691$) |
 
 ## Conclusion
 

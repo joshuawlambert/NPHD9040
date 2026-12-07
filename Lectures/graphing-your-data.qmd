@@ -199,7 +199,7 @@ Graphs are crucial in data analysis and presentation because they help:
         plot(x, y, main = "Scatter Plot Example", xlab = "X-axis", ylab = "Y-axis")
 ```
 
--   **Definition:** Shows the relationship between two continuous variables.
+-   **Definition:** Shows the relationship between two continuous variables. Look for **direction** (positive: points trend upward left-to-right; negative: downward), **strength** (how tightly points cluster around a line), and **outliers**.
 -   **Pros:**
     -   Identifies correlations and relationships between variables.
     -   Highlights clusters and patterns.

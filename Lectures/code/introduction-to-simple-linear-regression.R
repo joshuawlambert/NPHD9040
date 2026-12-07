@@ -5,8 +5,13 @@ head(slr_data)
 # Pearson correlation
 round(cor(slr_data$BMI, slr_data$BP), 3)
 
-# Fit model and overlay regression line
+# Fit model
 fit1 <- lm(BP ~ BMI, data = slr_data)
+
+
+## -----------------------------------------------------------------------------
+#| code-fold: true
+#| code-summary: "Show scatterplot code"
 plot(slr_data$BMI, slr_data$BP,
      main = "BMI vs. Systolic Blood Pressure",
      xlab = "BMI (kg/m^2)",
@@ -22,7 +27,11 @@ summary(fit1)
 confint(fit1)
 
 
+
+
 ## ----fig.width=8.5, fig.height=4.3--------------------------------------------
+#| code-fold: true
+#| code-summary: "Show diagnostic plot code"
 par(mfrow = c(1, 2))
 plot(fit1, which = 1, caption = "", main = "Residuals vs. Fitted",
      pch = 19, col = rgb(0.17, 0.43, 0.57, 0.7))

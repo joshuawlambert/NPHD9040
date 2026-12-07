@@ -59,16 +59,19 @@
 
 
 ## ----eval=FALSE---------------------------------------------------------------
-# # Check normality of residuals
+# # Check normality of model residuals (p > 0.05 suggests normality is met)
 # shapiro.test(residuals(model))
 # 
-# # Q-Q plot for normality
+# # Q-Q plot for normality of residuals
 # qqnorm(residuals(model))
 # qqline(residuals(model), col = "red")
 # 
-# # Check homogeneity of variance (requires car package)
+# # Check homogeneity of variance (p > 0.05 suggests equal variances are met)
 # library(car)
 # leveneTest(stress ~ group, data = data)
+# 
+# # Alternative test for homogeneity of variance (base R, no extra package needed)
+# bartlett.test(stress ~ group, data = data)
 # 
 # # Diagnostic plots
 # par(mfrow = c(2, 2))
@@ -113,7 +116,10 @@ pain_data <- data.frame(
 aggregate(pain_reduction ~ treatment, data = pain_data,
           FUN = function(x) c(n = length(x), Mean = round(mean(x), 2), SD = round(sd(x), 2)))
 
-# Boxplot with individual observations
+
+## -----------------------------------------------------------------------------
+#| code-fold: true
+#| code-summary: "Show plot code"
 boxplot(pain_reduction ~ treatment,
         data = pain_data,
         main = "Pain Reduction by Treatment Group",
@@ -144,6 +150,8 @@ ss_total   <- sum(anova_summary[[1]]$`Sum Sq`)
 round(ss_between / ss_total, 3)
 
 
+
+
 ## ----fig.height=6-------------------------------------------------------------
 # Normality of model residuals (NOT pooled outcome!)
 shapiro.test(residuals(anova_model))
@@ -151,7 +159,10 @@ shapiro.test(residuals(anova_model))
 # Homogeneity of variance across groups
 leveneTest(pain_reduction ~ treatment, data = pain_data)
 
-# 2x2 residual diagnostic plots
+
+## ----fig.height=6-------------------------------------------------------------
+#| code-fold: true
+#| code-summary: "Show diagnostic plot code"
 par(mfrow = c(2, 2))
 plot(anova_model)
 par(mfrow = c(1, 1))
@@ -162,11 +173,17 @@ par(mfrow = c(1, 1))
 tukey_results <- TukeyHSD(anova_model)
 tukey_results
 
-par(mar = c(5, 11, 3, 2))
-plot(tukey_results, las = 1, col = "#2c6e91")
-par(mar = c(5, 4, 4, 2) + 0.1)
-
 # Bonferroni-adjusted pairwise t-tests (alternative)
 pairwise.t.test(pain_data$pain_reduction, pain_data$treatment,
                 p.adjust.method = "bonferroni")
+
+
+
+
+## -----------------------------------------------------------------------------
+#| code-fold: true
+#| code-summary: "Show Tukey CI plot code"
+par(mar = c(5, 11, 3, 2))
+plot(tukey_results, las = 1, col = "#2c6e91")
+par(mar = c(5, 4, 4, 2) + 0.1)
 

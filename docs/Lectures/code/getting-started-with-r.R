@@ -162,15 +162,16 @@ subset(patient_data, age > 40, select = c(patient_id, age, outcome))
 
 
 ## -----------------------------------------------------------------------------
-# Add a new column
-patient_data$age_group <- ifelse(patient_data$age >= 50, "Older", "Younger")
+# Add a new categorical column and convert to a factor
+patient_data$age_group <- as.factor(ifelse(patient_data$age >= 50, "Older", "Younger"))
+
+# Vectorized arithmetic (multiplication, division, and exponents)
+patient_data$outcome_doubled <- patient_data$outcome * 2
+height_m <- c(165, 175) / 100
+bmi_example <- c(68, 80) / (height_m^2)
+round(bmi_example, 1)
 
 # View the updated data
-patient_data
-
-# Create a new variable based on calculations
-patient_data$outcome_doubled <- patient_data$outcome * 2
-
 patient_data
 
 
@@ -306,6 +307,8 @@ table(recovery_data$treatment, recovery_data$age_group)
 
 
 ## -----------------------------------------------------------------------------
+#| code-fold: true
+#| code-summary: "Show boxplot code"
 boxplot(recovery_days ~ treatment,
         data = recovery_data,
         main = "Recovery Days by Treatment",
@@ -317,6 +320,8 @@ boxplot(recovery_days ~ treatment,
         frame.plot = FALSE)
 grid(nx = NA, ny = NULL, col = "#e5e7eb", lty = 1)
 
+
+## -----------------------------------------------------------------------------
 # Preview of One-Way ANOVA
 anova_result <- aov(recovery_days ~ treatment, data = recovery_data)
 summary(anova_result)

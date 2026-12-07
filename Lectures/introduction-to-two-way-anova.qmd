@@ -143,6 +143,8 @@ aggregate(Strength ~ Grind + Temperature, data = coffee, FUN = mean)
 ### 2. Interaction Plot
 
 ```{r}
+#| code-fold: true
+#| code-summary: "Show interaction plot code"
 interaction.plot(
   x.factor = coffee$Grind,
   trace.factor = coffee$Temperature,
@@ -162,6 +164,11 @@ interaction.plot(
 grid(col = "#e5e7eb", lty = 1)
 ```
 
+**How to Read an Interaction Plot:**
+
+- **Roughly parallel lines** suggest little or no interaction (the difference between `Hot` and `Cold` is similar across all grinds).
+- **Diverging or crossing lines** suggest a potential interaction. Here, the gap between `Hot` and `Cold` widens substantially for `Fine` grind compared to `Coarse` grind.
+
 ### 3. Two-Way ANOVA & Assumptions
 
 ```{r, message=FALSE, warning=FALSE}
@@ -173,11 +180,47 @@ shapiro.test(residuals(model))
 car::leveneTest(Strength ~ Grind * Temperature, data = coffee)
 ```
 
+**Formatted Two-Way ANOVA Table:**
+
+```{r}
+#| echo: false
+#| purl: false
+knitr::kable(
+  broom::tidy(model),
+  digits = 3,
+  col.names = c("Term", "df", "Sum Sq", "Mean Sq", "F", "p-value")
+)
+```
+
+**Interpretation:** All three effects are statistically significant — including the `Grind:Temperature` interaction ($F(2, 42) = 14.62, p < 0.001$). Residual normality ($p = 0.59$) and homogeneity of variances are met. Because the interaction is significant, we proceed to cell-to-cell Tukey post-hoc comparisons.
+
 ### 4. Tukey Post-Hoc
 
 ```{r}
-TukeyHSD(model)
+tk <- TukeyHSD(model)
+tk
 ```
+
+**Key Cell-to-Cell Comparisons (`Grind:Temperature`, $p_{\text{adj}} < 0.05$):**
+
+```{r}
+#| echo: false
+#| purl: false
+tk_int <- broom::tidy(tk)
+tk_int <- tk_int[tk_int$term == "Grind:Temperature" & tk_int$adj.p.value < 0.05,
+                 c("contrast", "estimate", "conf.low", "conf.high", "adj.p.value")]
+knitr::kable(
+  tk_int,
+  digits = 3,
+  row.names = FALSE,
+  col.names = c("Cell Comparison (Cell 1 - Cell 2)", "Mean Diff", "95% CI Lower", "95% CI Upper", "Adjusted p-value")
+)
+```
+
+::: {.callout-tip}
+## Reading `TukeyHSD()` Interaction Labels
+A label like `Fine:Hot-Fine:Cold` means **Cell 1 (`Fine:Hot`) minus Cell 2 (`Fine:Cold`)**. A positive `diff` means the first cell has a higher mean than the second cell; a negative `diff` means the first cell is lower. Here, `Fine:Hot` has significantly higher brew strength than `Fine:Cold` ($p_{\text{adj}} < 0.001$), whereas `Coarse:Hot` vs. `Coarse:Cold` does not differ significantly — confirming the interaction!
+:::
 
 :::
 

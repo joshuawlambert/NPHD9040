@@ -4,8 +4,10 @@ library(car)
 mlr_data <- read.csv("../course_data/mlr_ex1.csv")
 head(mlr_data)
 
-# Correlation matrix
+# Correlation matrix (scan the Recovery_Time column for strongest bivariate associations)
 round(cor(mlr_data), 2)
+
+
 
 
 ## -----------------------------------------------------------------------------
@@ -15,12 +17,19 @@ summary(fit)
 confint(fit)
 
 
-## ----fig.height=6-------------------------------------------------------------
-# Multicollinearity (VIF) and residual normality
+
+
+
+
+## -----------------------------------------------------------------------------
+# Multicollinearity (VIF < 5 indicates no concern) and residual normality (p > 0.05)
 vif(fit)
 shapiro.test(residuals(fit))
 
-# 2x2 diagnostic plots
+
+## ----fig.height=6-------------------------------------------------------------
+#| code-fold: true
+#| code-summary: "Show 2x2 diagnostic plot code"
 par(mfrow = c(2, 2))
 plot(fit)
 par(mfrow = c(1, 1))

@@ -41,6 +41,7 @@ $$r = \frac{\sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum_{i=1}^{n} 
 - **$r = +1$:** Perfect positive linear correlation
 - **$r = -1$:** Perfect negative linear correlation
 - **$r = 0$:** No linear correlation
+- **Rule-of-thumb magnitude (Cohen):** $|r| \approx 0.1$ weak, $|r| \approx 0.3$ moderate, $|r| \ge 0.5$ strong.
 
 In R, compute Pearson correlation with `cor(x, y)`.
 
@@ -102,8 +103,13 @@ head(slr_data)
 # Pearson correlation
 round(cor(slr_data$BMI, slr_data$BP), 3)
 
-# Fit model and overlay regression line
+# Fit model
 fit1 <- lm(BP ~ BMI, data = slr_data)
+```
+
+```{r}
+#| code-fold: true
+#| code-summary: "Show scatterplot code"
 plot(slr_data$BMI, slr_data$BP,
      main = "BMI vs. Systolic Blood Pressure",
      xlab = "BMI (kg/m^2)",
@@ -121,9 +127,25 @@ summary(fit1)
 confint(fit1)
 ```
 
+**Formatted Regression Coefficients Table:**
+
+```{r}
+#| echo: false
+#| purl: false
+knitr::kable(
+  broom::tidy(fit1, conf.int = TRUE),
+  digits = 3,
+  col.names = c("Term", "Estimate", "SE", "t", "p-value", "95% CI Lower", "95% CI Upper")
+)
+```
+
+**Fitted Equation:** $\widehat{\text{BP}} = 84.72 + 1.61 \times \text{BMI}$
+
 ### 3. Residual Diagnostics
 
 ```{r, fig.width=8.5, fig.height=4.3}
+#| code-fold: true
+#| code-summary: "Show diagnostic plot code"
 par(mfrow = c(1, 2))
 plot(fit1, which = 1, caption = "", main = "Residuals vs. Fitted",
      pch = 19, col = rgb(0.17, 0.43, 0.57, 0.7))

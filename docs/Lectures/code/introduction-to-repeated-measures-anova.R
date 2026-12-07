@@ -13,6 +13,8 @@ aggregate(BP ~ Time, data = rm_data,
 
 
 ## ----fig.width=8.5, fig.height=4.4--------------------------------------------
+#| code-fold: true
+#| code-summary: "Show plot code"
 par(mfrow = c(1, 2))
 boxplot(BP ~ Time, data = rm_data,
         main = "Systolic BP Across Time",
@@ -41,15 +43,19 @@ rm_model <- aov(BP ~ Time + Error(Subject/Time), data = rm_data)
 summary(rm_model)
 
 
-## ----eval=FALSE---------------------------------------------------------------
-# # Optional: ezANOVA also reports Mauchly's Sphericity & Greenhouse-Geisser corrections
-# library(ez)
-# ezANOVA(data = rm_data, dv = BP, wid = Subject, within = Time)
+
+
+## ----message=FALSE, warning=FALSE---------------------------------------------
+library(ez)
+ezANOVA(data = rm_data, dv = BP, wid = Subject, within = Time)
 
 
 ## -----------------------------------------------------------------------------
-pairwise.t.test(rm_data$BP, rm_data$Time,
-                paired = TRUE, p.adjust.method = "bonferroni")
+pw_rm <- pairwise.t.test(rm_data$BP, rm_data$Time,
+                         paired = TRUE, p.adjust.method = "bonferroni")
+pw_rm
+
+
 
 
 ## ----eval=FALSE---------------------------------------------------------------

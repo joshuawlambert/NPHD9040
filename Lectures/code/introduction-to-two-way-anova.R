@@ -11,6 +11,8 @@ aggregate(Strength ~ Grind + Temperature, data = coffee, FUN = mean)
 
 
 ## -----------------------------------------------------------------------------
+#| code-fold: true
+#| code-summary: "Show interaction plot code"
 interaction.plot(
   x.factor = coffee$Grind,
   trace.factor = coffee$Temperature,
@@ -39,8 +41,13 @@ shapiro.test(residuals(model))
 car::leveneTest(Strength ~ Grind * Temperature, data = coffee)
 
 
+
+
 ## -----------------------------------------------------------------------------
-TukeyHSD(model)
+tk <- TukeyHSD(model)
+tk
+
+
 
 
 ## ----eval=FALSE---------------------------------------------------------------

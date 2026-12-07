@@ -1,4 +1,6 @@
 ## ----message=FALSE------------------------------------------------------------
+#| code-fold: true
+#| code-summary: "Show plot code"
 library(ggplot2)
 set.seed(123)
 nonparallel_data <- data.frame(
@@ -16,6 +18,8 @@ ggplot(nonparallel_data, aes(x = pre_stress, y = post_stress, color = group)) +
 
 
 ## ----message=FALSE------------------------------------------------------------
+#| code-fold: true
+#| code-summary: "Show plot code"
 ancova_data <- read.csv("../course_data/ancova_ex1.csv")
 ancova_data$group <- as.factor(ancova_data$group)
 
@@ -49,6 +53,8 @@ partial_eta_sq <- ancova_tab[c("pre_stress", "group"), "Sum Sq"] /
   (ancova_tab[c("pre_stress", "group"), "Sum Sq"] + ss_err)
 names(partial_eta_sq) <- c("pre_stress", "group")
 round(partial_eta_sq, 3)
+
+
 
 
 ## ----message=FALSE, warning=FALSE---------------------------------------------

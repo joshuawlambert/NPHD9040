@@ -28,7 +28,12 @@ Repeated-Measures ANOVA examines changes in a **continuous dependent variable** 
 ### Structure of a Repeated-Measures Design
 
 - **Within-Subjects Factor:** The variable representing repeated time points or conditions (e.g., `Time`: `Baseline`, `Week1`, `Week3`).
-- **Subject Identifier (`Subject`):** A categorical ID (`as.factor(Subject)`) telling R which rows belong to the same person. **Never leave `Subject` as numeric** — if numeric, R treats ID numbers as a continuous predictor rather than a grouping factor!
+- **Subject Identifier (`Subject`):** A categorical ID (`as.factor(Subject)`) telling R which rows belong to the same person.
+
+::: {.callout-warning}
+## Always Convert `Subject` to a Factor!
+If `Subject` is left as numeric (`1, 2, ..., 20`), R treats patient ID numbers as a continuous linear predictor instead of separate individuals — producing the wrong degrees of freedom and invalid $F$-tests. Always run `rm_data$Subject <- as.factor(rm_data$Subject)` before fitting the model.
+:::
 
 ## Assumptions and Sphericity {#assumptions-and-sphericity}
 
@@ -110,6 +115,8 @@ aggregate(BP ~ Time, data = rm_data,
 ### 2. Boxplot & Spaghetti Plot
 
 ```{r, fig.width=8.5, fig.height=4.4}
+#| code-fold: true
+#| code-summary: "Show plot code"
 par(mfrow = c(1, 2))
 boxplot(BP ~ Time, data = rm_data,
         main = "Systolic BP Across Time",
@@ -140,18 +147,55 @@ rm_model <- aov(BP ~ Time + Error(Subject/Time), data = rm_data)
 summary(rm_model)
 ```
 
-```{r, eval=FALSE}
-# Optional: ezANOVA also reports Mauchly's Sphericity & Greenhouse-Geisser corrections
+**Formatted Repeated-Measures ANOVA Table:**
+
+```{r}
+#| echo: false
+#| purl: false
+rm_tbl <- broom::tidy(rm_model)
+knitr::kable(
+  rm_tbl,
+  digits = 3,
+  col.names = c("Stratum", "Term", "df", "Sum Sq", "Mean Sq", "F", "p-value")
+)
+```
+
+::: {.callout-note}
+## Reading the Two Strata in `summary(rm_model)`
+- **`Error: Subject`** captures between-person baseline variability (patients starting with higher vs. lower BP).
+- **`Error: Subject:Time`** is the within-subjects table where you read the **$F$-statistic, degrees of freedom ($df_{\text{Time}}, df_{\text{Error}}$), and $p$-value** for `Time`.
+:::
+
+**Checking Sphericity with `ez::ezANOVA()`:**
+
+```{r, message=FALSE, warning=FALSE}
 library(ez)
 ezANOVA(data = rm_data, dv = BP, wid = Subject, within = Time)
 ```
 
+Because Mauchly's Test for Sphericity is non-significant ($p > 0.05$), sphericity holds and the standard `Time` $p$-value can be reported directly (if Mauchly's $p < 0.05$, report the Greenhouse-Geisser `p[GG]` row instead).
+
 ### 4. Paired Post-Hoc
 
 ```{r}
-pairwise.t.test(rm_data$BP, rm_data$Time,
-                paired = TRUE, p.adjust.method = "bonferroni")
+pw_rm <- pairwise.t.test(rm_data$BP, rm_data$Time,
+                         paired = TRUE, p.adjust.method = "bonferroni")
+pw_rm
 ```
+
+**Formatted Pairwise Comparisons Table:**
+
+```{r}
+#| echo: false
+#| purl: false
+knitr::kable(
+  broom::tidy(pw_rm),
+  digits = 4,
+  col.names = c("Time 1", "Time 2", "Bonferroni Adjusted p-value")
+)
+```
+
+**How to Read the Pairwise Matrix:** Each cell shows the Bonferroni-adjusted $p$-value comparing the row time point against the column time point. Here, systolic BP dropped significantly from `Baseline` to `Week1` ($p < 0.001$), from `Week1` to `Week3` ($p < 0.001$), and overall from `Baseline` to `Week3` ($p < 0.001$).
 
 :::
 
