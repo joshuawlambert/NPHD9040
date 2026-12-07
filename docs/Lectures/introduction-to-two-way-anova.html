@@ -469,10 +469,6 @@ window.Quarto = {
 <section id="f-ratios" class="level3">
 <h3 class="anchored" data-anchor-id="f-ratios"><span class="math inline">\(F\)</span>-Ratios</h3>
 <p><span class="math display">\[F_A = \frac{MSA}{MSE}, \qquad F_B = \frac{MSB}{MSE}, \qquad F_{AB} = \frac{MSAB}{MSE}\]</span></p>
-<p><a href="http://modeling.nursing.uc.edu/anova_2w_app_1/" class="btn btn-primary" target="_blank"><strong>Open Two-Way ANOVA App</strong></a></p>
-<blockquote class="blockquote">
-<p>Note: This app is served over HTTP (not HTTPS), so it cannot be embedded on the course site (GitHub Pages uses HTTPS). Use the button above to open it in a new tab.</p>
-</blockquote>
 </section>
 </section>
 <section id="effect-sizes-eta2-and-eta_p2" class="level2">
@@ -1393,155 +1389,151 @@ Medium:Hot-Fine:Hot     -0.46000 -0.6590177 -0.2609823 0.0000003</code></pre>
 <span id="cb14-97"><a href="#cb14-97" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-98"><a href="#cb14-98" aria-hidden="true" tabindex="-1"></a>$$F_A = \frac{MSA}{MSE}, \qquad F_B = \frac{MSB}{MSE}, \qquad F_{AB} = \frac{MSAB}{MSE}$$</span>
 <span id="cb14-99"><a href="#cb14-99" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-100"><a href="#cb14-100" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">**Open Two-Way ANOVA App**</span><span class="co">](http://modeling.nursing.uc.edu/anova_2w_app_1/)</span>{ .btn .btn-primary target="_blank" }</span>
+<span id="cb14-100"><a href="#cb14-100" aria-hidden="true" tabindex="-1"></a><span class="fu">## Effect Sizes ($\eta^2$ and $\eta_p^2$)</span></span>
 <span id="cb14-101"><a href="#cb14-101" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-102"><a href="#cb14-102" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; Note: This app is served over HTTP (not HTTPS), so it cannot be embedded on the course site (GitHub Pages uses HTTPS). Use the button above to open it in a new tab.</span></span>
-<span id="cb14-103"><a href="#cb14-103" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-104"><a href="#cb14-104" aria-hidden="true" tabindex="-1"></a><span class="fu">## Effect Sizes ($\eta^2$ and $\eta_p^2$)</span></span>
-<span id="cb14-105"><a href="#cb14-105" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-106"><a href="#cb14-106" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Eta-Squared ($\eta^2$):** Proportion of total variance explained:</span>
-<span id="cb14-107"><a href="#cb14-107" aria-hidden="true" tabindex="-1"></a>  $$\eta^2_A = \frac{SSA}{SST}, \qquad \eta^2_B = \frac{SSB}{SST}, \qquad \eta^2_{AB} = \frac{SSAB}{SST}$$</span>
-<span id="cb14-108"><a href="#cb14-108" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Partial Eta-Squared ($\eta_p^2$):** Proportion of variance explained after removing other model effects:</span>
-<span id="cb14-109"><a href="#cb14-109" aria-hidden="true" tabindex="-1"></a>  $$\eta^2_{p,\text{effect}} = \frac{SS_{\text{effect}}}{SS_{\text{effect}} + SSE}$$</span>
+<span id="cb14-102"><a href="#cb14-102" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Eta-Squared ($\eta^2$):** Proportion of total variance explained:</span>
+<span id="cb14-103"><a href="#cb14-103" aria-hidden="true" tabindex="-1"></a>  $$\eta^2_A = \frac{SSA}{SST}, \qquad \eta^2_B = \frac{SSB}{SST}, \qquad \eta^2_{AB} = \frac{SSAB}{SST}$$</span>
+<span id="cb14-104"><a href="#cb14-104" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Partial Eta-Squared ($\eta_p^2$):** Proportion of variance explained after removing other model effects:</span>
+<span id="cb14-105"><a href="#cb14-105" aria-hidden="true" tabindex="-1"></a>  $$\eta^2_{p,\text{effect}} = \frac{SS_{\text{effect}}}{SS_{\text{effect}} + SSE}$$</span>
+<span id="cb14-106"><a href="#cb14-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-107"><a href="#cb14-107" aria-hidden="true" tabindex="-1"></a><span class="fu">## Post-Hoc Analysis {#post-hoc-analysis}</span></span>
+<span id="cb14-108"><a href="#cb14-108" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-109"><a href="#cb14-109" aria-hidden="true" tabindex="-1"></a>When a main effect or interaction is statistically significant, **Tukey's Honestly Significant Difference (HSD)** identifies which specific group or cell pairs differ while controlling the family-wise Type I error rate:</span>
 <span id="cb14-110"><a href="#cb14-110" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-111"><a href="#cb14-111" aria-hidden="true" tabindex="-1"></a><span class="fu">## Post-Hoc Analysis {#post-hoc-analysis}</span></span>
+<span id="cb14-111"><a href="#cb14-111" aria-hidden="true" tabindex="-1"></a>$$HSD = q \sqrt{\frac{MSE}{n}}$$</span>
 <span id="cb14-112"><a href="#cb14-112" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-113"><a href="#cb14-113" aria-hidden="true" tabindex="-1"></a>When a main effect or interaction is statistically significant, **Tukey's Honestly Significant Difference (HSD)** identifies which specific group or cell pairs differ while controlling the family-wise Type I error rate:</span>
+<span id="cb14-113"><a href="#cb14-113" aria-hidden="true" tabindex="-1"></a>where $q$ is the studentized range critical value and $n$ is the per-cell sample size.</span>
 <span id="cb14-114"><a href="#cb14-114" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-115"><a href="#cb14-115" aria-hidden="true" tabindex="-1"></a>$$HSD = q \sqrt{\frac{MSE}{n}}$$</span>
+<span id="cb14-115"><a href="#cb14-115" aria-hidden="true" tabindex="-1"></a>In R, <span class="in">`TukeyHSD(model)`</span> returns three tables: pairwise comparisons for Factor A, Factor B, and the **`A:B` interaction cells**. When the interaction is significant, focus on the **`A:B` section** (e.g., comparing <span class="in">`Fine:Hot`</span> vs. <span class="in">`Fine:Cold`</span>) to explain how one factor's effect changes across levels of the other factor.</span>
 <span id="cb14-116"><a href="#cb14-116" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-117"><a href="#cb14-117" aria-hidden="true" tabindex="-1"></a>where $q$ is the studentized range critical value and $n$ is the per-cell sample size.</span>
+<span id="cb14-117"><a href="#cb14-117" aria-hidden="true" tabindex="-1"></a><span class="fu">## Worked Example in R {#worked-example-in-r}</span></span>
 <span id="cb14-118"><a href="#cb14-118" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-119"><a href="#cb14-119" aria-hidden="true" tabindex="-1"></a>In R, <span class="in">`TukeyHSD(model)`</span> returns three tables: pairwise comparisons for Factor A, Factor B, and the **`A:B` interaction cells**. When the interaction is significant, focus on the **`A:B` section** (e.g., comparing <span class="in">`Fine:Hot`</span> vs. <span class="in">`Fine:Cold`</span>) to explain how one factor's effect changes across levels of the other factor.</span>
+<span id="cb14-119"><a href="#cb14-119" aria-hidden="true" tabindex="-1"></a>Below is a complete Two-Way ANOVA workflow using the course dataset <span class="in">`coffee_data.csv`</span> (<span class="in">`Grind`</span>: <span class="in">`Coarse`</span>, <span class="in">`Medium`</span>, <span class="in">`Fine`</span> $\times$ <span class="in">`Temperature`</span>: <span class="in">`Cold`</span>, <span class="in">`Hot`</span> predicting brew <span class="in">`Strength`</span>).</span>
 <span id="cb14-120"><a href="#cb14-120" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-121"><a href="#cb14-121" aria-hidden="true" tabindex="-1"></a><span class="fu">## Worked Example in R {#worked-example-in-r}</span></span>
+<span id="cb14-121"><a href="#cb14-121" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">a</span><span class="ot"> href</span><span class="op">=</span><span class="st">"../course_data/coffee_data.csv"</span><span class="ot"> download</span><span class="op">=</span><span class="st">"coffee_data.csv"</span><span class="ot"> class</span><span class="op">=</span><span class="st">"btn btn-success"</span><span class="dt">&gt;</span>Download Example Data (coffee_data.csv)<span class="dt">&lt;/</span><span class="kw">a</span><span class="dt">&gt;</span></span>
 <span id="cb14-122"><a href="#cb14-122" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-123"><a href="#cb14-123" aria-hidden="true" tabindex="-1"></a>Below is a complete Two-Way ANOVA workflow using the course dataset <span class="in">`coffee_data.csv`</span> (<span class="in">`Grind`</span>: <span class="in">`Coarse`</span>, <span class="in">`Medium`</span>, <span class="in">`Fine`</span> $\times$ <span class="in">`Temperature`</span>: <span class="in">`Cold`</span>, <span class="in">`Hot`</span> predicting brew <span class="in">`Strength`</span>).</span>
+<span id="cb14-123"><a href="#cb14-123" aria-hidden="true" tabindex="-1"></a>::: {.panel-tabset}</span>
 <span id="cb14-124"><a href="#cb14-124" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-125"><a href="#cb14-125" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">a</span><span class="ot"> href</span><span class="op">=</span><span class="st">"../course_data/coffee_data.csv"</span><span class="ot"> download</span><span class="op">=</span><span class="st">"coffee_data.csv"</span><span class="ot"> class</span><span class="op">=</span><span class="st">"btn btn-success"</span><span class="dt">&gt;</span>Download Example Data (coffee_data.csv)<span class="dt">&lt;/</span><span class="kw">a</span><span class="dt">&gt;</span></span>
+<span id="cb14-125"><a href="#cb14-125" aria-hidden="true" tabindex="-1"></a><span class="fu">### 1. Data &amp; Cell Means</span></span>
 <span id="cb14-126"><a href="#cb14-126" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-127"><a href="#cb14-127" aria-hidden="true" tabindex="-1"></a>::: {.panel-tabset}</span>
-<span id="cb14-128"><a href="#cb14-128" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-129"><a href="#cb14-129" aria-hidden="true" tabindex="-1"></a><span class="fu">### 1. Data &amp; Cell Means</span></span>
-<span id="cb14-130"><a href="#cb14-130" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-131"><a href="#cb14-131" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, message=FALSE, warning=FALSE}</span></span>
-<span id="cb14-132"><a href="#cb14-132" aria-hidden="true" tabindex="-1"></a>coffee <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"../course_data/coffee_data.csv"</span>)</span>
-<span id="cb14-133"><a href="#cb14-133" aria-hidden="true" tabindex="-1"></a>coffee<span class="sc">$</span>Grind <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(coffee<span class="sc">$</span>Grind)</span>
-<span id="cb14-134"><a href="#cb14-134" aria-hidden="true" tabindex="-1"></a>coffee<span class="sc">$</span>Temperature <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(coffee<span class="sc">$</span>Temperature)</span>
-<span id="cb14-135"><a href="#cb14-135" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-136"><a href="#cb14-136" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(coffee)</span>
-<span id="cb14-137"><a href="#cb14-137" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(coffee<span class="sc">$</span>Grind, coffee<span class="sc">$</span>Temperature)</span>
+<span id="cb14-127"><a href="#cb14-127" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, message=FALSE, warning=FALSE}</span></span>
+<span id="cb14-128"><a href="#cb14-128" aria-hidden="true" tabindex="-1"></a>coffee <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"../course_data/coffee_data.csv"</span>)</span>
+<span id="cb14-129"><a href="#cb14-129" aria-hidden="true" tabindex="-1"></a>coffee<span class="sc">$</span>Grind <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(coffee<span class="sc">$</span>Grind)</span>
+<span id="cb14-130"><a href="#cb14-130" aria-hidden="true" tabindex="-1"></a>coffee<span class="sc">$</span>Temperature <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(coffee<span class="sc">$</span>Temperature)</span>
+<span id="cb14-131"><a href="#cb14-131" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-132"><a href="#cb14-132" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(coffee)</span>
+<span id="cb14-133"><a href="#cb14-133" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(coffee<span class="sc">$</span>Grind, coffee<span class="sc">$</span>Temperature)</span>
+<span id="cb14-134"><a href="#cb14-134" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-135"><a href="#cb14-135" aria-hidden="true" tabindex="-1"></a><span class="co"># Cell means across Grind x Temperature</span></span>
+<span id="cb14-136"><a href="#cb14-136" aria-hidden="true" tabindex="-1"></a><span class="fu">aggregate</span>(Strength <span class="sc">~</span> Grind <span class="sc">+</span> Temperature, <span class="at">data =</span> coffee, <span class="at">FUN =</span> mean)</span>
+<span id="cb14-137"><a href="#cb14-137" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb14-138"><a href="#cb14-138" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-139"><a href="#cb14-139" aria-hidden="true" tabindex="-1"></a><span class="co"># Cell means across Grind x Temperature</span></span>
-<span id="cb14-140"><a href="#cb14-140" aria-hidden="true" tabindex="-1"></a><span class="fu">aggregate</span>(Strength <span class="sc">~</span> Grind <span class="sc">+</span> Temperature, <span class="at">data =</span> coffee, <span class="at">FUN =</span> mean)</span>
-<span id="cb14-141"><a href="#cb14-141" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb14-142"><a href="#cb14-142" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-143"><a href="#cb14-143" aria-hidden="true" tabindex="-1"></a><span class="fu">### 2. Interaction Plot</span></span>
-<span id="cb14-144"><a href="#cb14-144" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-147"><a href="#cb14-147" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb14-148"><a href="#cb14-148" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: true</span></span>
-<span id="cb14-149"><a href="#cb14-149" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: "Show interaction plot code"</span></span>
-<span id="cb14-150"><a href="#cb14-150" aria-hidden="true" tabindex="-1"></a><span class="fu">interaction.plot</span>(</span>
-<span id="cb14-151"><a href="#cb14-151" aria-hidden="true" tabindex="-1"></a>  <span class="at">x.factor =</span> coffee<span class="sc">$</span>Grind,</span>
-<span id="cb14-152"><a href="#cb14-152" aria-hidden="true" tabindex="-1"></a>  <span class="at">trace.factor =</span> coffee<span class="sc">$</span>Temperature,</span>
-<span id="cb14-153"><a href="#cb14-153" aria-hidden="true" tabindex="-1"></a>  <span class="at">response =</span> coffee<span class="sc">$</span>Strength,</span>
-<span id="cb14-154"><a href="#cb14-154" aria-hidden="true" tabindex="-1"></a>  <span class="at">fun =</span> mean,</span>
-<span id="cb14-155"><a href="#cb14-155" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">"b"</span>,</span>
-<span id="cb14-156"><a href="#cb14-156" aria-hidden="true" tabindex="-1"></a>  <span class="at">pch =</span> <span class="fu">c</span>(<span class="dv">19</span>, <span class="dv">17</span>),</span>
-<span id="cb14-157"><a href="#cb14-157" aria-hidden="true" tabindex="-1"></a>  <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#2c6e91"</span>, <span class="st">"#d95f5f"</span>),</span>
-<span id="cb14-158"><a href="#cb14-158" aria-hidden="true" tabindex="-1"></a>  <span class="at">lwd =</span> <span class="fl">2.4</span>,</span>
-<span id="cb14-159"><a href="#cb14-159" aria-hidden="true" tabindex="-1"></a>  <span class="at">las =</span> <span class="dv">1</span>,</span>
-<span id="cb14-160"><a href="#cb14-160" aria-hidden="true" tabindex="-1"></a>  <span class="at">bty =</span> <span class="st">"l"</span>,</span>
-<span id="cb14-161"><a href="#cb14-161" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlab =</span> <span class="st">"Coffee Grind"</span>,</span>
-<span id="cb14-162"><a href="#cb14-162" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab =</span> <span class="st">"Mean Brew Strength"</span>,</span>
-<span id="cb14-163"><a href="#cb14-163" aria-hidden="true" tabindex="-1"></a>  <span class="at">trace.label =</span> <span class="st">"Temperature"</span>,</span>
-<span id="cb14-164"><a href="#cb14-164" aria-hidden="true" tabindex="-1"></a>  <span class="at">main =</span> <span class="st">"Interaction Plot: Grind x Temperature on Coffee Strength"</span></span>
-<span id="cb14-165"><a href="#cb14-165" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb14-166"><a href="#cb14-166" aria-hidden="true" tabindex="-1"></a><span class="fu">grid</span>(<span class="at">col =</span> <span class="st">"#e5e7eb"</span>, <span class="at">lty =</span> <span class="dv">1</span>)</span>
-<span id="cb14-167"><a href="#cb14-167" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb14-168"><a href="#cb14-168" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-169"><a href="#cb14-169" aria-hidden="true" tabindex="-1"></a>**How to Read an Interaction Plot:**</span>
-<span id="cb14-170"><a href="#cb14-170" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-171"><a href="#cb14-171" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Roughly parallel lines** suggest little or no interaction (the difference between <span class="in">`Hot`</span> and <span class="in">`Cold`</span> is similar across all grinds).</span>
-<span id="cb14-172"><a href="#cb14-172" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Diverging or crossing lines** suggest a potential interaction. Here, the gap between <span class="in">`Hot`</span> and <span class="in">`Cold`</span> widens substantially for <span class="in">`Fine`</span> grind compared to <span class="in">`Coarse`</span> grind.</span>
-<span id="cb14-173"><a href="#cb14-173" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-174"><a href="#cb14-174" aria-hidden="true" tabindex="-1"></a><span class="fu">### 3. Two-Way ANOVA &amp; Assumptions</span></span>
+<span id="cb14-139"><a href="#cb14-139" aria-hidden="true" tabindex="-1"></a><span class="fu">### 2. Interaction Plot</span></span>
+<span id="cb14-140"><a href="#cb14-140" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-143"><a href="#cb14-143" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb14-144"><a href="#cb14-144" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: true</span></span>
+<span id="cb14-145"><a href="#cb14-145" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: "Show interaction plot code"</span></span>
+<span id="cb14-146"><a href="#cb14-146" aria-hidden="true" tabindex="-1"></a><span class="fu">interaction.plot</span>(</span>
+<span id="cb14-147"><a href="#cb14-147" aria-hidden="true" tabindex="-1"></a>  <span class="at">x.factor =</span> coffee<span class="sc">$</span>Grind,</span>
+<span id="cb14-148"><a href="#cb14-148" aria-hidden="true" tabindex="-1"></a>  <span class="at">trace.factor =</span> coffee<span class="sc">$</span>Temperature,</span>
+<span id="cb14-149"><a href="#cb14-149" aria-hidden="true" tabindex="-1"></a>  <span class="at">response =</span> coffee<span class="sc">$</span>Strength,</span>
+<span id="cb14-150"><a href="#cb14-150" aria-hidden="true" tabindex="-1"></a>  <span class="at">fun =</span> mean,</span>
+<span id="cb14-151"><a href="#cb14-151" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">"b"</span>,</span>
+<span id="cb14-152"><a href="#cb14-152" aria-hidden="true" tabindex="-1"></a>  <span class="at">pch =</span> <span class="fu">c</span>(<span class="dv">19</span>, <span class="dv">17</span>),</span>
+<span id="cb14-153"><a href="#cb14-153" aria-hidden="true" tabindex="-1"></a>  <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#2c6e91"</span>, <span class="st">"#d95f5f"</span>),</span>
+<span id="cb14-154"><a href="#cb14-154" aria-hidden="true" tabindex="-1"></a>  <span class="at">lwd =</span> <span class="fl">2.4</span>,</span>
+<span id="cb14-155"><a href="#cb14-155" aria-hidden="true" tabindex="-1"></a>  <span class="at">las =</span> <span class="dv">1</span>,</span>
+<span id="cb14-156"><a href="#cb14-156" aria-hidden="true" tabindex="-1"></a>  <span class="at">bty =</span> <span class="st">"l"</span>,</span>
+<span id="cb14-157"><a href="#cb14-157" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlab =</span> <span class="st">"Coffee Grind"</span>,</span>
+<span id="cb14-158"><a href="#cb14-158" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab =</span> <span class="st">"Mean Brew Strength"</span>,</span>
+<span id="cb14-159"><a href="#cb14-159" aria-hidden="true" tabindex="-1"></a>  <span class="at">trace.label =</span> <span class="st">"Temperature"</span>,</span>
+<span id="cb14-160"><a href="#cb14-160" aria-hidden="true" tabindex="-1"></a>  <span class="at">main =</span> <span class="st">"Interaction Plot: Grind x Temperature on Coffee Strength"</span></span>
+<span id="cb14-161"><a href="#cb14-161" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-162"><a href="#cb14-162" aria-hidden="true" tabindex="-1"></a><span class="fu">grid</span>(<span class="at">col =</span> <span class="st">"#e5e7eb"</span>, <span class="at">lty =</span> <span class="dv">1</span>)</span>
+<span id="cb14-163"><a href="#cb14-163" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-164"><a href="#cb14-164" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-165"><a href="#cb14-165" aria-hidden="true" tabindex="-1"></a>**How to Read an Interaction Plot:**</span>
+<span id="cb14-166"><a href="#cb14-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-167"><a href="#cb14-167" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Roughly parallel lines** suggest little or no interaction (the difference between <span class="in">`Hot`</span> and <span class="in">`Cold`</span> is similar across all grinds).</span>
+<span id="cb14-168"><a href="#cb14-168" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Diverging or crossing lines** suggest a potential interaction. Here, the gap between <span class="in">`Hot`</span> and <span class="in">`Cold`</span> widens substantially for <span class="in">`Fine`</span> grind compared to <span class="in">`Coarse`</span> grind.</span>
+<span id="cb14-169"><a href="#cb14-169" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-170"><a href="#cb14-170" aria-hidden="true" tabindex="-1"></a><span class="fu">### 3. Two-Way ANOVA &amp; Assumptions</span></span>
+<span id="cb14-171"><a href="#cb14-171" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-172"><a href="#cb14-172" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, message=FALSE, warning=FALSE}</span></span>
+<span id="cb14-173"><a href="#cb14-173" aria-hidden="true" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">aov</span>(Strength <span class="sc">~</span> Grind <span class="sc">*</span> Temperature, <span class="at">data =</span> coffee)</span>
+<span id="cb14-174"><a href="#cb14-174" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model)</span>
 <span id="cb14-175"><a href="#cb14-175" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-176"><a href="#cb14-176" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, message=FALSE, warning=FALSE}</span></span>
-<span id="cb14-177"><a href="#cb14-177" aria-hidden="true" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">aov</span>(Strength <span class="sc">~</span> Grind <span class="sc">*</span> Temperature, <span class="at">data =</span> coffee)</span>
-<span id="cb14-178"><a href="#cb14-178" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model)</span>
-<span id="cb14-179"><a href="#cb14-179" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-180"><a href="#cb14-180" aria-hidden="true" tabindex="-1"></a><span class="co"># Check residual normality and homogeneity of variances</span></span>
-<span id="cb14-181"><a href="#cb14-181" aria-hidden="true" tabindex="-1"></a><span class="fu">shapiro.test</span>(<span class="fu">residuals</span>(model))</span>
-<span id="cb14-182"><a href="#cb14-182" aria-hidden="true" tabindex="-1"></a>car<span class="sc">::</span><span class="fu">leveneTest</span>(Strength <span class="sc">~</span> Grind <span class="sc">*</span> Temperature, <span class="at">data =</span> coffee)</span>
-<span id="cb14-183"><a href="#cb14-183" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb14-184"><a href="#cb14-184" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-185"><a href="#cb14-185" aria-hidden="true" tabindex="-1"></a>**Formatted Two-Way ANOVA Table:**</span>
-<span id="cb14-186"><a href="#cb14-186" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-189"><a href="#cb14-189" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb14-190"><a href="#cb14-190" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
-<span id="cb14-191"><a href="#cb14-191" aria-hidden="true" tabindex="-1"></a><span class="co">#| purl: false</span></span>
-<span id="cb14-192"><a href="#cb14-192" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
-<span id="cb14-193"><a href="#cb14-193" aria-hidden="true" tabindex="-1"></a>  broom<span class="sc">::</span><span class="fu">tidy</span>(model),</span>
-<span id="cb14-194"><a href="#cb14-194" aria-hidden="true" tabindex="-1"></a>  <span class="at">digits =</span> <span class="dv">3</span>,</span>
-<span id="cb14-195"><a href="#cb14-195" aria-hidden="true" tabindex="-1"></a>  <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Term"</span>, <span class="st">"df"</span>, <span class="st">"Sum Sq"</span>, <span class="st">"Mean Sq"</span>, <span class="st">"F"</span>, <span class="st">"p-value"</span>)</span>
-<span id="cb14-196"><a href="#cb14-196" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb14-197"><a href="#cb14-197" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-176"><a href="#cb14-176" aria-hidden="true" tabindex="-1"></a><span class="co"># Check residual normality and homogeneity of variances</span></span>
+<span id="cb14-177"><a href="#cb14-177" aria-hidden="true" tabindex="-1"></a><span class="fu">shapiro.test</span>(<span class="fu">residuals</span>(model))</span>
+<span id="cb14-178"><a href="#cb14-178" aria-hidden="true" tabindex="-1"></a>car<span class="sc">::</span><span class="fu">leveneTest</span>(Strength <span class="sc">~</span> Grind <span class="sc">*</span> Temperature, <span class="at">data =</span> coffee)</span>
+<span id="cb14-179"><a href="#cb14-179" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-180"><a href="#cb14-180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-181"><a href="#cb14-181" aria-hidden="true" tabindex="-1"></a>**Formatted Two-Way ANOVA Table:**</span>
+<span id="cb14-182"><a href="#cb14-182" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-185"><a href="#cb14-185" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb14-186"><a href="#cb14-186" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb14-187"><a href="#cb14-187" aria-hidden="true" tabindex="-1"></a><span class="co">#| purl: false</span></span>
+<span id="cb14-188"><a href="#cb14-188" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb14-189"><a href="#cb14-189" aria-hidden="true" tabindex="-1"></a>  broom<span class="sc">::</span><span class="fu">tidy</span>(model),</span>
+<span id="cb14-190"><a href="#cb14-190" aria-hidden="true" tabindex="-1"></a>  <span class="at">digits =</span> <span class="dv">3</span>,</span>
+<span id="cb14-191"><a href="#cb14-191" aria-hidden="true" tabindex="-1"></a>  <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Term"</span>, <span class="st">"df"</span>, <span class="st">"Sum Sq"</span>, <span class="st">"Mean Sq"</span>, <span class="st">"F"</span>, <span class="st">"p-value"</span>)</span>
+<span id="cb14-192"><a href="#cb14-192" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-193"><a href="#cb14-193" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-194"><a href="#cb14-194" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-195"><a href="#cb14-195" aria-hidden="true" tabindex="-1"></a>**Interpretation:** All three effects are statistically significant — including the <span class="in">`Grind:Temperature`</span> interaction ($F(2, 42) = 14.62, p &lt; 0.001$). Residual normality ($p = 0.59$) and homogeneity of variances are met. Because the interaction is significant, we proceed to cell-to-cell Tukey post-hoc comparisons.</span>
+<span id="cb14-196"><a href="#cb14-196" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-197"><a href="#cb14-197" aria-hidden="true" tabindex="-1"></a><span class="fu">### 4. Tukey Post-Hoc</span></span>
 <span id="cb14-198"><a href="#cb14-198" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-199"><a href="#cb14-199" aria-hidden="true" tabindex="-1"></a>**Interpretation:** All three effects are statistically significant — including the <span class="in">`Grind:Temperature`</span> interaction ($F(2, 42) = 14.62, p &lt; 0.001$). Residual normality ($p = 0.59$) and homogeneity of variances are met. Because the interaction is significant, we proceed to cell-to-cell Tukey post-hoc comparisons.</span>
-<span id="cb14-200"><a href="#cb14-200" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-201"><a href="#cb14-201" aria-hidden="true" tabindex="-1"></a><span class="fu">### 4. Tukey Post-Hoc</span></span>
-<span id="cb14-202"><a href="#cb14-202" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-205"><a href="#cb14-205" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb14-206"><a href="#cb14-206" aria-hidden="true" tabindex="-1"></a>tk <span class="ot">&lt;-</span> <span class="fu">TukeyHSD</span>(model)</span>
-<span id="cb14-207"><a href="#cb14-207" aria-hidden="true" tabindex="-1"></a>tk</span>
-<span id="cb14-208"><a href="#cb14-208" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb14-209"><a href="#cb14-209" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-210"><a href="#cb14-210" aria-hidden="true" tabindex="-1"></a>**Key Cell-to-Cell Comparisons (`Grind:Temperature`, $p_{\text{adj}} &lt; 0.05$):**</span>
-<span id="cb14-211"><a href="#cb14-211" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-214"><a href="#cb14-214" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb14-215"><a href="#cb14-215" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
-<span id="cb14-216"><a href="#cb14-216" aria-hidden="true" tabindex="-1"></a><span class="co">#| purl: false</span></span>
-<span id="cb14-217"><a href="#cb14-217" aria-hidden="true" tabindex="-1"></a>tk_int <span class="ot">&lt;-</span> broom<span class="sc">::</span><span class="fu">tidy</span>(tk)</span>
-<span id="cb14-218"><a href="#cb14-218" aria-hidden="true" tabindex="-1"></a>tk_int <span class="ot">&lt;-</span> tk_int[tk_int<span class="sc">$</span>term <span class="sc">==</span> <span class="st">"Grind:Temperature"</span> <span class="sc">&amp;</span> tk_int<span class="sc">$</span>adj.p.value <span class="sc">&lt;</span> <span class="fl">0.05</span>,</span>
-<span id="cb14-219"><a href="#cb14-219" aria-hidden="true" tabindex="-1"></a>                 <span class="fu">c</span>(<span class="st">"contrast"</span>, <span class="st">"estimate"</span>, <span class="st">"conf.low"</span>, <span class="st">"conf.high"</span>, <span class="st">"adj.p.value"</span>)]</span>
-<span id="cb14-220"><a href="#cb14-220" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
-<span id="cb14-221"><a href="#cb14-221" aria-hidden="true" tabindex="-1"></a>  tk_int,</span>
-<span id="cb14-222"><a href="#cb14-222" aria-hidden="true" tabindex="-1"></a>  <span class="at">digits =</span> <span class="dv">3</span>,</span>
-<span id="cb14-223"><a href="#cb14-223" aria-hidden="true" tabindex="-1"></a>  <span class="at">row.names =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb14-224"><a href="#cb14-224" aria-hidden="true" tabindex="-1"></a>  <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Cell Comparison (Cell 1 - Cell 2)"</span>, <span class="st">"Mean Diff"</span>, <span class="st">"95% CI Lower"</span>, <span class="st">"95% CI Upper"</span>, <span class="st">"Adjusted p-value"</span>)</span>
-<span id="cb14-225"><a href="#cb14-225" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb14-226"><a href="#cb14-226" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb14-227"><a href="#cb14-227" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-228"><a href="#cb14-228" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
-<span id="cb14-229"><a href="#cb14-229" aria-hidden="true" tabindex="-1"></a><span class="fu">## Reading `TukeyHSD()` Interaction Labels</span></span>
-<span id="cb14-230"><a href="#cb14-230" aria-hidden="true" tabindex="-1"></a>A label like <span class="in">`Fine:Hot-Fine:Cold`</span> means **Cell 1 (`Fine:Hot`) minus Cell 2 (`Fine:Cold`)**. A positive <span class="in">`diff`</span> means the first cell has a higher mean than the second cell; a negative <span class="in">`diff`</span> means the first cell is lower. Here, <span class="in">`Fine:Hot`</span> has significantly higher brew strength than <span class="in">`Fine:Cold`</span> ($p_{\text{adj}} &lt; 0.001$), whereas <span class="in">`Coarse:Hot`</span> vs. <span class="in">`Coarse:Cold`</span> does not differ significantly — confirming the interaction!</span>
-<span id="cb14-231"><a href="#cb14-231" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb14-201"><a href="#cb14-201" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb14-202"><a href="#cb14-202" aria-hidden="true" tabindex="-1"></a>tk <span class="ot">&lt;-</span> <span class="fu">TukeyHSD</span>(model)</span>
+<span id="cb14-203"><a href="#cb14-203" aria-hidden="true" tabindex="-1"></a>tk</span>
+<span id="cb14-204"><a href="#cb14-204" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-205"><a href="#cb14-205" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-206"><a href="#cb14-206" aria-hidden="true" tabindex="-1"></a>**Key Cell-to-Cell Comparisons (`Grind:Temperature`, $p_{\text{adj}} &lt; 0.05$):**</span>
+<span id="cb14-207"><a href="#cb14-207" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-210"><a href="#cb14-210" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb14-211"><a href="#cb14-211" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb14-212"><a href="#cb14-212" aria-hidden="true" tabindex="-1"></a><span class="co">#| purl: false</span></span>
+<span id="cb14-213"><a href="#cb14-213" aria-hidden="true" tabindex="-1"></a>tk_int <span class="ot">&lt;-</span> broom<span class="sc">::</span><span class="fu">tidy</span>(tk)</span>
+<span id="cb14-214"><a href="#cb14-214" aria-hidden="true" tabindex="-1"></a>tk_int <span class="ot">&lt;-</span> tk_int[tk_int<span class="sc">$</span>term <span class="sc">==</span> <span class="st">"Grind:Temperature"</span> <span class="sc">&amp;</span> tk_int<span class="sc">$</span>adj.p.value <span class="sc">&lt;</span> <span class="fl">0.05</span>,</span>
+<span id="cb14-215"><a href="#cb14-215" aria-hidden="true" tabindex="-1"></a>                 <span class="fu">c</span>(<span class="st">"contrast"</span>, <span class="st">"estimate"</span>, <span class="st">"conf.low"</span>, <span class="st">"conf.high"</span>, <span class="st">"adj.p.value"</span>)]</span>
+<span id="cb14-216"><a href="#cb14-216" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb14-217"><a href="#cb14-217" aria-hidden="true" tabindex="-1"></a>  tk_int,</span>
+<span id="cb14-218"><a href="#cb14-218" aria-hidden="true" tabindex="-1"></a>  <span class="at">digits =</span> <span class="dv">3</span>,</span>
+<span id="cb14-219"><a href="#cb14-219" aria-hidden="true" tabindex="-1"></a>  <span class="at">row.names =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb14-220"><a href="#cb14-220" aria-hidden="true" tabindex="-1"></a>  <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Cell Comparison (Cell 1 - Cell 2)"</span>, <span class="st">"Mean Diff"</span>, <span class="st">"95% CI Lower"</span>, <span class="st">"95% CI Upper"</span>, <span class="st">"Adjusted p-value"</span>)</span>
+<span id="cb14-221"><a href="#cb14-221" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-222"><a href="#cb14-222" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-223"><a href="#cb14-223" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-224"><a href="#cb14-224" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
+<span id="cb14-225"><a href="#cb14-225" aria-hidden="true" tabindex="-1"></a><span class="fu">## Reading `TukeyHSD()` Interaction Labels</span></span>
+<span id="cb14-226"><a href="#cb14-226" aria-hidden="true" tabindex="-1"></a>A label like <span class="in">`Fine:Hot-Fine:Cold`</span> means **Cell 1 (`Fine:Hot`) minus Cell 2 (`Fine:Cold`)**. A positive <span class="in">`diff`</span> means the first cell has a higher mean than the second cell; a negative <span class="in">`diff`</span> means the first cell is lower. Here, <span class="in">`Fine:Hot`</span> has significantly higher brew strength than <span class="in">`Fine:Cold`</span> ($p_{\text{adj}} &lt; 0.001$), whereas <span class="in">`Coarse:Hot`</span> vs. <span class="in">`Coarse:Cold`</span> does not differ significantly — confirming the interaction!</span>
+<span id="cb14-227"><a href="#cb14-227" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb14-228"><a href="#cb14-228" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-229"><a href="#cb14-229" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb14-230"><a href="#cb14-230" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-231"><a href="#cb14-231" aria-hidden="true" tabindex="-1"></a><span class="fu">### Clinical Nursing Research Example (Simulated)</span></span>
 <span id="cb14-232"><a href="#cb14-232" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-233"><a href="#cb14-233" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb14-233"><a href="#cb14-233" aria-hidden="true" tabindex="-1"></a>Suppose we evaluate whether a **Drug Dosage** (`Low`, `High`) and **Diet** (<span class="in">`Control`</span>, <span class="in">`Low-Sodium`</span>) interact to reduce systolic blood pressure (<span class="in">`BP`</span>):</span>
 <span id="cb14-234"><a href="#cb14-234" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-235"><a href="#cb14-235" aria-hidden="true" tabindex="-1"></a><span class="fu">### Clinical Nursing Research Example (Simulated)</span></span>
-<span id="cb14-236"><a href="#cb14-236" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-237"><a href="#cb14-237" aria-hidden="true" tabindex="-1"></a>Suppose we evaluate whether a **Drug Dosage** (`Low`, `High`) and **Diet** (<span class="in">`Control`</span>, <span class="in">`Low-Sodium`</span>) interact to reduce systolic blood pressure (<span class="in">`BP`</span>):</span>
-<span id="cb14-238"><a href="#cb14-238" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-239"><a href="#cb14-239" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, eval=FALSE}</span></span>
-<span id="cb14-240"><a href="#cb14-240" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2027</span>)</span>
-<span id="cb14-241"><a href="#cb14-241" aria-hidden="true" tabindex="-1"></a>bp_study <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb14-242"><a href="#cb14-242" aria-hidden="true" tabindex="-1"></a>  <span class="at">Dosage =</span> <span class="fu">as.factor</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Low"</span>, <span class="st">"High"</span>), <span class="at">each =</span> <span class="dv">30</span>)),</span>
-<span id="cb14-243"><a href="#cb14-243" aria-hidden="true" tabindex="-1"></a>  <span class="at">Diet   =</span> <span class="fu">as.factor</span>(<span class="fu">rep</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Control"</span>, <span class="st">"Low-Sodium"</span>), <span class="at">each =</span> <span class="dv">15</span>), <span class="at">times =</span> <span class="dv">2</span>))</span>
-<span id="cb14-244"><a href="#cb14-244" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb14-245"><a href="#cb14-245" aria-hidden="true" tabindex="-1"></a>bp_study<span class="sc">$</span>BP <span class="ot">&lt;-</span> <span class="dv">142</span> <span class="sc">-</span></span>
-<span id="cb14-246"><a href="#cb14-246" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ifelse</span>(bp_study<span class="sc">$</span>Dosage <span class="sc">==</span> <span class="st">"High"</span>, <span class="dv">8</span>, <span class="dv">0</span>) <span class="sc">-</span></span>
-<span id="cb14-247"><a href="#cb14-247" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ifelse</span>(bp_study<span class="sc">$</span>Diet <span class="sc">==</span> <span class="st">"Low-Sodium"</span>, <span class="dv">6</span>, <span class="dv">0</span>) <span class="sc">-</span></span>
-<span id="cb14-248"><a href="#cb14-248" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ifelse</span>(bp_study<span class="sc">$</span>Dosage <span class="sc">==</span> <span class="st">"High"</span> <span class="sc">&amp;</span> bp_study<span class="sc">$</span>Diet <span class="sc">==</span> <span class="st">"Low-Sodium"</span>, <span class="dv">7</span>, <span class="dv">0</span>) <span class="sc">+</span></span>
-<span id="cb14-249"><a href="#cb14-249" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rnorm</span>(<span class="dv">60</span>, <span class="at">mean =</span> <span class="dv">0</span>, <span class="at">sd =</span> <span class="dv">5</span>)</span>
-<span id="cb14-250"><a href="#cb14-250" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-251"><a href="#cb14-251" aria-hidden="true" tabindex="-1"></a>bp_model <span class="ot">&lt;-</span> <span class="fu">aov</span>(BP <span class="sc">~</span> Dosage <span class="sc">*</span> Diet, <span class="at">data =</span> bp_study)</span>
-<span id="cb14-252"><a href="#cb14-252" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(bp_model)</span>
-<span id="cb14-253"><a href="#cb14-253" aria-hidden="true" tabindex="-1"></a><span class="fu">interaction.plot</span>(bp_study<span class="sc">$</span>Dosage, bp_study<span class="sc">$</span>Diet, bp_study<span class="sc">$</span>BP,</span>
-<span id="cb14-254"><a href="#cb14-254" aria-hidden="true" tabindex="-1"></a>                 <span class="at">xlab =</span> <span class="st">"Dosage"</span>, <span class="at">ylab =</span> <span class="st">"Mean Systolic BP"</span>, <span class="at">trace.label =</span> <span class="st">"Diet"</span>)</span>
-<span id="cb14-255"><a href="#cb14-255" aria-hidden="true" tabindex="-1"></a><span class="fu">TukeyHSD</span>(bp_model)</span>
-<span id="cb14-256"><a href="#cb14-256" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-235"><a href="#cb14-235" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, eval=FALSE}</span></span>
+<span id="cb14-236"><a href="#cb14-236" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2027</span>)</span>
+<span id="cb14-237"><a href="#cb14-237" aria-hidden="true" tabindex="-1"></a>bp_study <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb14-238"><a href="#cb14-238" aria-hidden="true" tabindex="-1"></a>  <span class="at">Dosage =</span> <span class="fu">as.factor</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Low"</span>, <span class="st">"High"</span>), <span class="at">each =</span> <span class="dv">30</span>)),</span>
+<span id="cb14-239"><a href="#cb14-239" aria-hidden="true" tabindex="-1"></a>  <span class="at">Diet   =</span> <span class="fu">as.factor</span>(<span class="fu">rep</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Control"</span>, <span class="st">"Low-Sodium"</span>), <span class="at">each =</span> <span class="dv">15</span>), <span class="at">times =</span> <span class="dv">2</span>))</span>
+<span id="cb14-240"><a href="#cb14-240" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-241"><a href="#cb14-241" aria-hidden="true" tabindex="-1"></a>bp_study<span class="sc">$</span>BP <span class="ot">&lt;-</span> <span class="dv">142</span> <span class="sc">-</span></span>
+<span id="cb14-242"><a href="#cb14-242" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ifelse</span>(bp_study<span class="sc">$</span>Dosage <span class="sc">==</span> <span class="st">"High"</span>, <span class="dv">8</span>, <span class="dv">0</span>) <span class="sc">-</span></span>
+<span id="cb14-243"><a href="#cb14-243" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ifelse</span>(bp_study<span class="sc">$</span>Diet <span class="sc">==</span> <span class="st">"Low-Sodium"</span>, <span class="dv">6</span>, <span class="dv">0</span>) <span class="sc">-</span></span>
+<span id="cb14-244"><a href="#cb14-244" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ifelse</span>(bp_study<span class="sc">$</span>Dosage <span class="sc">==</span> <span class="st">"High"</span> <span class="sc">&amp;</span> bp_study<span class="sc">$</span>Diet <span class="sc">==</span> <span class="st">"Low-Sodium"</span>, <span class="dv">7</span>, <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb14-245"><a href="#cb14-245" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rnorm</span>(<span class="dv">60</span>, <span class="at">mean =</span> <span class="dv">0</span>, <span class="at">sd =</span> <span class="dv">5</span>)</span>
+<span id="cb14-246"><a href="#cb14-246" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-247"><a href="#cb14-247" aria-hidden="true" tabindex="-1"></a>bp_model <span class="ot">&lt;-</span> <span class="fu">aov</span>(BP <span class="sc">~</span> Dosage <span class="sc">*</span> Diet, <span class="at">data =</span> bp_study)</span>
+<span id="cb14-248"><a href="#cb14-248" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(bp_model)</span>
+<span id="cb14-249"><a href="#cb14-249" aria-hidden="true" tabindex="-1"></a><span class="fu">interaction.plot</span>(bp_study<span class="sc">$</span>Dosage, bp_study<span class="sc">$</span>Diet, bp_study<span class="sc">$</span>BP,</span>
+<span id="cb14-250"><a href="#cb14-250" aria-hidden="true" tabindex="-1"></a>                 <span class="at">xlab =</span> <span class="st">"Dosage"</span>, <span class="at">ylab =</span> <span class="st">"Mean Systolic BP"</span>, <span class="at">trace.label =</span> <span class="st">"Diet"</span>)</span>
+<span id="cb14-251"><a href="#cb14-251" aria-hidden="true" tabindex="-1"></a><span class="fu">TukeyHSD</span>(bp_model)</span>
+<span id="cb14-252"><a href="#cb14-252" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

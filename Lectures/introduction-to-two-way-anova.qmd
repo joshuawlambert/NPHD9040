@@ -97,10 +97,6 @@ When cell sizes are unequal, $SST$ does not decompose additively using the balan
 
 $$F_A = \frac{MSA}{MSE}, \qquad F_B = \frac{MSB}{MSE}, \qquad F_{AB} = \frac{MSAB}{MSE}$$
 
-[**Open Two-Way ANOVA App**](http://modeling.nursing.uc.edu/anova_2w_app_1/){ .btn .btn-primary target="_blank" }
-
-> Note: This app is served over HTTP (not HTTPS), so it cannot be embedded on the course site (GitHub Pages uses HTTPS). Use the button above to open it in a new tab.
-
 ## Effect Sizes ($\eta^2$ and $\eta_p^2$)
 
 - **Eta-Squared ($\eta^2$):** Proportion of total variance explained:
