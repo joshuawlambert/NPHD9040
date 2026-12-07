@@ -73,7 +73,10 @@ For a **balanced** factorial design with $a$ levels of Factor A, $b$ levels of F
 - **Error ($SSE$):**
   $$SSE = \sum_{j=1}^{a} \sum_{k=1}^{b} \sum_{i=1}^{n_{jk}} (Y_{ijk} - \bar{Y}_{jk})^2$$
 
-> **Note on Unbalanced Designs:** When cell sizes are unequal, $SST$ does not decompose additively using the balanced formulas above; use Type II or Type III sums of squares (`car::Anova()`) instead of R's sequential Type I `aov()`.
+::: {.callout-note}
+## Unbalanced Designs
+When cell sizes are unequal, $SST$ does not decompose additively using the balanced formulas above; use Type II or Type III sums of squares (`car::Anova()`) instead of R's sequential Type I `aov()`.
+:::
 
 ### Mean Squares and Degrees of Freedom
 
@@ -121,19 +124,25 @@ Below is a complete Two-Way ANOVA workflow using the course dataset `coffee_data
 
 <a href="../course_data/coffee_data.csv" download="coffee_data.csv" class="btn btn-success">Download Example Data (coffee_data.csv)</a>
 
+::: {.panel-tabset}
+
+### 1. Data & Cell Means
+
 ```{r, message=FALSE, warning=FALSE}
-# 1. Load data and convert factors
 coffee <- read.csv("../course_data/coffee_data.csv")
 coffee$Grind <- as.factor(coffee$Grind)
 coffee$Temperature <- as.factor(coffee$Temperature)
 
-str(coffee)
+head(coffee)
 table(coffee$Grind, coffee$Temperature)
 
-# 2. Cell means using aggregate()
+# Cell means across Grind x Temperature
 aggregate(Strength ~ Grind + Temperature, data = coffee, FUN = mean)
+```
 
-# 3. Interaction plot (non-parallel lines suggest an interaction)
+### 2. Interaction Plot
+
+```{r}
 interaction.plot(
   x.factor = coffee$Grind,
   trace.factor = coffee$Temperature,
@@ -141,25 +150,36 @@ interaction.plot(
   fun = mean,
   type = "b",
   pch = c(19, 17),
-  col = c("steelblue", "firebrick"),
-  lwd = 2,
+  col = c("#2c6e91", "#d95f5f"),
+  lwd = 2.4,
+  las = 1,
+  bty = "l",
   xlab = "Coffee Grind",
   ylab = "Mean Brew Strength",
   trace.label = "Temperature",
   main = "Interaction Plot: Grind x Temperature on Coffee Strength"
 )
+grid(col = "#e5e7eb", lty = 1)
+```
 
-# 4. Fit Two-Way ANOVA with interaction (Grind * Temperature = Grind + Temperature + Grind:Temperature)
+### 3. Two-Way ANOVA & Assumptions
+
+```{r, message=FALSE, warning=FALSE}
 model <- aov(Strength ~ Grind * Temperature, data = coffee)
 summary(model)
 
-# 5. Check residual normality and homogeneity of variances
+# Check residual normality and homogeneity of variances
 shapiro.test(residuals(model))
 car::leveneTest(Strength ~ Grind * Temperature, data = coffee)
+```
 
-# 6. Post-hoc Tukey HSD comparisons (focus on Grind:Temperature when interaction is significant)
+### 4. Tukey Post-Hoc
+
+```{r}
 TukeyHSD(model)
 ```
+
+:::
 
 ### Clinical Nursing Research Example (Simulated)
 

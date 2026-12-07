@@ -1,16 +1,16 @@
 ## ----message=FALSE, warning=FALSE---------------------------------------------
-# 1. Load data and convert factors
 coffee <- read.csv("../course_data/coffee_data.csv")
 coffee$Grind <- as.factor(coffee$Grind)
 coffee$Temperature <- as.factor(coffee$Temperature)
 
-str(coffee)
+head(coffee)
 table(coffee$Grind, coffee$Temperature)
 
-# 2. Cell means using aggregate()
+# Cell means across Grind x Temperature
 aggregate(Strength ~ Grind + Temperature, data = coffee, FUN = mean)
 
-# 3. Interaction plot (non-parallel lines suggest an interaction)
+
+## -----------------------------------------------------------------------------
 interaction.plot(
   x.factor = coffee$Grind,
   trace.factor = coffee$Temperature,
@@ -18,23 +18,28 @@ interaction.plot(
   fun = mean,
   type = "b",
   pch = c(19, 17),
-  col = c("steelblue", "firebrick"),
-  lwd = 2,
+  col = c("#2c6e91", "#d95f5f"),
+  lwd = 2.4,
+  las = 1,
+  bty = "l",
   xlab = "Coffee Grind",
   ylab = "Mean Brew Strength",
   trace.label = "Temperature",
   main = "Interaction Plot: Grind x Temperature on Coffee Strength"
 )
+grid(col = "#e5e7eb", lty = 1)
 
-# 4. Fit Two-Way ANOVA with interaction (Grind * Temperature = Grind + Temperature + Grind:Temperature)
+
+## ----message=FALSE, warning=FALSE---------------------------------------------
 model <- aov(Strength ~ Grind * Temperature, data = coffee)
 summary(model)
 
-# 5. Check residual normality and homogeneity of variances
+# Check residual normality and homogeneity of variances
 shapiro.test(residuals(model))
 car::leveneTest(Strength ~ Grind * Temperature, data = coffee)
 
-# 6. Post-hoc Tukey HSD comparisons (focus on Grind:Temperature when interaction is significant)
+
+## -----------------------------------------------------------------------------
 TukeyHSD(model)
 
 

@@ -280,56 +280,44 @@ mean_age <- mean(patient_data$age)
 
 
 ## -----------------------------------------------------------------------------
-# ============================================
-# Example: Analyzing Patient Recovery Times
-# ============================================
-
-# Step 1: Create sample data (normally you'd read this from a file)
 recovery_data <- data.frame(
   patient_id = 1:30,
   age = c(45, 52, 38, 61, 49, 55, 42, 58, 47, 53,
           39, 44, 56, 50, 43, 59, 48, 51, 46, 54,
           41, 57, 62, 40, 60, 37, 63, 36, 64, 35),
-  treatment = rep(c("Standard", "Enhanced", "Intensive"), each = 10),
+  treatment = as.factor(rep(c("Standard", "Enhanced", "Intensive"), each = 10)),
   recovery_days = c(12, 15, 10, 18, 14, 16, 11, 17, 13, 15,
                     9, 11, 8, 12, 10, 13, 9, 11, 10, 12,
                     7, 9, 6, 8, 7, 9, 6, 8, 7, 8)
 )
 
-# Step 2: Examine the data
-cat("First few rows:\n")
 head(recovery_data)
-
-cat("\nData structure:\n")
-str(recovery_data)
-
-cat("\nSummary statistics:\n")
 summary(recovery_data)
 
-# Step 3: Basic descriptive statistics by group
-cat("\nMean recovery days by treatment:\n")
-tapply(recovery_data$recovery_days, recovery_data$treatment, mean)
 
-cat("\nStandard deviation by treatment:\n")
-tapply(recovery_data$recovery_days, recovery_data$treatment, sd)
+## -----------------------------------------------------------------------------
+# Group means and SDs
+aggregate(recovery_days ~ treatment, data = recovery_data,
+          FUN = function(x) c(Mean = round(mean(x), 2), SD = round(sd(x), 2)))
 
-# Step 4: Create a new variable (age group) and convert categorical columns to factors
-recovery_data$treatment <- as.factor(recovery_data$treatment)
+# Create a new categorical variable
 recovery_data$age_group <- as.factor(ifelse(recovery_data$age >= 50, "50+", "Under 50"))
+table(recovery_data$treatment, recovery_data$age_group)
 
-# Step 5: Create a simple visualization
-boxplot(recovery_days ~ treatment, 
+
+## -----------------------------------------------------------------------------
+boxplot(recovery_days ~ treatment,
         data = recovery_data,
         main = "Recovery Days by Treatment",
         xlab = "Treatment Type",
         ylab = "Recovery Days",
-        col = c("lightblue", "lightgreen", "lightcoral"))
+        col = c("#dceaf7", "#d8efe3", "#fbe0dc"),
+        border = "#334155",
+        las = 1,
+        frame.plot = FALSE)
+grid(nx = NA, ny = NULL, col = "#e5e7eb", lty = 1)
 
-# Step 6: Basic statistical test (ANOVA to test if recovery days differ by treatment)
+# Preview of One-Way ANOVA
 anova_result <- aov(recovery_days ~ treatment, data = recovery_data)
-cat("\nANOVA Results:\n")
 summary(anova_result)
-
-# Step 7: Save the cleaned data (if this were a real analysis)
-# write.csv(recovery_data, "recovery_data_cleaned.csv", row.names = FALSE)
 

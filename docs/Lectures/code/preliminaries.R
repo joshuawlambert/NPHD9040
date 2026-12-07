@@ -99,117 +99,56 @@
 
 
 ## -----------------------------------------------------------------------------
-# ============================================
-# Exploratory Data Analysis Example
-# Research Question: Do pain scores differ by treatment group?
-# ============================================
-
-# Step 1: Create sample data (normally you'd read from a file)
-set.seed(123)  # For reproducibility
+set.seed(123)
 pain_study <- data.frame(
   patient_id = 1:60,
   age = round(rnorm(60, mean = 55, sd = 12)),
-  sex = sample(c("Male", "Female"), 60, replace = TRUE),
-  treatment = rep(c("Standard", "Intervention A", "Intervention B"), each = 20),
+  sex = factor(sample(c("Male", "Female"), 60, replace = TRUE)),
+  treatment = factor(rep(c("Standard", "Intervention A", "Intervention B"), each = 20)),
   baseline_pain = round(rnorm(60, mean = 7, sd = 1.5), 1),
   followup_pain = c(
-    round(rnorm(20, mean = 6.5, sd = 1.5), 1),  # Standard
-    round(rnorm(20, mean = 4.5, sd = 1.5), 1),  # Intervention A
-    round(rnorm(20, mean = 3.8, sd = 1.5), 1)   # Intervention B
+    round(rnorm(20, mean = 6.5, sd = 1.5), 1),
+    round(rnorm(20, mean = 4.5, sd = 1.5), 1),
+    round(rnorm(20, mean = 3.8, sd = 1.5), 1)
   )
 )
-
-# Step 2: Examine the data structure
-cat("Data Structure:\n")
-str(pain_study)
-
-cat("\n\nFirst few rows:\n")
-head(pain_study)
-
-# Step 3: Check for missing data
-cat("\n\nMissing values per variable:\n")
-colSums(is.na(pain_study))
-
-# Step 4: Convert categorical variables to factors
-pain_study$sex <- factor(pain_study$sex)
-pain_study$treatment <- factor(pain_study$treatment)
-
-# Step 5: Descriptive statistics - Overall
-cat("\n\nOverall Summary Statistics:\n")
-summary(pain_study)
-
-# Step 6: Descriptive statistics by group
-cat("\n\nMean Follow-up Pain by Treatment:\n")
-tapply(pain_study$followup_pain, pain_study$treatment, mean)
-
-cat("\n\nSD of Follow-up Pain by Treatment:\n")
-tapply(pain_study$followup_pain, pain_study$treatment, sd)
-
-# Step 7: Create pain reduction variable
 pain_study$pain_reduction <- pain_study$baseline_pain - pain_study$followup_pain
 
-cat("\n\nMean Pain Reduction by Treatment:\n")
-tapply(pain_study$pain_reduction, pain_study$treatment, mean)
+head(pain_study)
+colSums(is.na(pain_study))
 
-# Step 8: Frequency tables
-cat("\n\nSample Size by Treatment:\n")
-table(pain_study$treatment)
+# Mean & SD of pain reduction by treatment group
+aggregate(pain_reduction ~ treatment, data = pain_study,
+          FUN = function(x) c(n = length(x), Mean = round(mean(x), 2), SD = round(sd(x), 2)))
 
-cat("\n\nSample Size by Treatment and Sex:\n")
-table(pain_study$treatment, pain_study$sex)
 
-# Step 9: Visualize the data
-par(mfrow = c(2, 2))  # 2x2 grid of plots
+## ----fig.height=6-------------------------------------------------------------
+par(mfrow = c(2, 2))
+hist(pain_study$age, main = "Distribution of Age", xlab = "Age (years)",
+     col = "#dceaf7", border = "white", las = 1)
 
-# Histogram of age
-hist(pain_study$age, 
-     main = "Distribution of Age",
-     xlab = "Age (years)",
-     col = "lightblue",
-     border = "white")
+boxplot(followup_pain ~ treatment, data = pain_study,
+        main = "Follow-up Pain by Treatment", xlab = "Treatment Group", ylab = "Pain Score",
+        col = c("#fbe0dc", "#d8efe3", "#dceaf7"), border = "#334155", las = 1, frame.plot = FALSE)
 
-# Boxplot of follow-up pain by treatment
-boxplot(followup_pain ~ treatment,
-        data = pain_study,
-        main = "Follow-up Pain by Treatment",
-        xlab = "Treatment Group",
-        ylab = "Pain Score",
-        col = c("lightcoral", "lightgreen", "lightblue"))
+boxplot(pain_reduction ~ treatment, data = pain_study,
+        main = "Pain Reduction by Treatment", xlab = "Treatment Group", ylab = "Pain Reduction",
+        col = c("#fbe0dc", "#d8efe3", "#dceaf7"), border = "#334155", las = 1, frame.plot = FALSE)
 
-# Boxplot of pain reduction by treatment
-boxplot(pain_reduction ~ treatment,
-        data = pain_study,
-        main = "Pain Reduction by Treatment",
-        xlab = "Treatment Group",
-        ylab = "Pain Reduction",
-        col = c("lightcoral", "lightgreen", "lightblue"))
-
-# Scatter plot of baseline vs follow-up pain
+cols <- c("#d95f5f", "#2c6e91", "#4a9d7c")
 plot(pain_study$baseline_pain, pain_study$followup_pain,
-     main = "Baseline vs Follow-up Pain",
-     xlab = "Baseline Pain",
-     ylab = "Follow-up Pain",
-     pch = 19,
-     col = as.numeric(pain_study$treatment))
-legend("topright", 
-       legend = levels(pain_study$treatment),
-       col = 1:3,
-       pch = 19)
-
-# Reset plot layout
+     main = "Baseline vs. Follow-up Pain", xlab = "Baseline Pain", ylab = "Follow-up Pain",
+     pch = 19, col = cols[as.numeric(pain_study$treatment)], bty = "l", las = 1)
+legend("topright", legend = levels(pain_study$treatment), col = cols, pch = 19, bty = "n", cex = 0.85)
 par(mfrow = c(1, 1))
 
-# Step 10: Check normality of model residuals (not the pooled outcome across groups!)
+
+## -----------------------------------------------------------------------------
+# Check normality of model residuals (not the pooled outcome across groups!)
 pain_model <- aov(pain_reduction ~ treatment, data = pain_study)
-cat("\n\nShapiro-Wilk Test for Normality of Model Residuals:\n")
 shapiro.test(residuals(pain_model))
 
-# Q-Q plot for model residuals
-qqnorm(residuals(pain_model), main = "Normal Q-Q Plot of Model Residuals")
-qqline(residuals(pain_model), col = "red")
-
-# Step 11: Save cleaned data (optional)
-# write.csv(pain_study, "pain_study_cleaned.csv", row.names = FALSE)
-
-cat("\n\n=== Exploratory Analysis Complete ===\n")
+qqnorm(residuals(pain_model), main = "Normal Q-Q Plot of Model Residuals",
+       pch = 19, col = "#2c6e91", bty = "l", las = 1)
+qqline(residuals(pain_model), col = "#d95f5f", lwd = 2)
 

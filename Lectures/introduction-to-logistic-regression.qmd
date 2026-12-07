@@ -53,13 +53,14 @@ $$\text{OR}_j = \exp(\beta_j) = e^{\beta_j}$$
 - **$\text{OR} < 1$:** Lower odds of the outcome (negative association)
 - **$\text{OR} = 1$:** No association
 
-### Multi-Unit Increases (Important!)
-
-Because odds ratios are **multiplicative** (not additive), the odds ratio for a $c$-unit increase in a continuous predictor $X_j$ is:
+::: {.callout-important}
+## Multi-Unit Increases Are Multiplicative (Not Additive!)
+Because odds ratios multiply across units, the odds ratio for a $c$-unit increase in a continuous predictor $X_j$ is:
 
 $$\text{OR}_{c\text{ units}} = \exp(c \cdot \beta_j) = \left(\text{OR}_{1\text{ unit}}\right)^c$$
 
 For example, if a 1-year increase in Age has $\hat{\beta} = -0.037$ ($\text{OR}_1 = e^{-0.037} \approx 0.964$, ~3.6% lower odds per year), then a **10-year** increase has $\text{OR}_{10} = e^{10(-0.037)} = (0.964)^{10} \approx 0.691$ (~31% lower odds — **not** $10 \times 4\% = 40\%$!).
+:::
 
 ### Confidence Intervals
 

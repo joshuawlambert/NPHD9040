@@ -26,13 +26,19 @@ When constructing a hypothesis for ANOVA, it's important to formulate it both in
 
 $$H_{1}: \mu_{placebo} \neq \mu_{behavior}$$
 
-> **💡 R Tip**: In R, we test these hypotheses using the `aov()` function (analysis of variance). The formula notation `outcome ~ group` means "outcome explained by group".
+::: {.callout-tip}
+## R Tip
+In R, we test these hypotheses using `aov()` (analysis of variance). The formula notation `outcome ~ group` means "outcome explained by group."
+:::
 
 ## T-test vs. ANOVA
 
 When comparing means between two groups, an independent-samples t-test assuming equal variances (`t.test(..., var.equal = TRUE)`) and a One-Way ANOVA (`aov()`) yield equivalent results ($F = t^2$ and identical $p$-values). Note that R's `t.test()` defaults to Welch's t-test (`var.equal = FALSE`), which allows unequal variances. ANOVA extends comparison of means to three or more groups.
 
-> **💡 R Tip**: For two groups, you can use `t.test(..., var.equal = TRUE)` or `aov()` (or `oneway.test()` for Welch's ANOVA with unequal variances). For three or more groups, use ANOVA.
+::: {.callout-tip}
+## R Tip
+For two groups, you can use `t.test(..., var.equal = TRUE)` or `aov()` (or `oneway.test()` for Welch's ANOVA with unequal variances). For three or more groups, use ANOVA.
+:::
 
 ## Writing ANOVA Hypothesis, Type 1 and 2 Errors
 
@@ -53,10 +59,14 @@ Type 2 Error: Failing to reject the null hypothesis when it is false (false nega
     - The model errors should be approximately normally distributed. Check this using a Q-Q plot or `shapiro.test(residuals(model))` on the fitted model residuals (not the pooled outcome across groups).
 5.  **Homogeneity of population variance** across groups (checked with `car::leveneTest()` or `bartlett.test()`).
 
-> **💡 R Tip**: You can check ANOVA assumptions in R (for more detail on assumption checking, see the [Preliminaries](preliminaries.qmd#taking-your-data-on-a-date-exploratory-data-analysis) lecture):
-> - **Normality**: `shapiro.test()` on residuals or Q-Q plot
-> - **Homogeneity of variance**: `leveneTest()` from the car package
-> - **Visual checks**: Residual plots using `plot(model)`
+::: {.callout-tip}
+## R Tip: Checking Assumptions
+For more detail on exploratory checks, see [Preliminaries](preliminaries.qmd#taking-your-data-on-a-date-exploratory-data-analysis):
+
+- **Normality:** `shapiro.test(residuals(model))` or a Q-Q plot
+- **Homogeneity of variance:** `car::leveneTest()` or `bartlett.test()`
+- **Visual diagnostics:** `plot(model)`
+:::
 
 ### What if one of my assumptions is violated?
 
@@ -113,7 +123,10 @@ stripchart(stress ~ group,
 )
 ```
 
-> **💡 R Tip**: The formula `stress ~ group` means "stress by group". The `~` symbol separates the dependent variable (left) from the independent variable (right).
+::: {.callout-tip}
+## R Tip
+The formula `stress ~ group` means "stress by group." The `~` symbol separates the dependent variable (left) from the independent variable (right).
+:::
 
 ## Calculating Variation and Degrees of Freedom
 
@@ -163,7 +176,10 @@ summary(model)
 # - Pr(>F): P-value
 ```
 
-> **💡 R Tip**: The `summary()` function on an `aov` object gives you the ANOVA table. Look for the `Pr(>F)` column for the p-value.
+::: {.callout-tip}
+## R Tip
+Running `summary()` on an `aov` object returns the ANOVA table. Look at the `Pr(>F)` column for the omnibus $p$-value.
+:::
 
 ### Extracting Specific Values
 
@@ -242,7 +258,10 @@ plot(tukey_result)
 # - p adj: Adjusted p-value
 ```
 
-> **💡 R Tip**: If the confidence interval for a pairwise comparison does not include 0, the difference is statistically significant at the 0.05 level.
+::: {.callout-tip}
+## R Tip
+If a pairwise 95% confidence interval (`lwr` to `upr`) does **not** include `0`, that group difference is statistically significant at $\alpha = 0.05$.
+:::
 
 ### Pairwise t-tests with Bonferroni Correction
 
@@ -253,174 +272,103 @@ pairwise.t.test(data$stress, data$group, p.adjust.method = "bonferroni")
 
 ## Comprehensive Example: Complete ANOVA Workflow {#comprehensive-example-pain-management-study}
 
-Let's work through a complete ANOVA analysis from start to finish:
+Let's walk step-by-step through a complete One-Way ANOVA testing whether treatment type (`Standard`, `Physical Therapy`, `Medication`) affects pain reduction ($N = 60$).
 
-```{r}
-# ============================================
-# Complete ANOVA Example
-# Research Question: Does treatment type affect pain reduction?
-# ============================================
+::: {.panel-tabset}
 
-# Step 1: Load required packages
-library(car) # For Levene's test
+### 1. Explore & Visualize
 
-# Step 2: Create or read data
+```{r, message=FALSE, warning=FALSE}
+library(car)
+
 set.seed(456)
 pain_data <- data.frame(
-    patient_id = 1:60,
-    treatment = rep(c("Standard", "Physical Therapy", "Medication"), each = 20),
-    pain_reduction = c(
-        rnorm(20, mean = 2.5, sd = 1.2), # Standard
-        rnorm(20, mean = 4.2, sd = 1.3), # Physical Therapy
-        rnorm(20, mean = 3.8, sd = 1.1) # Medication
-    )
+  patient_id = 1:60,
+  treatment = factor(rep(c("Standard", "Physical Therapy", "Medication"), each = 20)),
+  pain_reduction = c(
+    rnorm(20, mean = 2.5, sd = 1.2),
+    rnorm(20, mean = 4.2, sd = 1.3),
+    rnorm(20, mean = 3.8, sd = 1.1)
+  )
 )
 
-# Convert treatment to factor
-pain_data$treatment <- factor(pain_data$treatment)
+# Group means and SDs
+aggregate(pain_reduction ~ treatment, data = pain_data,
+          FUN = function(x) c(n = length(x), Mean = round(mean(x), 2), SD = round(sd(x), 2)))
 
-# Step 3: Explore the data
-cat("=== Data Summary ===\n")
-summary(pain_data)
-
-cat("\n=== Sample Sizes ===\n")
-table(pain_data$treatment)
-
-cat("\n=== Descriptive Statistics by Group ===\n")
-cat("Means:\n")
-tapply(pain_data$pain_reduction, pain_data$treatment, mean)
-
-cat("\nStandard Deviations:\n")
-tapply(pain_data$pain_reduction, pain_data$treatment, sd)
-
-# Step 4: Visualize the data
-par(mfrow = c(1, 2))
-
-# Boxplot
+# Boxplot with individual observations
 boxplot(pain_reduction ~ treatment,
-    data = pain_data,
-    main = "Pain Reduction by Treatment",
-    xlab = "Treatment",
-    ylab = "Pain Reduction (points)",
-    col = c("lightblue", "lightgreen", "lightcoral")
-)
-
-# Add points
+        data = pain_data,
+        main = "Pain Reduction by Treatment Group",
+        xlab = "Treatment",
+        ylab = "Pain Reduction (points)",
+        col = c("#dceaf7", "#d8efe3", "#fbe0dc"),
+        border = "#334155",
+        las = 1,
+        frame.plot = FALSE)
+grid(nx = NA, ny = NULL, col = "#e5e7eb", lty = 1)
 stripchart(pain_reduction ~ treatment,
-    data = pain_data,
-    vertical = TRUE,
-    method = "jitter",
-    add = TRUE,
-    pch = 19,
-    col = "darkgray"
-)
+           data = pain_data,
+           vertical = TRUE,
+           method = "jitter",
+           add = TRUE,
+           pch = 19,
+           col = rgb(0.2, 0.25, 0.35, 0.55))
+```
 
-# Histogram of all data
-hist(pain_data$pain_reduction,
-    main = "Distribution of Pain Reduction",
-    xlab = "Pain Reduction (points)",
-    col = "lightblue",
-    border = "white"
-)
+### 2. Fit ANOVA & Effect Size
 
-par(mfrow = c(1, 1))
-
-# Step 5: Fit ANOVA and check assumptions on residuals
-cat("\n=== ANOVA Results ===\n")
+```{r}
 anova_model <- aov(pain_reduction ~ treatment, data = pain_data)
 anova_summary <- summary(anova_model)
-print(anova_summary)
+anova_summary
 
-# Extract key values
-f_value <- anova_summary[[1]]$`F value`[1]
-p_value <- anova_summary[[1]]$`Pr(>F)`[1]
+# Eta-squared (proportion of variance explained)
+ss_between <- anova_summary[[1]]$`Sum Sq`[1]
+ss_total   <- sum(anova_summary[[1]]$`Sum Sq`)
+round(ss_between / ss_total, 3)
+```
 
-cat("\nF-statistic:", round(f_value, 3), "\n")
-cat("P-value:", format.pval(p_value, digits = 3), "\n")
+### 3. Assumptions & Diagnostics
 
-# Step 6: Check assumptions (on model residuals, NOT the pooled outcome!)
-cat("\n=== Assumption Checks ===\n")
+```{r, fig.height=6}
+# Normality of model residuals (NOT pooled outcome!)
+shapiro.test(residuals(anova_model))
 
-# Normality of residuals
-cat("\nShapiro-Wilk Test for Normality of Residuals:\n")
-shapiro_test <- shapiro.test(residuals(anova_model))
-print(shapiro_test)
+# Homogeneity of variance across groups
+leveneTest(pain_reduction ~ treatment, data = pain_data)
 
-# Homogeneity of variance
-cat("\nLevene's Test for Homogeneity of Variance:\n")
-levene_test <- leveneTest(pain_reduction ~ treatment, data = pain_data)
-print(levene_test)
-
-# Step 7: Check model diagnostics
-cat("\n=== Model Diagnostics ===\n")
+# 2x2 residual diagnostic plots
 par(mfrow = c(2, 2))
 plot(anova_model)
 par(mfrow = c(1, 1))
-
-# Step 8: Post-hoc tests (if ANOVA is significant)
-if (p_value < 0.05) {
-    cat("\n=== Post-hoc Analysis (Tukey HSD) ===\n")
-    tukey_results <- TukeyHSD(anova_model)
-    print(tukey_results)
-
-    # Plot Tukey results
-    plot(tukey_results, las = 1)
-
-    cat("\n=== Pairwise Comparisons (Bonferroni) ===\n")
-    pairwise_results <- pairwise.t.test(pain_data$pain_reduction,
-        pain_data$treatment,
-        p.adjust.method = "bonferroni"
-    )
-    print(pairwise_results)
-} else {
-    cat("\nANOVA not significant (p >= 0.05). Post-hoc tests not needed.\n")
-}
-
-# Step 9: Effect size (eta-squared)
-ss_between <- anova_summary[[1]]$`Sum Sq`[1]
-ss_total <- sum(anova_summary[[1]]$`Sum Sq`)
-eta_squared <- ss_between / ss_total
-
-cat("\n=== Effect Size ===\n")
-cat("Eta-squared:", round(eta_squared, 3), "\n")
-cat(
-    "Interpretation: ",
-    ifelse(eta_squared < 0.01, "negligible",
-        ifelse(eta_squared < 0.06, "small",
-            ifelse(eta_squared < 0.14, "medium", "large")
-        )
-    ), "\n"
-)
-
-# Step 10: Report results
-cat("\n=== Summary for Reporting ===\n")
-cat("A one-way ANOVA was conducted to compare pain reduction across three treatment groups.\n")
-cat(
-    "The ANOVA was", ifelse(p_value < 0.05, "significant", "not significant"),
-    sprintf(
-        "F(%d, %d) = %.2f, p %s.\n",
-        anova_summary[[1]]$Df[1],
-        anova_summary[[1]]$Df[2],
-        f_value,
-        ifelse(p_value < 0.001, "< .001", paste("=", round(p_value, 3)))
-    )
-)
-
-if (p_value < 0.05) {
-    cat("Post-hoc comparisons using Tukey HSD indicated significant differences between groups.\n")
-}
-
-cat("\n=== Analysis Complete ===\n")
 ```
+
+### 4. Post-Hoc Comparisons
+
+```{r}
+# Tukey's HSD pairwise comparisons
+tukey_results <- TukeyHSD(anova_model)
+tukey_results
+
+par(mar = c(5, 11, 3, 2))
+plot(tukey_results, las = 1, col = "#2c6e91")
+par(mar = c(5, 4, 4, 2) + 0.1)
+
+# Bonferroni-adjusted pairwise t-tests (alternative)
+pairwise.t.test(pain_data$pain_reduction, pain_data$treatment,
+                p.adjust.method = "bonferroni")
+```
+
+:::
 
 ## Key Takeaways
 
-✅ ANOVA tests if means differ across 3+ groups  
-✅ Check assumptions before running ANOVA (normality, homogeneity of variance)  
-✅ Use `aov()` function in R with formula notation `outcome ~ group`  
-✅ If significant, conduct post-hoc tests to identify which groups differ  
-✅ Tukey HSD controls for multiple comparisons  
-✅ Always visualize your data with boxplots before and after analysis  
-✅ Report F-statistic, degrees of freedom, and p-value  
+- ANOVA tests whether population means differ across 3 or more independent groups.
+- Fit `aov(outcome ~ group, data = ...)` and check normality on `residuals(model)` plus homogeneity of variances (`car::leveneTest()`).
+- When the omnibus $F$-test is significant, use Tukey's HSD (`TukeyHSD(model)`) to pinpoint which pairs differ while controlling Type I error.
 
-> **💡 R Tip**: Save your ANOVA model as an object (`model <- aov(...)`). You can then use this object for post-hoc tests, diagnostic plots, and extracting results without re-running the analysis!
+::: {.callout-tip}
+## R Tip
+Save your ANOVA model as an object (`model <- aov(...)`). You can reuse that single object for `summary()`, `residuals()`, `plot()`, and `TukeyHSD()` without refitting!
+:::

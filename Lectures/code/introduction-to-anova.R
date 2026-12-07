@@ -95,160 +95,78 @@
 # pairwise.t.test(data$stress, data$group, p.adjust.method = "bonferroni")
 
 
-## -----------------------------------------------------------------------------
-# ============================================
-# Complete ANOVA Example
-# Research Question: Does treatment type affect pain reduction?
-# ============================================
+## ----message=FALSE, warning=FALSE---------------------------------------------
+library(car)
 
-# Step 1: Load required packages
-library(car) # For Levene's test
-
-# Step 2: Create or read data
 set.seed(456)
 pain_data <- data.frame(
-    patient_id = 1:60,
-    treatment = rep(c("Standard", "Physical Therapy", "Medication"), each = 20),
-    pain_reduction = c(
-        rnorm(20, mean = 2.5, sd = 1.2), # Standard
-        rnorm(20, mean = 4.2, sd = 1.3), # Physical Therapy
-        rnorm(20, mean = 3.8, sd = 1.1) # Medication
-    )
+  patient_id = 1:60,
+  treatment = factor(rep(c("Standard", "Physical Therapy", "Medication"), each = 20)),
+  pain_reduction = c(
+    rnorm(20, mean = 2.5, sd = 1.2),
+    rnorm(20, mean = 4.2, sd = 1.3),
+    rnorm(20, mean = 3.8, sd = 1.1)
+  )
 )
 
-# Convert treatment to factor
-pain_data$treatment <- factor(pain_data$treatment)
+# Group means and SDs
+aggregate(pain_reduction ~ treatment, data = pain_data,
+          FUN = function(x) c(n = length(x), Mean = round(mean(x), 2), SD = round(sd(x), 2)))
 
-# Step 3: Explore the data
-cat("=== Data Summary ===\n")
-summary(pain_data)
-
-cat("\n=== Sample Sizes ===\n")
-table(pain_data$treatment)
-
-cat("\n=== Descriptive Statistics by Group ===\n")
-cat("Means:\n")
-tapply(pain_data$pain_reduction, pain_data$treatment, mean)
-
-cat("\nStandard Deviations:\n")
-tapply(pain_data$pain_reduction, pain_data$treatment, sd)
-
-# Step 4: Visualize the data
-par(mfrow = c(1, 2))
-
-# Boxplot
+# Boxplot with individual observations
 boxplot(pain_reduction ~ treatment,
-    data = pain_data,
-    main = "Pain Reduction by Treatment",
-    xlab = "Treatment",
-    ylab = "Pain Reduction (points)",
-    col = c("lightblue", "lightgreen", "lightcoral")
-)
-
-# Add points
+        data = pain_data,
+        main = "Pain Reduction by Treatment Group",
+        xlab = "Treatment",
+        ylab = "Pain Reduction (points)",
+        col = c("#dceaf7", "#d8efe3", "#fbe0dc"),
+        border = "#334155",
+        las = 1,
+        frame.plot = FALSE)
+grid(nx = NA, ny = NULL, col = "#e5e7eb", lty = 1)
 stripchart(pain_reduction ~ treatment,
-    data = pain_data,
-    vertical = TRUE,
-    method = "jitter",
-    add = TRUE,
-    pch = 19,
-    col = "darkgray"
-)
+           data = pain_data,
+           vertical = TRUE,
+           method = "jitter",
+           add = TRUE,
+           pch = 19,
+           col = rgb(0.2, 0.25, 0.35, 0.55))
 
-# Histogram of all data
-hist(pain_data$pain_reduction,
-    main = "Distribution of Pain Reduction",
-    xlab = "Pain Reduction (points)",
-    col = "lightblue",
-    border = "white"
-)
 
-par(mfrow = c(1, 1))
-
-# Step 5: Fit ANOVA and check assumptions on residuals
-cat("\n=== ANOVA Results ===\n")
+## -----------------------------------------------------------------------------
 anova_model <- aov(pain_reduction ~ treatment, data = pain_data)
 anova_summary <- summary(anova_model)
-print(anova_summary)
+anova_summary
 
-# Extract key values
-f_value <- anova_summary[[1]]$`F value`[1]
-p_value <- anova_summary[[1]]$`Pr(>F)`[1]
+# Eta-squared (proportion of variance explained)
+ss_between <- anova_summary[[1]]$`Sum Sq`[1]
+ss_total   <- sum(anova_summary[[1]]$`Sum Sq`)
+round(ss_between / ss_total, 3)
 
-cat("\nF-statistic:", round(f_value, 3), "\n")
-cat("P-value:", format.pval(p_value, digits = 3), "\n")
 
-# Step 6: Check assumptions (on model residuals, NOT the pooled outcome!)
-cat("\n=== Assumption Checks ===\n")
+## ----fig.height=6-------------------------------------------------------------
+# Normality of model residuals (NOT pooled outcome!)
+shapiro.test(residuals(anova_model))
 
-# Normality of residuals
-cat("\nShapiro-Wilk Test for Normality of Residuals:\n")
-shapiro_test <- shapiro.test(residuals(anova_model))
-print(shapiro_test)
+# Homogeneity of variance across groups
+leveneTest(pain_reduction ~ treatment, data = pain_data)
 
-# Homogeneity of variance
-cat("\nLevene's Test for Homogeneity of Variance:\n")
-levene_test <- leveneTest(pain_reduction ~ treatment, data = pain_data)
-print(levene_test)
-
-# Step 7: Check model diagnostics
-cat("\n=== Model Diagnostics ===\n")
+# 2x2 residual diagnostic plots
 par(mfrow = c(2, 2))
 plot(anova_model)
 par(mfrow = c(1, 1))
 
-# Step 8: Post-hoc tests (if ANOVA is significant)
-if (p_value < 0.05) {
-    cat("\n=== Post-hoc Analysis (Tukey HSD) ===\n")
-    tukey_results <- TukeyHSD(anova_model)
-    print(tukey_results)
 
-    # Plot Tukey results
-    plot(tukey_results, las = 1)
+## -----------------------------------------------------------------------------
+# Tukey's HSD pairwise comparisons
+tukey_results <- TukeyHSD(anova_model)
+tukey_results
 
-    cat("\n=== Pairwise Comparisons (Bonferroni) ===\n")
-    pairwise_results <- pairwise.t.test(pain_data$pain_reduction,
-        pain_data$treatment,
-        p.adjust.method = "bonferroni"
-    )
-    print(pairwise_results)
-} else {
-    cat("\nANOVA not significant (p >= 0.05). Post-hoc tests not needed.\n")
-}
+par(mar = c(5, 11, 3, 2))
+plot(tukey_results, las = 1, col = "#2c6e91")
+par(mar = c(5, 4, 4, 2) + 0.1)
 
-# Step 9: Effect size (eta-squared)
-ss_between <- anova_summary[[1]]$`Sum Sq`[1]
-ss_total <- sum(anova_summary[[1]]$`Sum Sq`)
-eta_squared <- ss_between / ss_total
-
-cat("\n=== Effect Size ===\n")
-cat("Eta-squared:", round(eta_squared, 3), "\n")
-cat(
-    "Interpretation: ",
-    ifelse(eta_squared < 0.01, "negligible",
-        ifelse(eta_squared < 0.06, "small",
-            ifelse(eta_squared < 0.14, "medium", "large")
-        )
-    ), "\n"
-)
-
-# Step 10: Report results
-cat("\n=== Summary for Reporting ===\n")
-cat("A one-way ANOVA was conducted to compare pain reduction across three treatment groups.\n")
-cat(
-    "The ANOVA was", ifelse(p_value < 0.05, "significant", "not significant"),
-    sprintf(
-        "F(%d, %d) = %.2f, p %s.\n",
-        anova_summary[[1]]$Df[1],
-        anova_summary[[1]]$Df[2],
-        f_value,
-        ifelse(p_value < 0.001, "< .001", paste("=", round(p_value, 3)))
-    )
-)
-
-if (p_value < 0.05) {
-    cat("Post-hoc comparisons using Tukey HSD indicated significant differences between groups.\n")
-}
-
-cat("\n=== Analysis Complete ===\n")
+# Bonferroni-adjusted pairwise t-tests (alternative)
+pairwise.t.test(pain_data$pain_reduction, pain_data$treatment,
+                p.adjust.method = "bonferroni")
 

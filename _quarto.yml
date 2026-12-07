@@ -74,7 +74,19 @@ website:
 
 format:
   html:
-    toc: true
-    toc-depth: 3
     theme: journal
     css: styles.css
+    toc: true
+    toc-depth: 3
+    toc-location: right
+    smooth-scroll: true
+    df-print: paged
+    highlight-style: github
+    code-copy: true
+    code-overflow: wrap
+    fig-dpi: 192
+    fig-width: 7.5
+    fig-height: 4.8
+    fig-align: center
+    title-block-banner: "#f8f9fa"
+    title-block-banner-color: "#222222"
